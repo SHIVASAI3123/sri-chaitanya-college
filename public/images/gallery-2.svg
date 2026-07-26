@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0f0"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
+<rect width="1200" height="900" fill="url(#g)"/>
+<circle cx="980" cy="120" r="240" fill="#fff" opacity=".16"/>
+<circle cx="140" cy="800" r="260" fill="#fff" opacity=".12"/>
+<rect x="95" y="150" width="1010" height="600" rx="42" fill="#fff" opacity=".88"/>
+<rect x="155" y="215" width="890" height="340" rx="28" fill="#102D8F" opacity=".10"/>
+<path d="M210 545V340l150-88 150 88v205M510 545V290l180-105 180 105v255M870 545V355l120-70 120 70v190" fill="none" stroke="#102D8F" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#D41414"><rect x="250" y="390" width="60" height="85" rx="8"/><rect x="385" y="390" width="60" height="85" rx="8"/><rect x="585" y="340" width="70" height="95" rx="8"/><rect x="720" y="340" width="70" height="95" rx="8"/><rect x="930" y="400" width="60" height="75" rx="8"/></g>
+<text x="600" y="640" text-anchor="middle" font-family="Arial, sans-serif" font-size="52" font-weight="800" fill="#102D8F">Student Activities</text>
+<text x="600" y="700" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" fill="#475467">Temporary gallery image</text>
+</svg>
