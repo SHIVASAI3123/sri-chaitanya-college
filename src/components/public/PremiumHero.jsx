@@ -1,26 +1,27 @@
 import { motion } from 'framer-motion'
-import { ArrowRight, CheckCircle2, Phone, Sparkles } from 'lucide-react'
+import { ArrowRight, Check, Phone, Sparkles } from 'lucide-react'
+
+const proof = ['Established 2019','Four intermediate groups','Separate learning blocks']
 
 export default function PremiumHero() {
-  return <section className="signature-hero" id="home">
-    <div className="hero-aura blue"/><div className="hero-aura red"/><div className="hero-grid-pattern"/>
-    <div className="signature-hero-inner">
-      <motion.div className="signature-copy" initial={{opacity:0,y:28,filter:'blur(8px)'}} animate={{opacity:1,y:0,filter:'blur(0px)'}} transition={{duration:.75}}>
-        <span className="signature-badge"><Sparkles/> Admissions Open 2026–27</span>
-        <h1><span>Sri Chaitanya</span><b>Junior College</b><small>KORUTLA</small></h1>
-        <div className="signature-rule"/>
-        <h2>Focused Learning.<br/>Disciplined Environment.<br/>Successful Future.</h2>
+  return <section className="keynote-hero" id="home">
+    <div className="keynote-mesh"/><div className="keynote-grid"/>
+    <motion.div className="keynote-stage" initial={{opacity:0,y:24,scale:.985}} animate={{opacity:1,y:0,scale:1}} transition={{duration:.8,ease:[.22,1,.36,1]}}>
+      <div className="keynote-copy">
+        <motion.span className="keynote-badge" initial={{opacity:0,x:-15}} animate={{opacity:1,x:0}} transition={{delay:.18}}><Sparkles/> Admissions Open 2026–27</motion.span>
+        <h1 aria-label="Sri Chaitanya Junior College Korutla"><motion.span initial={{opacity:0,y:28}} animate={{opacity:1,y:0}} transition={{delay:.12}}>Sri Chaitanya</motion.span><motion.b initial={{opacity:0,y:28}} animate={{opacity:1,y:0}} transition={{delay:.2}}>Junior College</motion.b><motion.small initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:.28}}>KORUTLA</motion.small></h1>
+        <div className="keynote-statement"><i/><h2>Focused Learning.<br/>Disciplined Environment.<br/>Successful Future.</h2></div>
         <p>Sri Chaitanya Junior College, Korutla, provides quality intermediate education through experienced faculty, personal attention, regular assessments and a disciplined learning environment.</p>
-        <div className="signature-actions"><a href="#admissions" className="signature-primary">Apply for Admission <ArrowRight/></a><a href="tel:+919052534757" className="signature-secondary"><Phone/> Call Now</a><a href="https://wa.me/919052534757" className="signature-whatsapp">WhatsApp Us <ArrowRight/></a></div>
-        <div className="signature-trust">{['Established in 2019','MPC · BiPC · MEC · CEC','Separate Learning Blocks'].map(x=><span key={x}><CheckCircle2/>{x}</span>)}</div>
+        <div className="keynote-actions"><a href="#admissions" className="keynote-primary">Apply for Admission <ArrowRight/></a><a href="tel:+919052534757" className="keynote-call"><Phone/> Call Now</a><a href="https://wa.me/919052534757">WhatsApp Us <ArrowRight/></a></div>
+      </div>
+      <motion.div className="keynote-gallery" initial={{opacity:0,clipPath:'inset(12% 8% 12% 8% round 32px)'}} animate={{opacity:1,clipPath:'inset(0% 0% 0% 0% round 32px)'}} transition={{duration:1,delay:.18,ease:[.22,1,.36,1]}}>
+        <div className="keynote-main-image"><img src="/images/college-hero.png" alt="Sri Chaitanya Junior College campus and students"/></div>
+        <div className="keynote-side-image"><img src="/images/gallery-2.svg" alt="Students in a supportive learning environment"/></div>
+        <div className="keynote-index"><span>SCJC</span><b>01</b><small>Korutla · Telangana</small></div>
+        <div className="keynote-pathways"><small>PATHWAYS</small><b>MPC · BiPC</b><b>MEC · CEC</b></div>
       </motion.div>
-      <motion.div className="signature-visual" initial={{opacity:0,scale:.94,x:25}} animate={{opacity:1,scale:1,x:0}} transition={{duration:.85,delay:.12}}>
-        <div className="image-orbit"/>
-        <div className="hero-main-frame"><img src="/images/college-hero.png" alt="Sri Chaitanya Junior College campus with students"/></div>
-        <div className="hero-detail-frame"><img src="/images/gallery-1.svg" alt="Students learning at Sri Chaitanya Junior College"/></div>
-        <div className="hero-glass-card"><small>ACADEMIC PATHWAYS</small><b>MPC · BiPC · MEC · CEC</b><span>Personal guidance. Regular assessment.</span></div>
-        <div className="hero-year-pill"><b>2019</b><span>Established</span></div>
-      </motion.div>
-    </div>
+      <div className="keynote-proof">{proof.map((x,i)=><span key={x}><i>0{i+1}</i><b>{x}</b><Check/></span>)}</div>
+    </motion.div>
+    <div className="keynote-scroll"><span>Explore the college</span><i/></div>
   </section>
 }
