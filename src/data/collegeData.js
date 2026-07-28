@@ -13,3 +13,22 @@ export const faculty = [
   {name:'Senior Lecturer',role:'Faculty',subject:'Mathematics',image:'/images/faculty-3.svg'}, {name:'Senior Lecturer',role:'Faculty',subject:'Physics',image:'/images/faculty-4.svg'}, {name:'Senior Lecturer',role:'Faculty',subject:'Chemistry',image:'/images/faculty-5.svg'}, {name:'Senior Lecturer',role:'Faculty',subject:'Commerce',image:'/images/faculty-6.svg'},
 ]
 export const gallery = [1,2,3,4,5,6].map((n)=>({src:`/images/gallery-${n}.svg`,alt:['Classroom learning','Student activity','Faculty guidance','College event','Academic celebration','Student life'][n-1]}))
+
+// Temporary preview content. Replace with management-approved student records.
+export const resultHighlights = [
+  { name:'Student Profile A', group:'MPC', year:'2026', note:'Academic excellence highlight' },
+  { name:'Student Profile B', group:'BiPC', year:'2026', note:'Consistent performance highlight' },
+  { name:'Student Profile C', group:'MEC', year:'2026', note:'Strong progress highlight' },
+]
+
+// Temporary testimonials and notices. Replace before the final public launch.
+export const testimonials = [
+  { category:'Student', name:'Student voice', quote:'The regular assessments and personal guidance helped me study with greater clarity and confidence.' },
+  { category:'Parent', name:'Parent voice', quote:'Consistent communication and individual attention make us feel closely connected to academic progress.' },
+  { category:'Alumni', name:'Alumni voice', quote:'The disciplined environment helped me build strong habits and prepare confidently for my next step.' },
+]
+export const publicNotices = [
+  { category:'Admissions Update', title:'Admissions open for the 2026–27 academic year', date:'28 July 2026' },
+  { category:'Exam Notification', title:'Weekly assessment schedule available', date:'28 July 2026' },
+  { category:'College Event', title:'Student academic orientation programme', date:'28 July 2026' },
+]
