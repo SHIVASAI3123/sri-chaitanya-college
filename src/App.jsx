@@ -1,13 +1,20 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
+import { Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
 import {
-  Activity, ArrowRight, Award, Bell, BookOpen, CalendarDays, CheckCircle2,
+  Activity, ArrowRight, Award, Bell, BookOpen, Building2, CalendarDays, CheckCircle2,
   ChevronRight, CircleDollarSign, ClipboardCheck, Clock3, Download, FileText,
-  GraduationCap, Grid2X2, Image, LayoutDashboard, LogOut, Menu, Moon, Phone,
-  Search, Settings, ShieldCheck, Sparkles, TrendingUp, Upload, UserRound,
-  Users, WalletCards, X
+  FlaskConical, GraduationCap, Grid2X2, HeartHandshake, Image,
+  LayoutDashboard, Library, LogOut, Menu, MessageCircle, MonitorPlay, Moon, Phone,
+  Quote, Search, Settings, ShieldCheck, Sparkles, Trophy, TrendingUp, Upload,
+  UserRound, Users, WalletCards, X
 } from 'lucide-react'
+import { FaInstagram, FaWhatsapp, FaYoutube } from 'react-icons/fa'
 import { college, courses, faculty, gallery } from './data/collegeData'
+import { useAuth, useTheme } from './context/AppContexts'
+import { DEMO_PASSWORD } from './data/erpData'
+import { AdminAnalytics, AttendanceCalendar, FeePanel, PerformanceAnalytics, PredictionCard } from './components/erp/Analytics'
+import { FloatingActions, ScrollProgress } from './components/erp/SharedUI'
 
 const publicNav = ['Home', 'About', 'Courses', 'Faculty', 'Campus Life', 'Gallery', 'Results', 'Achievements', 'Admissions', 'Contact', 'FAQs']
 const portalTypes = [
@@ -42,11 +49,13 @@ function Logo({ compact = false }) {
 
 function PublicHeader({ onPortal }) {
   const [open, setOpen] = useState(false)
+  const { theme, toggleTheme } = useTheme()
   return <header className="public-header">
     <div className="header-inner">
       <Logo />
       <nav className="desktop-nav">{publicNav.slice(0, 6).map(x => <a key={x} href={`#${x.toLowerCase().replace(' ', '-')}`}>{x}</a>)}</nav>
       <div className="header-actions">
+        <button className="icon-btn theme-toggle" onClick={toggleTheme} aria-label={`Switch to ${theme==='dark'?'light':'dark'} mode`}><Moon size={17}/></button>
         <button className="btn ghost desktop-only" onClick={onPortal}>Portal login</button>
         <a className="btn primary desktop-only" href="#admissions">Apply for admission <ArrowRight size={16}/></a>
         <button className="icon-btn mobile-only" onClick={() => setOpen(!open)} aria-label="Menu">{open ? <X/> : <Menu/>}</button>
@@ -62,28 +71,13 @@ function PublicHeader({ onPortal }) {
 function Hero({ onPortal }) {
   return <section className="hero" id="home">
     <div className="ambient a1"/><div className="ambient a2"/>
-    <div className="page-shell hero-grid">
-      <motion.div className="hero-copy" initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{duration:.65}}>
-        <span className="pill"><Sparkles size={14}/> Admissions open · {college.admissionsYear}</span>
-        <h1>Where ambition becomes <span>achievement.</span></h1>
-        <p>A future-ready learning ecosystem built around academic excellence, personal mentoring and the confidence to lead.</p>
-        <div className="button-row">
-          <a className="btn primary large" href="#admissions">Start your application <ArrowRight size={18}/></a>
-          <button className="btn ghost large" onClick={onPortal}>Explore student portal</button>
-        </div>
-        <div className="trust-row">
-          <span><CheckCircle2/> 100% pass results</span><span><CheckCircle2/> Integrated preparation</span><span><CheckCircle2/> Personal mentoring</span>
-        </div>
-      </motion.div>
-      <motion.div className="hero-product" initial={{opacity:0,scale:.96,y:25}} animate={{opacity:1,scale:1,y:0}} transition={{delay:.18,duration:.75}}>
-        <div className="product-top"><span className="live-dot"/> Student success dashboard <Bell size={17}/></div>
-        <div className="student-chip"><div className="avatar">AS</div><div><b>Good morning, Aadhya</b><span>MPC · Year II · Roll 24018</span></div><span className="rank">Top 5%</span></div>
-        <div className="metric-grid">
-          <div><span>Attendance</span><b>94.8%</b><small className="positive">↑ 2.4% this month</small></div>
-          <div><span>Weekly score</span><b>486<small>/500</small></b><small>Test · 27 July</small></div>
-        </div>
-        <div className="chart-card"><div><span>Academic progress</span><b>Consistent growth</b></div><div className="bars">{[44,57,52,70,64,80,76,92,87,96].map((v,i)=><i key={i} style={{height:`${v}%`}}/>)}</div><div className="chart-labels"><span>May</span><span>June</span><span>July</span></div></div>
-        <div className="up-next"><CalendarDays/><div><span>Up next</span><b>Physics · Electrostatics</b></div><small>10:30 AM</small></div>
+    <div className="page-shell">
+      <motion.div className="hero-composition" initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{duration:.75}}>
+        <div className="hero-intro"><span className="pill"><Sparkles size={14}/> Admissions open · {college.admissionsYear}</span><p>Korutla’s premium learning destination</p></div>
+        <h1>Sri Chaitanya <span>Junior College</span><small>Korutla</small></h1>
+        <div className="hero-image"><img src="/images/college-hero.png" alt="Sri Chaitanya Junior College campus with students"/><div className="hero-shine"/></div>
+        <div className="hero-bottom"><div className="hero-groups">{courses.map(c=><a href="#courses" key={c.code}>{c.code}</a>)}</div><div className="button-row"><a className="btn primary large" href="#admissions">Admissions 2026–27 <ArrowRight size={18}/></a><button className="btn ghost large" onClick={onPortal}>Student / Parent Login</button></div></div>
+        <div className="foundation-row">{[['IIT Foundation',Trophy],['NEET Foundation',HeartHandshake],['CA Foundation',Award]].map(([label,Icon])=><span key={label}><Icon/>{label}<CheckCircle2/></span>)}</div>
       </motion.div>
     </div>
   </section>
@@ -93,18 +87,39 @@ function SectionHead({ eyebrow, title, text }) {
   return <div className="section-head"><span>{eyebrow}</span><h2>{title}</h2>{text && <p>{text}</p>}</div>
 }
 
-function PublicSite({ onPortal }) {
-  return <><PublicHeader onPortal={onPortal}/><main>
+function CampusAndStory() {
+  return <>
+    <section className="section campus-section" id="campus-life"><div className="page-shell"><SectionHead eyebrow="Care without compromise" title="Safe, Caring & Separate Campuses" text="Purpose-built environments where every student feels secure, seen and motivated to perform at their best."/><div className="campus-grid">
+      <article className="campus-card girls"><div className="campus-photo"><img src="/images/gallery-2.svg" alt="Girls campus students"/><span><ShieldCheck/> Dedicated Girls Campus</span></div><div><small>Led with personal attention</small><h3>Confidence grows where care comes first.</h3><ul>{['Special care','Safe environment','Experienced women faculty','Personal mentoring'].map(x=><li key={x}><CheckCircle2/>{x}</li>)}</ul><p>Principal Swetha Reddy Madam gives special attention to every girl student, focusing on academics, discipline, confidence and overall development in a safe and supportive environment.</p></div></article>
+      <article className="campus-card boys"><div className="campus-photo"><img src="/images/gallery-1.svg" alt="Boys campus students"/><span><Trophy/> Dedicated Boys Campus</span></div><div><small>Built for focused achievement</small><h3>Healthy competition. Consistent progress.</h3><ul>{['Academic excellence','Competitive environment','Experienced faculty','Regular monitoring'].map(x=><li key={x}><CheckCircle2/>{x}</li>)}</ul><p>A disciplined academic environment with structured study hours, competitive preparation and regular progress reviews that keep every student moving forward.</p></div></article>
+    </div></div></section>
+    <section className="section values-section"><div className="page-shell"><SectionHead eyebrow="Our story" title="Purpose in every decision."/><div className="timeline-grid">{[['01','Mission','Make excellent intermediate education personal, disciplined and accessible.'],['02','Vision','Build confident young adults ready for university, careers and responsible citizenship.'],['03','Values','Care, integrity, consistency, ambition and respect guide our campus culture.']].map(x=><article key={x[1]}><span>{x[0]}</span><h3>{x[1]}</h3><p>{x[2]}</p></article>)}</div></div></section>
+    <section className="section why-section"><div className="page-shell"><SectionHead eyebrow="Why families choose us" title="Every advantage, thoughtfully connected."/><div className="why-grid">{[['Experienced Faculty',Users],['Weekly Tests',ClipboardCheck],['Study Hours',Clock3],['IIT Foundation',Trophy],['NEET Foundation',HeartHandshake],['CA Foundation',Award],['Separate Campuses',Building2],['Parent Monitoring',MonitorPlay],['Individual Attention',UserRound],['Excellent Results',TrendingUp],['Digital Learning',BookOpen],['Career Guidance',GraduationCap]].map(([x,Icon])=><motion.article whileHover={{y:-5}} key={x}><Icon/><b>{x}</b><CheckCircle2/></motion.article>)}</div></div></section>
+  </>
+}
+
+function LeadershipAndLife() {
+  return <>
+    <section className="section leadership-section"><div className="page-shell"><SectionHead eyebrow="Leadership" title="Guidance grounded in care."/><div className="leadership-grid">{faculty.slice(0,2).map((p,i)=><article key={p.name}><img src={p.image} alt={`${p.name}, ${p.role}`}/><div><span>{p.role}</span><h3>{i===0?'Swetha Reddy Madam':p.name}</h3><Quote/><p>“{p.message}”</p></div></article>)}</div></div></section>
+    <section className="section life-section"><div className="page-shell"><SectionHead eyebrow="Student life" title="Room to learn, lead and belong."/><div className="life-grid">{[['Sports',Trophy],['Science Labs',FlaskConical],['Library',Library],['Seminars',MonitorPlay],['Cultural Activities',Sparkles],['Competitions',Award],['Career Guidance',GraduationCap]].map(([x,Icon])=><article key={x}><Icon/><h3>{x}</h3><p>Skills, confidence and memorable experiences beyond the classroom.</p></article>)}</div></div></section>
+    <section className="section testimonials"><div className="page-shell"><SectionHead eyebrow="Voices of our community" title="Trusted by students. Valued by parents."/><div className="testimonial-track">{[['Student','The weekly tests and personal mentoring helped me become more confident in every subject.'],['Parent','Regular updates give us complete clarity. The care shown by the faculty is truly reassuring.'],['Alumni','Sri Chaitanya gave me discipline, strong fundamentals and the courage to aim higher.']].map(([role,text])=><article key={role}><Quote/><p>“{text}”</p><b>{role} voice</b><span>Sri Chaitanya community</span></article>)}</div></div></section>
+  </>
+}
+
+export function PublicSite({ onPortal }) {
+  return <><ScrollProgress/><PublicHeader onPortal={onPortal}/><main>
     <Hero onPortal={onPortal}/>
-    <section className="stats-strip"><div className="page-shell">{[['1,000+','successful students'],['100%','pass results'],['4','career pathways'],['7+','years of excellence']].map(x=><div key={x[1]}><b>{x[0]}</b><span>{x[1]}</span></div>)}</div></section>
+    <section className="stats-strip"><div className="page-shell">{[['5,000+','successful students'],['100%','pass percentage'],['4','career pathways'],['7+','years of excellence']].map(x=><div key={x[1]}><b>{x[0]}</b><span>{x[1]}</span></div>)}</div></section>
+    <CampusAndStory/>
     <section className="section" id="about"><div className="page-shell"><SectionHead eyebrow="The Chaitanya advantage" title="Education designed around the student." text="A calm, disciplined and ambitious environment where teachers know every learner and progress never goes unnoticed."/><div className="feature-grid">{featureCards.map((f,i)=><motion.article className="feature-card" key={f.title} whileHover={{y:-6}}><span className="card-index">0{i+1}</span><f.icon/><h3>{f.title}</h3><p>{f.text}</p><a href="#contact">Discover more <ArrowRight size={15}/></a></motion.article>)}</div></div></section>
     <section className="section soft-section" id="courses"><div className="page-shell"><SectionHead eyebrow="Academic pathways" title="A clear path for every ambition." text="Purpose-built programmes with strong fundamentals and a precise view of what comes next."/><div className="course-grid">{courses.map((c,i)=><article className="course-card" key={c.code}><div className={`course-icon c${i}`}><span>{c.code}</span></div><span className="course-tag">{c.tag}</span><h3>{c.title}</h3><p>{c.text}</p><a href="#admissions">View programme <ArrowRight size={15}/></a></article>)}</div></div></section>
+    <LeadershipAndLife/>
     <section className="section" id="faculty"><div className="page-shell split-title"><SectionHead eyebrow="People who make the difference" title="Mentors, not just teachers."/><p>Experienced educators who combine subject depth with the patience and personal attention students need to thrive.</p></div><div className="page-shell faculty-row">{faculty.slice(0,4).map(f=><article key={f.name}><img src={f.image} alt={f.name}/><div><span>{f.subject}</span><h3>{f.name}</h3><p>{f.role}</p></div></article>)}</div></section>
     <section className="section gallery-section" id="gallery"><div className="page-shell"><SectionHead eyebrow="Campus life" title="More than a classroom."/><div className="masonry">{gallery.map((g,i)=><figure key={g.src} className={`g${i}`}><img src={g.src} alt={g.alt}/><figcaption>{g.alt}<Image size={16}/></figcaption></figure>)}</div></div></section>
     <section className="section" id="results"><div className="page-shell dual-grid"><div className="result-panel"><span className="mini-label">Result centre</span><h2>Find your result in seconds.</h2><p>Search securely using a hall ticket number, student name, year and group.</p><div className="search-box"><Search/><input aria-label="Hall ticket number" placeholder="Enter hall ticket number"/><button className="btn primary">Search result</button></div><small><ShieldCheck/> Student records remain private and secure.</small></div><div className="notice-panel"><div className="panel-title"><div><span>Notice board</span><h3>Latest updates</h3></div><Bell/></div>{notices.map(n=><div className="notice" key={n.title}><span>{n.date}</span><div><small>{n.type}</small><b>{n.title}</b></div><ChevronRight/></div>)}<a href="#downloads">View all notices <ArrowRight size={15}/></a></div></div></section>
     <section className="section admissions" id="admissions"><div className="page-shell admission-card"><div><span className="pill dark"><Sparkles size={14}/> Admission desk</span><h2>Your next chapter starts here.</h2><p>Apply online, upload documents, download your application and track every step from one simple dashboard.</p><div className="button-row"><button className="btn light large">Apply online <ArrowRight size={18}/></button><button className="btn outline-light large">Track application</button></div></div><div className="steps">{['Create application','Add student details','Upload documents','Track verification'].map((x,i)=><div key={x}><span>{i+1}</span><div><b>{x}</b><small>{i===0?'Takes less than 2 minutes':'Save and continue anytime'}</small></div>{i<3&&<CheckCircle2/>}</div>)}</div></div></section>
     <section className="section" id="contact"><div className="page-shell contact-grid"><div><SectionHead eyebrow="We’re here to help" title="Come, see where learning feels different." text={college.address}/><div className="contact-actions"><a href={`tel:${college.phone}`}><Phone/> Call admission desk <b>{college.phone}</b></a><a href={`https://wa.me/${college.whatsapp}`}><Bell/> Chat on WhatsApp <b>Usually replies instantly</b></a></div></div><form className="enquiry" onSubmit={e=>e.preventDefault()}><h3>Request a callback</h3><p>Our admissions team will reach you shortly.</p><input placeholder="Parent / Guardian name" aria-label="Name"/><input placeholder="Mobile number" aria-label="Mobile"/><select aria-label="Course"><option>Select interested course</option>{courses.map(c=><option key={c.code}>{c.code}</option>)}</select><button className="btn primary">Send enquiry <ArrowRight size={16}/></button></form></div></section>
-  </main><footer><div className="page-shell"><Logo/><p>Empowering students with knowledge, discipline and confidence.</p><div>{publicNav.slice(1,7).map(x=><a key={x} href={`#${x.toLowerCase().replace(' ','-')}`}>{x}</a>)}</div><small>© 2026 {college.name}. All rights reserved.</small></div></footer></>
+  </main><FloatingActions/><footer><div className="page-shell footer-grid"><div><Logo/><p>Empowering students with knowledge, discipline and confidence.</p><div className="socials"><a aria-label="Instagram" href="#"><FaInstagram/></a><a aria-label="YouTube" href="#"><FaYoutube/></a><a aria-label="WhatsApp" href={`https://wa.me/${college.whatsapp}`}><FaWhatsapp/></a></div></div><div className="footer-links"><b>Explore</b>{publicNav.slice(1,7).map(x=><a key={x} href={`#${x.toLowerCase().replace(' ','-')}`}>{x}</a>)}</div><div className="footer-links"><b>Visit campus</b><p>{college.address}</p><a href={`tel:${college.phone}`}>{college.phone}</a><a href="mailto:admissions@scjckorutla.edu.in">admissions@scjckorutla.edu.in</a></div><form onSubmit={e=>e.preventDefault()}><b>Admission enquiry</b><input aria-label="Name" placeholder="Your name"/><input aria-label="Phone" placeholder="Phone number"/><select aria-label="Group"><option>Group interested</option>{courses.map(c=><option key={c.code}>{c.code}</option>)}</select><button className="btn light">Submit enquiry</button></form></div><div className="footer-bottom"><span>© 2026 {college.name}, Korutla</span><span>Designed & Developed by <b>Shivasai Jagilam</b></span></div></footer></>
 }
 
 function PortalPicker({ onClose, onSelect }) {
@@ -113,9 +128,11 @@ function PortalPicker({ onClose, onSelect }) {
   </motion.div></motion.div>
 }
 
-function Login({ role, onBack, onLogin }) {
+export function Login({ role, onBack, onLogin }) {
   const p = portalTypes.find(x=>x.id===role)
-  return <div className="login-page"><div className="login-brand"><Logo/><button className="btn ghost" onClick={onBack}>Back to website</button></div><div className="login-layout"><motion.div className="login-copy" initial={{opacity:0,x:-20}} animate={{opacity:1,x:0}}><span className="pill dark"><Sparkles size={14}/> Sri Chaitanya One</span><h1>Everything that matters, <span>in one place.</span></h1><p>Simple, secure access to learning, performance and campus life.</p><div className="login-proof"><div><Activity/><span><b>Live progress</b><small>Clear, current and actionable</small></span></div><div><ShieldCheck/><span><b>Private by design</b><small>Your information stays protected</small></span></div></div></motion.div><motion.form className="login-card" initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} onSubmit={e=>{e.preventDefault();onLogin()}}><span className="login-icon"><p.icon/></span><h2>Welcome to the {p.label} Portal</h2><p>Enter your credentials to continue.</p><label>{role==='parent'?'Student ID or parent ID':role==='faculty'?'Faculty ID':'User ID'}<input required defaultValue={role==='student'?'SCJC24018':''} placeholder="Enter your ID"/></label><label>Password<div className="password"><input required type="password" defaultValue="password" placeholder="Enter password"/><button type="button">Show</button></div></label><div className="form-meta"><label><input type="checkbox"/> Remember me</label><button type="button">Forgot password?</button></div><button className="btn primary large full">Sign in securely <ArrowRight size={18}/></button><small className="demo-note"><ShieldCheck/> Demo mode — use any credentials to preview</small></motion.form></div></div>
+  const email = `${role}@scjc.demo`
+  const [credentials,setCredentials]=useState({email,password:DEMO_PASSWORD}), [error,setError]=useState('')
+  return <div className="login-page"><div className="login-brand"><Logo/><button className="btn ghost" onClick={onBack}>Back to website</button></div><div className="login-layout"><motion.div className="login-copy" initial={{opacity:0,x:-20}} animate={{opacity:1,x:0}}><span className="pill dark"><Sparkles size={14}/> Sri Chaitanya One</span><h1>Everything that matters, <span>in one place.</span></h1><p>Simple, secure access to learning, performance and campus life.</p><div className="login-proof"><div><Activity/><span><b>Live progress</b><small>Clear, current and actionable</small></span></div><div><ShieldCheck/><span><b>Private by design</b><small>Your information stays protected</small></span></div></div></motion.div><motion.form className="login-card" initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} onSubmit={async e=>{e.preventDefault();setError('');try{await onLogin(credentials.email,credentials.password)}catch(err){setError(err.message)}}}><span className="login-icon"><p.icon/></span><h2>Welcome to the {p.label} Portal</h2><p>Enter your demo credentials to continue.</p><label>Email<input required type="email" value={credentials.email} onChange={e=>setCredentials({...credentials,email:e.target.value})}/></label><label>Password<div className="password"><input required type="password" value={credentials.password} onChange={e=>setCredentials({...credentials,password:e.target.value})}/><button type="button">Show</button></div></label>{error&&<p className="form-error" role="alert">{error}</p>}<div className="form-meta"><label><input type="checkbox"/> Remember me</label><button type="button">Forgot password?</button></div><button className="btn primary large full">Sign in securely <ArrowRight size={18}/></button><small className="demo-note"><ShieldCheck/> Demo: {email} · {DEMO_PASSWORD}</small></motion.form></div></div>
 }
 
 const menuIcons = [LayoutDashboard, UserRound, ClipboardCheck, TrendingUp, FileText, BookOpen, CalendarDays, CircleDollarSign, CalendarDays, Award, Settings]
@@ -129,8 +146,18 @@ function Dashboard({ role, onExit }) {
 }
 
 function DashboardContent({role,active}) {
-  if(active!=='Overview') return <main className="dash-content"><div className="page-title"><div><span>Workspace</span><h1>{active}</h1><p>This module is structured and ready to connect to your future API.</p></div><button className="btn primary">{active.includes('Upload')?'Upload new':'Create new'} <ArrowRight size={16}/></button></div><div className="empty-module"><span><Grid2X2/></span><h2>{active} workspace</h2><p>Filters, tables, detail views and actions will populate here from your backend service.</p><div><span>API ready</span><span>Role protected</span><span>Responsive</span></div></div></main>
   const admin = role==='admin', facultyRole=role==='faculty'
+  if (admin && (active==='Overview'||active==='Analytics')) return <main className="dash-content"><div className="page-title"><div><span>Institution intelligence</span><h1>{active==='Analytics'?'Analytics command centre':'Good morning, Admin.'}</h1><p>Live-ready operational visibility across academics, admissions, finance and digital reach.</p></div><button className="btn primary">Export report <Download size={16}/></button></div><AdminAnalytics/></main>
+  if ((role==='student'||role==='parent') && ['Attendance','Performance','Overview','Fee Status','Fee Details'].includes(active)) {
+    const parent = role==='parent'
+    return <main className="dash-content"><div className="page-title"><div><span>{parent?'Read-only family view':'Student intelligence'}</span><h1>{active==='Overview'?(parent?'Aadhya’s progress':'Good morning, Aadhya.'):active}</h1><p>{parent?'A clear, read-only view of attendance, academics and campus updates.':'Your attendance, assessments and next actions in one calm workspace.'}</p></div>{!parent&&<button className="btn primary">Download report <Download size={16}/></button>}</div>
+      <div className="student-profile-strip"><div className="avatar large-avatar">AS</div><div><small>Student profile</small><b>Aadhya Sharma</b><span>Roll 24018 · MPC · 2026–27</span></div><div><small>Overall progress</small><b>92.4%</b><span className="positive">↑ 4.1% this month</span></div><div><small>Fee balance</small><b>₹12,500</b><span>Due 08 August</span></div></div>
+      {(active==='Overview'||active==='Attendance')&&<div className="student-overview-grid"><AttendanceCalendar/><PredictionCard/></div>}
+      {(active==='Overview'||active==='Performance')&&<PerformanceAnalytics/>}
+      {(active==='Overview'||active.includes('Fee'))&&<FeePanel readOnly={parent}/>}
+    </main>
+  }
+  if(active!=='Overview') return <main className="dash-content"><div className="page-title"><div><span>Workspace</span><h1>{active}</h1><p>This module is structured and ready to connect to your future API.</p></div><button className="btn primary">{active.includes('Upload')?'Upload new':'Create new'} <ArrowRight size={16}/></button></div><div className="empty-module"><span><Grid2X2/></span><h2>{active} workspace</h2><p>Filters, tables, detail views and actions will populate here from your backend service.</p><div><span>API ready</span><span>Role protected</span><span>Responsive</span></div></div></main>
   const metrics = admin?[['2,486','Active students','+8.2%',Users],['184','New applications','+12.4%',FileText],['94.6%','Attendance today','+1.8%',ClipboardCheck],['₹18.4L','Fees collected','82% of target',WalletCards]]:facultyRole?[['142','My students','4 classes',Users],['94.2%','Class attendance','Today',ClipboardCheck],['28','Pending reviews','Assignments',FileText],['86.4%','Average score','+3.2%',TrendingUp]]:[['94.8%','Attendance','+2.4%',ClipboardCheck],['486 / 500','Weekly score','Rank 8',Award],['92.4%','Monthly average','+4.1%',TrendingUp],['₹12,500','Pending fees','Due 08 Aug',WalletCards]]
   return <main className="dash-content"><div className="page-title"><div><span>Monday, 27 July</span><h1>{admin?'Good morning, Admin.':facultyRole?'Good morning, Dr. Kumar.':'Good morning, Aadhya.'}</h1><p>{admin?'Here’s what’s happening across your institution today.':facultyRole?'Your classes and evaluations are on track.':'You’re making excellent progress. Keep the momentum going.'}</p></div><button className="btn primary">{admin?'Export report':facultyRole?'Take attendance':'View timetable'} <ArrowRight size={16}/></button></div>
     <div className="dash-metrics">{metrics.map(([v,l,s,I])=><article key={l}><span><I/></span><div><small>{l}</small><b>{v}</b><em>{s}</em></div></article>)}</div>
@@ -140,13 +167,61 @@ function DashboardContent({role,active}) {
   </main>
 }
 
+const SESSION_WARNING_MS = 14 * 60 * 1000
+const SESSION_LOGOUT_MS = 15 * 60 * 1000
+
+function SessionGuard({children}) {
+  const {logout}=useAuth(), navigate=useNavigate()
+  const [warning,setWarning]=useState(false), [resetKey,setResetKey]=useState(0)
+  useEffect(()=>{
+    const warn=setTimeout(()=>setWarning(true),SESSION_WARNING_MS)
+    const end=setTimeout(()=>{logout();navigate('/login')},SESSION_LOGOUT_MS)
+    return()=>{clearTimeout(warn);clearTimeout(end)}
+  },[resetKey,logout,navigate])
+  return <>{children}<AnimatePresence>{warning&&<motion.div className="modal-backdrop" initial={{opacity:0}} animate={{opacity:1}}><div className="session-modal" role="alertdialog" aria-modal="true"><Clock3/><h2>Still working?</h2><p>Your demo session will close soon due to inactivity.</p><button className="btn primary full" onClick={()=>{setWarning(false);setResetKey(x=>x+1)}}>Continue session</button><button className="btn ghost full" onClick={()=>{logout();navigate('/')}}>Sign out now</button></div></motion.div>}</AnimatePresence></>
+}
+function Protected({roles,children}) {
+  const {user,checking}=useAuth()
+  if(checking) return <div className="route-loading"><span className="skeleton"/></div>
+  if(!user) return <Navigate to="/login" replace/>
+  if(roles&&!roles.includes(user.role)) return <Navigate to="/unauthorized" replace/>
+  return <SessionGuard>{children}</SessionGuard>
+}
+function RoutedLogin() {
+  const {role='student'}=useParams(), navigate=useNavigate(), {user,login}=useAuth()
+  const safeRole=portalTypes.some(x=>x.id===role)?role:'student'
+  if(user) return <Navigate to={`/${user.role.toLowerCase()}/dashboard`} replace/>
+  return <Login role={safeRole} onBack={()=>navigate('/')} onLogin={async(email,password)=>{const next=await login(email,password);navigate(`/${next.role.toLowerCase()}/dashboard`)}}/>
+}
+function RoutedDashboard({role}) {
+  const {logout}=useAuth(),navigate=useNavigate()
+  return <Protected roles={[role.toUpperCase()]}><Dashboard role={role} onExit={()=>{logout();navigate('/')}}/></Protected>
+}
+function Unauthorized() {
+  const navigate=useNavigate()
+  return <div className="status-page"><span><ShieldCheck/></span><h1>Access restricted</h1><p>Your account does not have permission to view this workspace.</p><button className="btn primary" onClick={()=>navigate(-1)}>Return safely</button></div>
+}
+function NotFound() {
+  const {user}=useAuth(),navigate=useNavigate()
+  return <div className="status-page"><div className="lost-orbit"><i/><b>404</b></div><h1>This page took a study break.</h1><p>The address may have changed, or the page does not exist.</p><div className="button-row"><button className="btn primary" onClick={()=>navigate('/')}>Go home</button>{user&&<button className="btn ghost" onClick={()=>navigate(`/${user.role.toLowerCase()}/dashboard`)}>Open dashboard</button>}</div></div>
+}
+function PublicRoute() {
+  const [portal,setPortal]=useState(false),navigate=useNavigate()
+  return <><PublicSite onPortal={()=>setPortal(true)}/><AnimatePresence>{portal&&<PortalPicker onClose={()=>setPortal(false)} onSelect={role=>{setPortal(false);navigate(`/login/${role}`)}}/>}</AnimatePresence></>
+}
 export default function App() {
-  const [screen,setScreen]=useState('public'), [portal,setPortal]=useState(false), [role,setRole]=useState('student')
-  useEffect(()=>window.scrollTo(0,0),[screen])
-  return <AnimatePresence mode="wait"><motion.div key={screen} initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:.2}}>
-    {screen==='public'&&<PublicSite onPortal={()=>setPortal(true)}/>}
-    {screen==='login'&&<Login role={role} onBack={()=>setScreen('public')} onLogin={()=>setScreen('dashboard')}/>}
-    {screen==='dashboard'&&<Dashboard role={role} onExit={()=>setScreen('public')}/>}
-    <AnimatePresence>{portal&&<PortalPicker onClose={()=>setPortal(false)} onSelect={r=>{setRole(r);setPortal(false);setScreen('login')}}/>}</AnimatePresence>
+  const location=useLocation()
+  useEffect(()=>window.scrollTo(0,0),[location.pathname])
+  return <AnimatePresence mode="wait"><motion.div key={location.pathname} initial={{opacity:0,y:6}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-4}} transition={{duration:.22}}>
+    <Routes>
+      {['/','/about','/courses','/faculty','/gallery','/admissions','/contact'].map(path=><Route key={path} path={path} element={<PublicRoute/>}/>)}
+      <Route path="/login" element={<RoutedLogin/>}/><Route path="/login/:role" element={<RoutedLogin/>}/>
+      <Route path="/unauthorized" element={<Unauthorized/>}/>
+      {['dashboard','attendance','performance','fees'].map(path=><Route key={path} path={`/student/${path}`} element={<RoutedDashboard role="student"/>}/>)}
+      <Route path="/parent/dashboard" element={<RoutedDashboard role="parent"/>}/>
+      <Route path="/faculty/dashboard" element={<RoutedDashboard role="faculty"/>}/>
+      {['dashboard','students','attendance','fees','admissions','analytics'].map(path=><Route key={path} path={`/admin/${path}`} element={<RoutedDashboard role="admin"/>}/>)}
+      <Route path="*" element={<NotFound/>}/>
+    </Routes>
   </motion.div></AnimatePresence>
 }
