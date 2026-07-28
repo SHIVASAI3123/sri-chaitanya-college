@@ -14,6 +14,8 @@ import { useAuth } from './context/AppContexts'
 import { DEMO_PASSWORD } from './data/erpData'
 import { AdminAnalytics, AttendanceCalendar, FeePanel, PerformanceAnalytics, PredictionCard } from './components/erp/Analytics'
 import { FloatingActions, ScrollProgress } from './components/erp/SharedUI'
+import PremiumNavbar from './components/public/PremiumNavbar'
+import PremiumHero from './components/public/PremiumHero'
 
 const publicNav = ['Home', 'About', 'Courses', 'Results', 'Gallery', 'Admissions', 'Contact']
 const portalTypes = [
@@ -38,33 +40,6 @@ function Logo({ compact = false }) {
     <span className="brand-mark"><i>S</i><i>C</i></span>
     {!compact && <span><b><em>Sri Chaitanya</em> Junior College</b><small>KORUTLA · EST. 2019</small></span>}
   </button>
-}
-
-function PublicHeader({ onPortal }) {
-  const [open, setOpen] = useState(false)
-  useEffect(()=>{document.body.style.overflow=open?'hidden':'';const close=e=>e.key==='Escape'&&setOpen(false);addEventListener('keydown',close);return()=>{document.body.style.overflow='';removeEventListener('keydown',close)}},[open])
-  return <><div className="top-info"><div className="header-inner"><a href={`tel:${college.phone}`}><Phone/> 90525 34757</a><div><span>Admissions Open 2026–27</span><button onClick={onPortal}>Login</button></div></div></div><header className="public-header">
-    <div className="header-inner">
-      <Logo />
-      <nav className="desktop-nav">{publicNav.map(x => <a key={x} href={`#${x.toLowerCase().replace(' ', '-')}`}>{x}</a>)}</nav>
-      <div className="header-actions">
-        <button className="btn ghost desktop-only" onClick={onPortal}>Login</button>
-        <a className="btn primary desktop-only" href="#admissions">Apply Now <ArrowRight size={16}/></a>
-        <button className="icon-btn mobile-only" onClick={() => setOpen(!open)} aria-label="Menu">{open ? <X/> : <Menu/>}</button>
-      </div>
-    </div>
-    <AnimatePresence>{open && <motion.div className="mobile-menu" initial={{opacity:0,y:-8}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-8}}>
-      {publicNav.map(x => <a key={x} onClick={() => setOpen(false)} href={`#${x.toLowerCase().replace(' ', '-')}`}>{x}<ChevronRight size={16}/></a>)}
-      <button className="btn ghost" onClick={onPortal}>Login</button><a className="btn primary" href="#admissions">Apply Now</a>
-    </motion.div>}</AnimatePresence>
-  </header></>
-}
-
-function Hero() {
-  return <section className="hero" id="home">
-    <div className="ambient a1"/><div className="ambient a2"/>
-    <div className="page-shell hero-focused"><motion.div className="hero-message" initial={{opacity:0,y:18}} animate={{opacity:1,y:0}}><span className="pill"><Sparkles size={14}/> Admissions Open 2026–27</span><h1><span>Sri Chaitanya</span><b>Junior College</b><small>KORUTLA</small></h1><h2>Focused Learning. Disciplined Environment. Successful Future.</h2><p>Sri Chaitanya Junior College, Korutla, provides quality intermediate education through experienced faculty, personal attention, regular assessments and a disciplined learning environment.</p><div className="button-row"><a className="btn primary large" href="#admissions">Apply for Admission</a><a className="btn ghost large" href={`tel:${college.phone}`}>Call Now</a><a className="text-link" href={`https://wa.me/${college.whatsapp}`}>WhatsApp Us <ArrowRight/></a></div><div className="hero-trust"><span><CheckCircle2/> Established 2019</span><span><CheckCircle2/> Four intermediate groups</span><span><CheckCircle2/> Separate learning blocks</span></div></motion.div><motion.div className="hero-visual" initial={{opacity:0,scale:.97}} animate={{opacity:1,scale:1}}><div className="hero-frame-label">Sri Chaitanya · Korutla</div><img src="/images/college-hero.png" alt="Sri Chaitanya Junior College campus and students"/><div><b>Learning with purpose</b><span>MPC · BiPC · MEC · CEC</span><span>Personal guidance and regular assessment</span></div></motion.div></div>
-  </section>
 }
 
 function SectionHead({ eyebrow, title, text }) {
@@ -102,8 +77,8 @@ function GalleryShowcase() {
 
 export function PublicSite({ onPortal }) {
   const [enquirySent,setEnquirySent]=useState(false)
-  return <><ScrollProgress/><PublicHeader onPortal={onPortal}/><main>
-    <Hero/>
+  return <><ScrollProgress/><PremiumNavbar onLogin={onPortal}/><main>
+    <PremiumHero/>
     <section className="quick-courses"><div className="page-shell">{courses.map(c=><a href="#courses" key={c.code}>{c.code}<ArrowRight/></a>)}</div></section>
     <section className="stats-strip"><div className="page-shell">{stats.map(x=><div key={x.label}><b>{x.label==='Experienced Faculty Team'?'Dedicated':`${x.value.toLocaleString('en-IN')}${x.suffix}`}</b><span>{x.label}</span></div>)}</div></section>
     <section className="section" id="about"><div className="page-shell about-clean"><div><SectionHead eyebrow="About the college" title="About Sri Chaitanya Junior College" text="Sri Chaitanya Junior College, Korutla, is committed to quality intermediate education through disciplined teaching, regular assessments, individual attention and continuous academic support."/><img loading="lazy" src="/images/about.svg" alt="Students learning at Sri Chaitanya Junior College"/></div><div className="about-values">{[['Mission','Deliver disciplined, student-focused intermediate education.'],['Vision','Prepare confident students for higher education and responsible futures.'],['Values','Care, integrity, consistency and personal attention.']].map(x=><article key={x[0]}><h3>{x[0]}</h3><p>{x[1]}</p></article>)}</div></div></section>
