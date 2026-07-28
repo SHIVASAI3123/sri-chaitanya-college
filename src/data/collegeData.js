@@ -12,7 +12,7 @@ export const faculty = [
   {name:'Sri Shekar Reddy',role:'Correspondent',subject:'Institutional Leadership',image:'/images/faculty-2.svg',message:'Our vision is to provide quality education in a supportive and disciplined environment where students receive the right guidance to achieve academic success and prepare for a responsible future.'},
   {name:'Senior Lecturer',role:'Faculty',subject:'Mathematics',image:'/images/faculty-3.svg'}, {name:'Senior Lecturer',role:'Faculty',subject:'Physics',image:'/images/faculty-4.svg'}, {name:'Senior Lecturer',role:'Faculty',subject:'Chemistry',image:'/images/faculty-5.svg'}, {name:'Senior Lecturer',role:'Faculty',subject:'Commerce',image:'/images/faculty-6.svg'},
 ]
-export const gallery = [1,2,3,4,5,6].map((n)=>({src:`/images/gallery-${n}.svg`,alt:['Classroom learning','Student activity','Faculty guidance','College event','Academic celebration','Student life'][n-1]}))
+export const gallery = [1,2,3,4,5,6].map((n)=>({src:`/images/gallery-${n}.svg`,alt:['Classroom learning','Student activity','Faculty guidance','College event','Academic celebration','Student life'][n-1],category:['Classrooms','Activities','Classrooms','Events','Events','Campus'][n-1]}))
 
 // Temporary preview content. Replace with management-approved student records.
 export const resultHighlights = [
