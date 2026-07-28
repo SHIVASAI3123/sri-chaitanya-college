@@ -79,3 +79,22 @@
 .gallery-section{background:#fff;color:#111827}.gallery-section .section-head h2{color:#111827}.gallery-section .section-head>span{color:#12358f}.gallery-heading button{background:#f7f9fd}.gallery-heading button.active{background:#12358f;color:#fff}.masonry{gap:15px}.masonry button{border:1px solid #e4e9f2;border-radius:24px;box-shadow:0 18px 45px #12358f0d}.masonry button>span{opacity:0;transform:translateY(8px);transition:.3s}.masonry button:hover>span{opacity:1;transform:none}.results-showcase{background:linear-gradient(180deg,#f5f7fb,#fff)}.result-stories article:first-child{border-color:#cfd9ee;background:radial-gradient(circle at 90% 10%,#dce7ff,transparent 42%),#fff;box-shadow:0 25px 60px #12358f12}.notice-board{border-radius:26px;box-shadow:0 25px 65px #12358f0d}.testimonials{position:relative;overflow:hidden;background:#f5f7fb}.testimonials:after{content:"“";position:absolute;right:4vw;top:20px;color:#12358f08;font:800 300px Manrope}.testimonial-editorial{position:relative;z-index:2}.testimonial-editorial>article{background:linear-gradient(145deg,#ffffffeb,#ffffffc7);backdrop-filter:blur(20px)}footer{background:#0b1d52}
 @media(max-width:900px){.about-clean{grid-template-columns:1fr}.about-clean img{height:400px}.campus-card:nth-child(2),.campus-card:nth-child(2):hover{transform:none}.leadership-grid article{grid-template-columns:42% 58%}.leadership-grid article:nth-child(2){transform:none}}
 @media(max-width:600px){.about-clean img{height:310px;border-width:5px;border-radius:24px}.about-clean>div:first-child:after{right:10px}.about-values{padding-left:25px}.about-values article:before{left:-30px}.campus-grid{gap:16px}.campus-card{grid-template-rows:270px 1fr;border-radius:25px}.campus-photo{height:270px}.campus-card>div:last-child{padding:24px}.campus-card h3{font-size:23px}.leadership-grid article{grid-template-columns:1fr}.leadership-grid img{min-height:320px}.leadership-grid article>div{padding:26px}.masonry button>span{opacity:1;transform:none}}
+
+/* Shared design-system bindings */
+.page-shell,.signature-hero-inner{width:min(var(--sc-container),calc(100% - 40px))}
+.premium-navbar{border-color:var(--sc-border);border-radius:var(--sc-radius-lg);background:var(--sc-glass);box-shadow:inset 0 1px var(--sc-white),var(--sc-shadow-card)}
+.premium-login,.premium-apply,.keynote-actions a,.btn{transition:transform var(--sc-fast) var(--sc-ease),box-shadow var(--sc-normal) var(--sc-ease),border-color var(--sc-normal) var(--sc-ease),background var(--sc-normal) var(--sc-ease)}
+.premium-apply,.keynote-primary,.btn.primary{background:linear-gradient(145deg,#2851b5,var(--sc-blue));box-shadow:inset 0 1px #ffffff55,var(--sc-shadow-tiny)}
+.keynote-stage{border-color:var(--sc-border);border-radius:var(--sc-radius-2xl);box-shadow:inset 0 1px var(--sc-white),var(--sc-shadow-hero)}
+.keynote-badge,.keynote-index,.keynote-pathways,.quick-courses .page-shell{border-color:var(--sc-border);background:var(--sc-glass);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.section-head>span,.course-tag,.keynote-pathways small{color:var(--sc-blue);letter-spacing:.14em}
+.section-head h2{color:var(--sc-ink);font-weight:700;letter-spacing:-.045em}
+.section-head p,.course-card p,.campus-card p,.leadership-grid p{color:var(--sc-text)}
+.course-card,.campus-card,.leadership-grid article,.result-stories article,.testimonial-editorial>article,.enquiry{border-color:var(--sc-border);box-shadow:var(--sc-shadow-card)}
+.course-card:hover,.campus-card:hover,.result-stories article:hover{box-shadow:var(--sc-shadow-hover)}
+.course-card,.result-stories article,.notice-board article{transition:transform var(--sc-normal) var(--sc-ease),box-shadow var(--sc-normal) var(--sc-ease)}
+.enquiry label input,.enquiry label select,.enquiry label textarea{border-color:var(--sc-border);border-radius:var(--sc-radius-sm);background:var(--sc-warm)}
+.enquiry label input:focus,.enquiry label select:focus,.enquiry label textarea:focus{border-color:var(--sc-blue);box-shadow:0 0 0 4px rgba(18,53,143,.1)}
+.pill,.signature-badge,.keynote-badge,.signature-trust span{border-radius:var(--sc-radius-pill)}
+.modal-backdrop{z-index:var(--sc-z-overlay)}.portal-modal{border-radius:var(--sc-radius-xl);box-shadow:var(--sc-shadow-modal)}
+@media(max-width:600px){.page-shell,.signature-hero-inner{width:calc(100% - 28px)}}
