@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /login
+Disallow: /student
+Disallow: /parent
+Disallow: /faculty-dashboard
+Disallow: /admin
+
+Sitemap: https://www.scjckorutla.edu.in/sitemap.xml

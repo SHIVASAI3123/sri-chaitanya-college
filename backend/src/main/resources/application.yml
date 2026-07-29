@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: scjc-digital-campus
+  profiles:
+    default: dev
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: never
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+scjc:
+  cors:
+    allowed-origins: ${SCJC_CORS_ORIGINS:http://127.0.0.1:5192,http://localhost:5192}
