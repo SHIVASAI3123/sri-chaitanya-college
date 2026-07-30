@@ -9,8 +9,24 @@ import { initializeAnalytics } from './services/analytics'
 
 initializeAnalytics()
 
-if ('serviceWorker' in navigator && import.meta.env.PROD) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}))
+if ('serviceWorker' in navigator) {
+  if (import.meta.env.PROD) {
+    window.addEventListener('load', async () => {
+      try {
+        const registration = await navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' })
+        await registration.update()
+      } catch {
+        // The application remains fully usable when offline support is unavailable.
+      }
+    })
+  } else {
+    // A production worker can otherwise keep controlling the local mobile preview.
+    navigator.serviceWorker.getRegistrations()
+      .then(registrations => Promise.all(registrations.map(registration => registration.unregister())))
+      .then(() => caches.keys())
+      .then(keys => Promise.all(keys.filter(key => key.startsWith('scjc-')).map(key => caches.delete(key))))
+      .catch(() => {})
+  }
 }
 
 ReactDOM.createRoot(document.getElementById('root')).render(

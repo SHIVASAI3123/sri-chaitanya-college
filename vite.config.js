@@ -2,7 +2,32 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    {
+      name: 'sites-static-worker',
+      apply: 'build',
+      generateBundle() {
+        this.emitFile({
+          type: 'asset',
+          fileName: 'server/index.js',
+          source: `export default {
+  async fetch(request, env) {
+    const url = new URL(request.url)
+    if (url.pathname.startsWith('/api/')) {
+      return Response.json({ message: 'Service temporarily unavailable' }, { status: 503 })
+    }
+    const response = await env.ASSETS.fetch(request)
+    if (response.status !== 404 || request.method !== 'GET') return response
+    const acceptsHtml = request.headers.get('accept')?.includes('text/html')
+    return acceptsHtml ? env.ASSETS.fetch(new Request(new URL('/index.html', url), request)) : response
+  }
+}
+`,
+        })
+      },
+    },
+  ],
   server: {
     proxy: { '/api': { target: 'http://127.0.0.1:8080', changeOrigin: true } },
   },

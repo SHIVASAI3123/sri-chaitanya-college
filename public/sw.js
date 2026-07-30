@@ -1,4 +1,4 @@
-const CACHE = 'scjc-public-v1'
+const CACHE = 'scjc-public-v2'
 const PUBLIC_SHELL = ['/', '/offline.html', '/manifest.webmanifest', '/favicon.svg']
 const NEVER_CACHE = [/^\/api\//, /^\/login/, /^\/student/, /^\/parent/, /^\/faculty-dashboard/, /^\/admin/]
 
@@ -17,6 +17,15 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return
   const url = new URL(request.url)
   if (url.origin !== location.origin || NEVER_CACHE.some(pattern => pattern.test(url.pathname))) return
+
+  // Always ask the network for pages so a phone cannot remain pinned to an
+  // obsolete HTML shell after a deployment.
+  if (request.mode === 'navigate') {
+    event.respondWith(fetch(request, { cache: 'no-store' })
+      .catch(() => caches.match(request).then(cached => cached || caches.match('/') || caches.match('/offline.html'))))
+    return
+  }
+
   event.respondWith(fetch(request).then(response => {
     if (response.ok && response.type === 'basic') caches.open(CACHE).then(cache => cache.put(request, response.clone()))
     return response

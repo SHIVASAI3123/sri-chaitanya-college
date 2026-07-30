@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowUp, BellOff, BookOpen, CreditCard, ImageOff, SearchX } from 'lucide-react'
+import { ArrowUp, BellOff, BookOpen, CreditCard, ImageOff, MessageCircle, SearchX } from 'lucide-react'
 
 export function Skeleton({ className = '' }) { return <span aria-hidden="true" className={`skeleton ${className}`}/> }
 export function LoadingPanel() { return <div className="loading-panel" aria-label="Loading"><Skeleton/><Skeleton/><Skeleton/></div> }
@@ -16,5 +16,5 @@ export function ScrollProgress() {
 export function FloatingActions() {
   const [visible,setVisible]=useState(false)
   useEffect(()=>{const update=()=>setVisible(scrollY>550);addEventListener('scroll',update,{passive:true});return()=>removeEventListener('scroll',update)},[])
-  return <div className="floating-actions"><a className="whatsapp" href="https://wa.me/919052534757" aria-label="Chat with SCJC on WhatsApp">WA</a>{visible&&<button onClick={()=>scrollTo({top:0,behavior:'smooth'})} aria-label="Back to top"><ArrowUp/></button>}</div>
+  return <div className="floating-actions"><a className="whatsapp" href="https://wa.me/919052534757" aria-label="Chat with SCJC on WhatsApp"><MessageCircle/></a>{visible&&<button onClick={()=>scrollTo({top:0,behavior:'smooth'})} aria-label="Back to top"><ArrowUp/></button>}</div>
 }

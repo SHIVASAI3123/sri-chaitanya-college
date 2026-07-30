@@ -23,6 +23,7 @@ import PremiumClosingSections from './components/public/PremiumClosingSections'
 import PremiumAuth from './components/auth/PremiumAuth'
 import RouteMetadata from './components/seo/RouteMetadata'
 import InternalPublicPage from './components/public/InternalPublicPages'
+import StudentDashboard from './components/student/StudentDashboard'
 
 const portalTypes = [
   { id: 'student', label: 'Student', caption: 'Learning, progress & campus life', icon: GraduationCap },
@@ -48,6 +49,7 @@ const notices = [
   { type: 'Holiday', title: 'Bonalu holiday circular', date: '01 Aug' },
   { type: 'Academic', title: 'JEE practice material — Set 08', date: '03 Aug' },
 ]
+const featuredCourses = ['MPC','BiPC','CEC','MEC'].map(code=>courses.find(course=>course.code===code))
 function Logo({ compact = false }) {
   return <button className="brand" onClick={() => location.hash = 'home'} aria-label="Go home">
     <span className="brand-mark"><i>S</i><i>C</i></span>
@@ -90,7 +92,7 @@ function GalleryShowcase() {
 export function PublicSite({ onPortal }) {
   return <><a className="skip-link" href="#main-content">Skip to main content</a><ScrollProgress/><PremiumNavbar onLogin={onPortal}/><main id="main-content">
     <PremiumHero/>
-    <section className="quick-courses" aria-label="Featured programs"><div className="page-shell">{courses.map((c,i)=><a href="#courses" key={c.code}><span><GraduationCap/><b>{c.code}</b><small>{['EAPCET · JEE Main','NEET Coaching','CA Foundation','CA Foundation'][i]}</small></span><ArrowRight/></a>)}</div></section>
+    <section className="quick-courses" aria-label="Featured programs"><div className="page-shell">{featuredCourses.map((c,i)=><a href={`/courses/${c.code.toLowerCase()}`} key={c.code}><span><GraduationCap/><b>{c.code}</b><small>{['EAPCET · JEE Main','NEET Coaching','CA Foundation','CA Foundation'][i]}</small></span><ArrowRight/></a>)}</div></section>
     <PremiumHomeSections/>
     <PremiumClosingSections/>
   </main><FloatingActions/></>
@@ -183,7 +185,8 @@ function RoutedLogin({ forcedRole, mode='login' }) {
 }
 function RoutedDashboard({role}) {
   const {logout}=useAuth(),navigate=useNavigate()
-  return <Protected roles={[role.toUpperCase()]}><Dashboard role={role} onExit={()=>{logout();navigate('/')}}/></Protected>
+  const onExit=()=>{logout();navigate('/')}
+  return <Protected roles={[role.toUpperCase()]}>{role==='student'?<StudentDashboard onLogout={onExit}/>:<Dashboard role={role} onExit={onExit}/>}</Protected>
 }
 function Unauthorized() {
   const navigate=useNavigate()
@@ -213,7 +216,7 @@ export default function App() {
       <Route path="/courses/:course" element={<InternalRoute/>}/>
       <Route path="/login" element={<RoutedLogin forcedRole="student"/>}/><Route path="/admin/login" element={<RoutedLogin forcedRole="admin"/>}/><Route path="/login/:role" element={<RoutedLogin/>}/><Route path="/signup" element={<RoutedLogin mode="signup"/>}/><Route path="/forgot-password" element={<RoutedLogin mode="forgot"/>}/>
       <Route path="/unauthorized" element={<Unauthorized/>}/>
-      {['','dashboard','attendance','tests','assignments','performance','fees','calendar','downloads','announcements','profile','settings'].map(path=><Route key={path} path={`/student${path?`/${path}`:''}`} element={<RoutedDashboard role="student"/>}/>)}
+      {['','dashboard','attendance','tests','assignments','performance','subjects','fees','calendar','downloads','announcements','profile','settings'].map(path=><Route key={path} path={`/student${path?`/${path}`:''}`} element={<RoutedDashboard role="student"/>}/>)}
       {['','overview','dashboard','attendance','performance','tests','fees','remarks','announcements','calendar','profile','settings'].map(path=><Route key={path} path={`/parent${path?`/${path}`:''}`} element={<RoutedDashboard role="parent"/>}/>)}
       {['','classes','students','attendance','marks','assignments','announcements','reports','profile','settings'].map(path=><Route key={path} path={`/faculty-dashboard${path?`/${path}`:''}`} element={<RoutedDashboard role="faculty"/>}/>)}
       {['','students','parents','faculty','admissions','attendance','examinations','fees','notices','events','gallery','content','analytics','users','roles','settings'].map(path=><Route key={path} path={`/admin${path?`/${path}`:''}`} element={<RoutedDashboard role="admin"/>}/>)}
