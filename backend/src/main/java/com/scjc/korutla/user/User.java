@@ -5,7 +5,7 @@ import java.time.Instant;
 
 @Entity @Table(name="users", indexes={@Index(name="idx_users_email",columnList="email",unique=true)})
 public class User {
-  public enum Role { STUDENT, PARENT, FACULTY, ADMIN }
+  public enum Role { SUPER_ADMIN, ADMIN, FACULTY, STUDENT, PARENT }
   public enum Status { ACTIVE, INACTIVE, LOCKED, PENDING }
   @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id;
   @Column(nullable=false,unique=true,length=190) private String email;

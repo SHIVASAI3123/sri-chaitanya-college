@@ -28,7 +28,7 @@ export default function PremiumAuth({ mode='login', role='student', onRole, onMo
       <span className="auth-kicker"><ShieldCheck/> Secure digital campus</span>
       <h2>{title}</h2>
       <p>{mode==='login'?'Choose your workspace and continue securely.':mode==='signup'?'Join the Sri Chaitanya digital campus.':'We’ll guide you through secure account recovery.'}</p>
-      {mode==='login'&&<div className="auth-roles">{roles.map(x=><button type="button" className={role===x?'active':''} onClick={()=>onRole(x)} key={x}>{x}</button>)}</div>}
+      {mode==='login'&&<div className="auth-roles">{roles.map(x=><button type="button" className={role===x?'active':''} onClick={()=>{setCredentials(current=>({...current,email:`${x}@${accountDomain}`}));setError('');onRole(x)}} key={x}>{x}</button>)}</div>}
       <AnimatePresence mode="wait">{done?<motion.div className="auth-success" initial={{opacity:0,scale:.96}} animate={{opacity:1,scale:1}}><span><Check/></span><h3>{mode==='signup'?'Account request received':'Verification code sent'}</h3><p>{mode==='signup'?'Admissions will verify your details before access is activated.':'Check your email for the next secure step.'}</p><button onClick={()=>onMode('login')}>Return to login</button></motion.div>:<motion.form key={mode} onSubmit={submit} initial={{opacity:0,x:12}} animate={{opacity:1,x:0}}>
         {mode==='signup'&&<><label><input required placeholder=" "/><span>Full name</span></label><label><input required inputMode="tel" placeholder=" "/><span>Mobile number</span></label></>}
         <label><Mail/><input required type="email" value={mode==='login'?credentials.email:undefined} onChange={e=>setCredentials({...credentials,email:e.target.value})} placeholder=" "/><span>Email address</span></label>

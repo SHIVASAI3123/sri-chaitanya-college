@@ -15,7 +15,7 @@ public class AuthController {
   @PostMapping("/logout") ApiResponse<Void> logout(@Valid @RequestBody Refresh request){auth.logout(request.refreshToken());return ApiResponse.ok(null);}
   @GetMapping("/me") ApiResponse<AuthService.UserView> me(@AuthenticationPrincipal User user){return ApiResponse.ok(new AuthService.UserView(user.getId(),user.getEmail(),user.getLoginId(),user.getRole().name()));}
   @PostMapping("/forgot-password") ApiResponse<String> forgot(@RequestBody @Valid Forgot request){return ApiResponse.ok("If the account exists, reset instructions will be issued by the configured delivery provider.");}
-  public record Login(@Email @NotBlank String email,@NotBlank @Size(min=8,max=128) String password){}
+  public record Login(@NotBlank @Size(max=190) String email,@NotBlank @Size(min=8,max=128) String password){}
   public record Refresh(@NotBlank String refreshToken){}
   public record Forgot(@Email @NotBlank String email){}
 }

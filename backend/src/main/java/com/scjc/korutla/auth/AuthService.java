@@ -11,8 +11,8 @@ import org.springframework.transaction.annotation.Transactional;
 public class AuthService {
   private final UserRepository users; private final AuthSessionRepository sessions; private final PasswordEncoder encoder;
   public AuthService(UserRepository users,AuthSessionRepository sessions,PasswordEncoder encoder){this.users=users;this.sessions=sessions;this.encoder=encoder;}
-  @Transactional public Tokens login(String email,String password){
-    var user=users.findByEmailIgnoreCase(email).filter(u->u.getStatus()==User.Status.ACTIVE).orElseThrow(()->new BadCredentialsException("Invalid credentials"));
+  @Transactional public Tokens login(String identity,String password){
+    var user=users.findByEmailIgnoreCase(identity).or(()->users.findByLoginIdIgnoreCase(identity)).filter(u->u.getStatus()==User.Status.ACTIVE).orElseThrow(()->new BadCredentialsException("Invalid credentials"));
     if(!encoder.matches(password,user.getPasswordHash()))throw new BadCredentialsException("Invalid credentials");
     user.loggedIn(); var session=sessions.save(new AuthSession(user.getId(),token(),token()));
     return new Tokens(session.getAccessToken(),session.getRefreshToken(),900,UserView.from(user));

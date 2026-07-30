@@ -35,8 +35,10 @@ public class SecurityConfig {
     return http.csrf(c->c.disable()).cors(c->{})
       .sessionManagement(s->s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
       .authorizeHttpRequests(a->a.requestMatchers("/api/public/**","/api/auth/login","/api/auth/refresh","/api/auth/forgot-password","/actuator/health","/swagger-ui/**","/v3/api-docs/**").permitAll()
+        .requestMatchers("/api/system-admin/**").hasRole("SUPER_ADMIN")
         .requestMatchers("/api/student/**").hasRole("STUDENT").requestMatchers("/api/parent/**").hasRole("PARENT")
-        .requestMatchers("/api/faculty/**").hasRole("FACULTY").requestMatchers("/api/admin/**").hasRole("ADMIN").anyRequest().authenticated())
+        .requestMatchers("/api/faculty/**").hasRole("FACULTY")
+        .requestMatchers("/api/admin/**").hasAnyRole("ADMIN","SUPER_ADMIN").anyRequest().authenticated())
       .exceptionHandling(e->e
         .authenticationEntryPoint((req,res,ex)->{res.setStatus(401);res.setContentType(MediaType.APPLICATION_JSON_VALUE);mapper.writeValue(res.getOutputStream(),ApiError.of("UNAUTHENTICATED","Authentication required"));})
         .accessDeniedHandler((req,res,ex)->{res.setStatus(403);res.setContentType(MediaType.APPLICATION_JSON_VALUE);mapper.writeValue(res.getOutputStream(),ApiError.of("FORBIDDEN","Access denied"));}))

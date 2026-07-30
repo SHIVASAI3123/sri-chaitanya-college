@@ -24,6 +24,14 @@ import PremiumAuth from './components/auth/PremiumAuth'
 import RouteMetadata from './components/seo/RouteMetadata'
 import InternalPublicPage from './components/public/InternalPublicPages'
 import StudentDashboard from './components/student/StudentDashboard'
+import FacultyPortal from './components/faculty/FacultyPortal'
+import FacultyLogin from './components/faculty/FacultyLogin'
+import { AdminTimetableManager } from './components/faculty/FacultyTimetable'
+import FeeManagement from './components/admin/FeeManagement'
+import AdmissionCRM from './components/admin/AdmissionCRM'
+import ExecutiveDashboard from './components/admin/ExecutiveDashboard'
+import SystemAdminDashboard from './components/system/SystemAdminDashboard'
+import { homeForRole, UserRole } from './permissions/rbac'
 
 const portalTypes = [
   { id: 'student', label: 'Student', caption: 'Learning, progress & campus life', icon: GraduationCap },
@@ -31,12 +39,12 @@ const portalTypes = [
   { id: 'faculty', label: 'Faculty', caption: 'Teach, evaluate & inspire', icon: BookOpen },
   { id: 'admin', label: 'Admin', caption: 'Operate the entire institution', icon: ShieldCheck },
 ]
-const portalHome = role => role.toLowerCase()==='faculty'?'/faculty-dashboard':`/${role.toLowerCase()}`
+const portalHome = homeForRole
 const dashboardMenus = {
   student: ['Overview','Attendance','Tests','Performance','Assignments','Fees','Calendar','Downloads','Announcements','Profile','Settings'],
   parent: ['Overview','Attendance','Performance','Tests','Fees','Remarks','Announcements','Calendar','Profile','Settings'],
   faculty: ['Overview','Classes','Students','Attendance','Marks','Assignments','Announcements','Reports','Profile','Settings'],
-  admin: ['Overview','Students','Parents','Faculty','Admissions','Attendance','Examinations','Fees','Notices','Events','Gallery','Content','Analytics','Users','Roles','Settings'],
+  admin: ['Overview','Admissions','Students','Faculty','Attendance','Weekly Tests','Assignments','Study Materials','Timetable','Fees','Reports','Analytics','Communication','Settings'],
 }
 const mobilePortalMenus = {
   student:['Overview','Attendance','Tests','Performance','Profile'],
@@ -135,7 +143,11 @@ function Dashboard({ role, onExit }) {
 function DashboardContent({role,active}) {
   const admin = role==='admin', facultyRole=role==='faculty'
   const moduleKey=active.toLowerCase().replaceAll(' ','-')
-  if (admin && (active==='Overview'||active==='Analytics')) return <main className="dash-content"><div className="page-title"><div><span>Institution intelligence</span><h1>{active==='Analytics'?'Analytics command centre':'Good morning, Admin.'}</h1><p>Live-ready operational visibility across academics, admissions, finance and digital reach.</p></div><button className="btn primary">Export report <Download size={16}/></button></div><AdminAnalytics/></main>
+  if (admin && active==='Overview') return <main className="dash-content executive-admin-content"><ExecutiveDashboard/></main>
+  if (admin && active==='Analytics') return <main className="dash-content"><div className="page-title"><div><span>Institution intelligence</span><h1>Analytics command centre</h1><p>Live-ready operational visibility across academics, admissions, finance and digital reach.</p></div><button className="btn primary">Export report <Download size={16}/></button></div><AdminAnalytics/></main>
+  if (admin && active==='Timetable') return <main className="dash-content"><div className="page-title"><div><span>Academic scheduling</span><h1>Timetable Management</h1><p>Create conflict-free schedules, assign rooms and prepare published timetable updates.</p></div></div><AdminTimetableManager/></main>
+  if (admin && active==='Fees') return <main className="dash-content fee-admin-content"><FeeManagement/></main>
+  if (admin && active==='Admissions') return <main className="dash-content crm-admin-content"><AdmissionCRM/></main>
   if(portalModules[role]?.[moduleKey])return <PortalModule role={role} module={moduleKey}/>
   if ((role==='student'||role==='parent') && ['Attendance','Performance','Overview','Fee Status','Fee Details'].includes(active)) {
     const parent = role==='parent'
@@ -178,15 +190,21 @@ function Protected({roles,children}) {
   return <SessionGuard>{children}</SessionGuard>
 }
 function RoutedLogin({ forcedRole, mode='login' }) {
-  const {role='student'}=useParams(), navigate=useNavigate(), {user,login}=useAuth()
+  const {role='student'}=useParams(), navigate=useNavigate(), {user,login,logout}=useAuth()
   const safeRole=forcedRole || (portalTypes.some(x=>x.id===role)?role:'student')
+  if(safeRole==='faculty'&&mode==='login') return <Navigate to="/faculty/login" replace/>
   if(user) return <Navigate to={portalHome(user.role)} replace/>
-  return <PremiumAuth mode={mode} role={safeRole} onBack={()=>navigate('/')} onRole={next=>navigate(`/login/${next}`)} onMode={next=>navigate(next==='login'?`/login/${safeRole}`:next==='forgot'?'/forgot-password':'/signup')} onLogin={async(email,password)=>{const next=await login(email,password);navigate(portalHome(next.role))}}/>
+  return <PremiumAuth mode={mode} role={safeRole} onBack={()=>navigate('/')} onRole={next=>navigate(`/login/${next}`)} onMode={next=>navigate(next==='login'?`/login/${safeRole}`:next==='forgot'?'/forgot-password':'/signup')} onLogin={async(email,password)=>{const next=await login(email,password);if(next.role!==safeRole.toUpperCase()){await logout();throw new Error(`This account cannot access the ${safeRole} portal`)}navigate(portalHome(next.role))}}/>
+}
+function RoutedFacultyLogin() {
+  const navigate=useNavigate(), {user,login,logout}=useAuth()
+  if(user) return <Navigate to={portalHome(user.role)} replace/>
+  return <FacultyLogin onBack={()=>navigate('/')} onForgot={()=>navigate('/forgot-password')} onLogin={async(identity,password)=>{const next=await login(identity,password);if(next.role!==UserRole.FACULTY){await logout();throw new Error('Only Faculty accounts can access this portal')}navigate('/faculty/dashboard')}}/>
 }
 function RoutedDashboard({role}) {
   const {logout}=useAuth(),navigate=useNavigate()
   const onExit=()=>{logout();navigate('/')}
-  return <Protected roles={[role.toUpperCase()]}>{role==='student'?<StudentDashboard onLogout={onExit}/>:<Dashboard role={role} onExit={onExit}/>}</Protected>
+  return <Protected roles={[role.toUpperCase()]}>{role==='student'?<StudentDashboard onLogout={onExit}/>:role==='faculty'?<FacultyPortal onLogout={onExit}/>:<Dashboard role={role} onExit={onExit}/>}</Protected>
 }
 function Unauthorized() {
   const navigate=useNavigate()
@@ -214,12 +232,14 @@ export default function App() {
       <Route path="/" element={<PublicRoute/>}/>
       {['/about','/courses','/faculty','/results','/gallery','/campus-life','/admissions','/contact','/notices','/events'].map(path=><Route key={path} path={path} element={<InternalRoute/>}/>)}
       <Route path="/courses/:course" element={<InternalRoute/>}/>
-      <Route path="/login" element={<RoutedLogin forcedRole="student"/>}/><Route path="/admin/login" element={<RoutedLogin forcedRole="admin"/>}/><Route path="/login/:role" element={<RoutedLogin/>}/><Route path="/signup" element={<RoutedLogin mode="signup"/>}/><Route path="/forgot-password" element={<RoutedLogin mode="forgot"/>}/>
+      <Route path="/login" element={<RoutedLogin forcedRole="student"/>}/><Route path="/admin/login" element={<RoutedLogin forcedRole="admin"/>}/><Route path="/faculty/login" element={<RoutedFacultyLogin/>}/><Route path="/login/:role" element={<RoutedLogin/>}/><Route path="/signup" element={<RoutedLogin mode="signup"/>}/><Route path="/forgot-password" element={<RoutedLogin mode="forgot"/>}/>
       <Route path="/unauthorized" element={<Unauthorized/>}/>
       {['','dashboard','attendance','tests','assignments','performance','subjects','fees','calendar','downloads','announcements','profile','settings'].map(path=><Route key={path} path={`/student${path?`/${path}`:''}`} element={<RoutedDashboard role="student"/>}/>)}
       {['','overview','dashboard','attendance','performance','tests','fees','remarks','announcements','calendar','profile','settings'].map(path=><Route key={path} path={`/parent${path?`/${path}`:''}`} element={<RoutedDashboard role="parent"/>}/>)}
-      {['','classes','students','attendance','marks','assignments','announcements','reports','profile','settings'].map(path=><Route key={path} path={`/faculty-dashboard${path?`/${path}`:''}`} element={<RoutedDashboard role="faculty"/>}/>)}
-      {['','students','parents','faculty','admissions','attendance','examinations','fees','notices','events','gallery','content','analytics','users','roles','settings'].map(path=><Route key={path} path={`/admin${path?`/${path}`:''}`} element={<RoutedDashboard role="admin"/>}/>)}
+      {['dashboard','attendance','weekly-tests','assignments','study-materials','students','timetable','announcements','profile'].map(path=><Route key={path} path={`/faculty/${path}`} element={<RoutedDashboard role="faculty"/>}/>)}
+      <Route path="/faculty-dashboard/*" element={<Navigate to="/faculty/dashboard" replace/>}/>
+      {['','admissions','students','faculty','attendance','weekly-tests','assignments','study-materials','timetable','fees','reports','analytics','communication','settings'].map(path=><Route key={path} path={`/admin${path?`/${path}`:''}`} element={<RoutedDashboard role="admin"/>}/>)}
+      <Route path="/system-admin" element={<Protected roles={[UserRole.SUPER_ADMIN]}><SystemAdminDashboard/></Protected>}/>
       <Route path="*" element={<NotFound/>}/>
     </Routes>
   </motion.div></AnimatePresence></>

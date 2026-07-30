@@ -5,5 +5,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface UserRepository extends JpaRepository<User,Long> {
   Optional<User> findByEmailIgnoreCase(String email);
+  Optional<User> findByLoginIdIgnoreCase(String loginId);
   boolean existsByEmailIgnoreCase(String email);
 }

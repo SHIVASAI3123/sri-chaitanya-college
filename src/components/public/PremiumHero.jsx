@@ -20,7 +20,7 @@ export default function PremiumHero() {
         <h1 aria-label="Sri Chaitanya Junior College Korutla"><motion.span initial={{opacity:0,y:28}} animate={{opacity:1,y:0}} transition={{delay:.18}}>Sri Chaitanya</motion.span><motion.b initial={{opacity:0,y:28}} animate={{opacity:1,y:0}} transition={{delay:.25}}>Junior College</motion.b><motion.small initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:.32}}>KORUTLA</motion.small></h1>
         <SocialLinks/>
         <motion.figure className="hero-campus-photo" initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{delay:.35}}>
-          <img src="/images/college-hero.png" alt="Sri Chaitanya Junior College Korutla campus" width="1600" height="1067" fetchPriority="high"/>
+          <img src="/images/college-hero.png" alt="Sri Chaitanya Junior College Korutla campus" width="2500" height="2000" fetchPriority="high"/>
           <figcaption><Check/> Separate Campuses for Girls &amp; Boys</figcaption>
         </motion.figure>
         <motion.h2 className="hero-mission" initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{delay:.4}}>Shaping Future Leaders Through Excellence.</motion.h2>
