@@ -32,6 +32,7 @@ import AdmissionCRM from './components/admin/AdmissionCRM'
 import ExecutiveDashboard from './components/admin/ExecutiveDashboard'
 import SystemAdminDashboard from './components/system/SystemAdminDashboard'
 import { homeForRole, UserRole } from './permissions/rbac'
+import ProfileImage from './components/ProfileImage'
 
 const portalTypes = [
   { id: 'student', label: 'Student', caption: 'Learning, progress & campus life', icon: GraduationCap },
@@ -79,7 +80,7 @@ function CampusAndStory() {
 function LeadershipAndLife() {
   const [story,setStory]=useState(0)
   return <>
-    <section className="section leadership-section" id="faculty"><div className="page-shell"><SectionHead eyebrow="The people who guide us" title="Our Guiding Team"/><div className="leadership-grid">{faculty.slice(0,2).map((p)=><article key={p.name}><img loading="lazy" src={p.image} alt={`${p.name}, ${p.role}`}/><div><span>{p.role}</span><h3>{p.name}</h3><Quote/><p>“{p.message}”</p></div></article>)}</div></div></section>
+    <section className="section leadership-section" id="faculty"><div className="page-shell"><SectionHead eyebrow="The people who guide us" title="Our Guiding Team"/><div className="leadership-grid">{faculty.slice(0,2).map((p)=><article key={p.name}><ProfileImage loading="lazy" src={p.image} alt={`${p.name}, ${p.role}`}/><div><span>{p.role}</span><h3>{p.name}</h3><Quote/><p>“{p.message}”</p></div></article>)}</div></div></section>
     <section className="section life-section"><div className="page-shell"><SectionHead eyebrow="Student life" title="Learning beyond the textbook."/><div className="life-grid">{[['Academic Activities & Weekly Tests',ClipboardCheck],['Sports & Competitions',Trophy],['Cultural Events & Celebrations',Sparkles],['Career Guidance',GraduationCap]].map(([x,Icon])=><article key={x}><Icon/><h3>{x}</h3><p>Purposeful experiences that develop confidence, teamwork and direction.</p></article>)}</div></div></section>
     <section className="section testimonials"><div className="page-shell testimonial-editorial"><div><SectionHead eyebrow="Voices of our community" title="Trusted by students. Valued by parents."/><div className="slider-controls"><button aria-label="Previous testimonial" onClick={()=>setStory((story+2)%3)}>←</button><span>{story+1} / 3</span><button aria-label="Next testimonial" onClick={()=>setStory((story+1)%3)}>→</button></div></div><motion.article key={story} initial={{opacity:0,y:10}} animate={{opacity:1,y:0}}><Quote/><p>“{testimonials[story].quote}”</p><b>{testimonials[story].name}</b><span>{testimonials[story].category} · Temporary testimonial</span><i style={{width:`${(story+1)*33.33}%`}}/></motion.article></div></section>
   </>
@@ -239,6 +240,8 @@ export default function App() {
       {['dashboard','attendance','weekly-tests','assignments','study-materials','students','timetable','announcements','profile'].map(path=><Route key={path} path={`/faculty/${path}`} element={<RoutedDashboard role="faculty"/>}/>)}
       <Route path="/faculty-dashboard/*" element={<Navigate to="/faculty/dashboard" replace/>}/>
       {['','admissions','students','faculty','attendance','weekly-tests','assignments','study-materials','timetable','fees','reports','analytics','communication','settings'].map(path=><Route key={path} path={`/admin${path?`/${path}`:''}`} element={<RoutedDashboard role="admin"/>}/>)}
+      <Route path="/principal/dashboard" element={<RoutedDashboard role="admin"/>}/>
+      <Route path="/correspondent/dashboard" element={<RoutedDashboard role="admin"/>}/>
       <Route path="/system-admin" element={<Protected roles={[UserRole.SUPER_ADMIN]}><SystemAdminDashboard/></Protected>}/>
       <Route path="*" element={<NotFound/>}/>
     </Routes>

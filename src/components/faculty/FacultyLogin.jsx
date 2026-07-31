@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ArrowLeft, ArrowRight, BookOpen, Check, Eye, EyeOff, LockKeyhole, ShieldCheck, UserRound } from 'lucide-react'
 import { DEMO_PASSWORD } from '../../data/erpData'
+import { isDemoMode } from '../../services/authService'
 
 export default function FacultyLogin({onBack,onLogin,onForgot}) {
   const [show,setShow]=useState(false), [error,setError]=useState('')
@@ -8,7 +9,7 @@ export default function FacultyLogin({onBack,onLogin,onForgot}) {
   const submit=async event=>{
     event.preventDefault();setError('')
     try {
-      const identity=import.meta.env.VITE_DEMO_MODE==='true'?'faculty@scjc.demo':credentials.employeeId
+      const identity=isDemoMode?'faculty@scjc.demo':credentials.employeeId
       await onLogin(identity,credentials.password)
     } catch(err) { setError(err.message) }
   }

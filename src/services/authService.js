@@ -2,9 +2,10 @@ import { demoAccounts, DEMO_PASSWORD } from '../data/erpData'
 import { apiRequest, tokenStorage } from './api'
 
 const USER_KEY = 'scjc_demo_user'
+export const isDemoMode = import.meta.env.VITE_DEMO_MODE === 'true' || !import.meta.env.VITE_API_URL
 export const authService = {
   async login(email, password) {
-    if (import.meta.env.VITE_DEMO_MODE === 'true') {
+    if (isDemoMode) {
       const account = demoAccounts[email.toLowerCase()]
       if (!account || password !== DEMO_PASSWORD) throw new Error('Invalid demo credentials')
       const user = { email: email.toLowerCase(), ...account }
@@ -20,14 +21,14 @@ export const authService = {
   },
   async logout() {
     const refreshToken = tokenStorage.getRefresh()
-    try { if (refreshToken && import.meta.env.VITE_DEMO_MODE !== 'true') await apiRequest('/auth/logout', { method: 'POST', body: JSON.stringify({ refreshToken }) }) } finally {
+    try { if (refreshToken && !isDemoMode) await apiRequest('/auth/logout', { method: 'POST', body: JSON.stringify({ refreshToken }) }) } finally {
       tokenStorage.clear()
       localStorage.removeItem(USER_KEY)
     }
   },
   async currentUser() {
     if (!tokenStorage.getAccess()) return null
-    if (import.meta.env.VITE_DEMO_MODE === 'true') {
+    if (isDemoMode) {
       try { return JSON.parse(localStorage.getItem(USER_KEY)) } catch { return null }
     }
     try {

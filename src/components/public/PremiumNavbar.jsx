@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, LayoutDashboard, LogIn, LogOut, Menu, MessageCircle, Phone, Settings, UserRound, X } from 'lucide-react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AppContexts'
 import { homeForRole, UserRole } from '../../permissions/rbac'
 
@@ -55,11 +55,11 @@ export default function PremiumNavbar({ onLogin }) {
     </div></div>
     <header className={`premium-nav-shell ${scrolled?'is-scrolled':''}`}>
       <div className="premium-navbar">
-        <a className="premium-brand" href="#home" aria-label="Sri Chaitanya Junior College home">
+        <Link className="premium-brand" to="/" aria-label="Sri Chaitanya Junior College home">
           <span className="premium-monogram"><i>S</i><i>C</i></span>
           <span><b><em>Sri Chaitanya</em><small>Junior College</small></b><small>KORUTLA</small></span>
-        </a>
-        <nav>{links.map(x=><a className={active(x)?'active':''} aria-current={active(x)?'page':undefined} key={x} href={href(x)}>{x}</a>)}</nav>
+        </Link>
+        <nav>{links.map(x=><NavLink className={({isActive})=>isActive?'active':''} key={x} to={href(x)} end={x==='Home'}>{x}</NavLink>)}</nav>
         <div className="premium-nav-actions"><button className="premium-login" onClick={onLogin}>{user&&!hiddenDeveloper?'Portal':'Login'}</button><div className="profile-menu-wrap" ref={profileRef}><button ref={profileTrigger} className="premium-profile" aria-label={user?'Open profile menu':'Choose a portal'} aria-expanded={profileOpen} aria-controls="profile-dropdown" onClick={openProfile}>{user?<span>{user.name?.split(' ').map(x=>x[0]).slice(0,2).join('')}</span>:<UserRound/>}</button><AnimatePresence>{profileOpen&&<motion.div id="profile-dropdown" className="profile-dropdown" role="menu" initial={{opacity:0,scale:.96,y:-6}} animate={{opacity:1,scale:1,y:0}} exit={{opacity:0,scale:.97,y:-5}} transition={{duration:.2}}><header><span>{user.name}</span><small>{user.email}</small></header>{!hiddenDeveloper&&<><button role="menuitem" onClick={()=>navigate(userBase)}><LayoutDashboard/>Dashboard</button><button role="menuitem" onClick={()=>navigate(`${userBase}/profile`)}><UserRound/>My Profile</button>{[UserRole.STUDENT,UserRole.PARENT].includes(user.role)&&<button role="menuitem" onClick={()=>navigate(`${userBase}/settings`)}><Settings/>Settings</button>}</>}<button role="menuitem" onClick={()=>{logout();setProfileOpen(false)}}><LogOut/>Logout</button></motion.div>}</AnimatePresence></div></div>
         <div className="premium-mobile-actions"><button className="mobile-login-action" aria-label="Login" onClick={onLogin}><LogIn/></button><button className="mobile-profile-action" aria-label={user?'Open profile':'Choose a profile'} onClick={()=>user&&!hiddenDeveloper?navigate(`${userBase}/profile`):onLogin()}>{user?<span>{user.name?.split(' ').map(x=>x[0]).slice(0,2).join('')}</span>:<UserRound/>}</button></div>
         <button className="premium-menu" aria-label={open?'Close menu':'Open menu'} aria-expanded={open} aria-controls="mobile-navigation" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button>

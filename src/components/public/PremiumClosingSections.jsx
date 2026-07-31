@@ -21,9 +21,9 @@ const facultyMembers = [
   {id:13,name:'Name to be updated',role:'Senior Lecturer',subject:'Sanskrit',experience:'Experience to be updated',shortDescription:'Supports language accuracy, interpretation and confident preparation for board examinations.',image:FACULTY_CONTACT_SHEET,cropIndex:12,category:'faculty'},
 ]
 const stories = [
-  {name:'Harika',course:'MPC',achievement:'Top academic performer',story:'Weekly reviews helped me understand where to improve and approach every examination with a clear plan.',parent:'The mentoring gave her focus, confidence and a dependable routine.',image:'/images/faculty-5.svg'},
-  {name:'Aadhya',course:'BiPC',achievement:'Future medical aspirant',story:'My teachers made complex topics approachable and always found time for individual doubts.',parent:'We value the regular updates and the personal attention she receives.',image:'/images/faculty-6.svg'},
-  {name:'Rahul',course:'MEC',achievement:'Commerce excellence',story:'The structured environment helped me become more disciplined and ambitious about my future.',parent:'His progress has been visible both academically and personally.',image:'/images/faculty-3.svg'},
+  {name:'Harika',course:'MPC',achievement:'Top academic performer',story:'Weekly reviews helped me understand where to improve and approach every examination with a clear plan.',parent:'The mentoring gave her focus, confidence and a dependable routine.',image:'/images/students/harika.svg'},
+  {name:'Aadhya',course:'BiPC',achievement:'Future medical aspirant',story:'My teachers made complex topics approachable and always found time for individual doubts.',parent:'We value the regular updates and the personal attention she receives.',image:'/images/students/aadhya.svg'},
+  {name:'Rahul',course:'MEC',achievement:'Commerce excellence',story:'The structured environment helped me become more disciplined and ambitious about my future.',parent:'His progress has been visible both academically and personally.',image:'/images/students/rahul.svg'},
 ]
 const galleryItems = [
   {title:'Classroom Learning',category:'Academics',image:'/images/gallery-1.svg'},

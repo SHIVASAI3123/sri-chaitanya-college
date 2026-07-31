@@ -2,12 +2,13 @@ import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, Check, Eye, EyeOff, GraduationCap, LockKeyhole, Mail, ShieldCheck, Sparkles } from 'lucide-react'
 import { DEMO_PASSWORD } from '../../data/erpData'
+import { isDemoMode } from '../../services/authService'
 
 const roles = ['student','parent','faculty','admin']
 
 export default function PremiumAuth({ mode='login', role='student', onRole, onMode, onBack, onLogin }) {
   const [show,setShow]=useState(false), [error,setError]=useState(''), [done,setDone]=useState(false)
-  const accountDomain = import.meta.env.VITE_DEMO_MODE === 'true' ? 'scjc.demo' : 'scjc.local'
+  const accountDomain = isDemoMode ? 'scjc.demo' : 'scjc.local'
   const [credentials,setCredentials]=useState({email:`${role}@${accountDomain}`,password:DEMO_PASSWORD})
   const title=mode==='signup'?'Create your SCJC account':mode==='forgot'?'Recover your account':'Welcome back'
   const submit=async e=>{

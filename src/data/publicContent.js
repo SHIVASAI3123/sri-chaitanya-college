@@ -40,8 +40,8 @@ export const programs = {
 }
 
 export const leadership = [
-  {name:'Sri Shekar Reddy',role:'Correspondent',image:'/images/faculty-2.svg',message:'We aim to provide focused education that prepares students for responsible and successful futures.'},
-  {name:'Smt. Swetha Reddy',role:'Principal',image:'/images/faculty-1.svg',message:'Every student receives guidance, encouragement and a clear path toward academic confidence.'},
+  {name:'Sri Shekar Reddy',role:'Correspondent',image:'/images/correspondent/correspondent.svg',message:'We aim to provide focused education that prepares students for responsible and successful futures.'},
+  {name:'Smt. Swetha Reddy',role:'Principal',image:'/images/principal/principal.svg',message:'Every student receives guidance, encouragement and a clear path toward academic confidence.'},
 ]
 export const values=['Discipline','Academic Excellence','Personal Attention','Integrity','Continuous Improvement','Parent Partnership']
 export const editableJourney=['2019 — College established','Academic programs expanded','Competitive coaching strengthened','Student mentoring improved','Digital academic systems introduced']

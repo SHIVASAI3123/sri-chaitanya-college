@@ -8,9 +8,18 @@ export const courses = [
   {code:'CEC',title:'Civics, Economics & Commerce',text:'A practical foundation for law, public service and social sciences.',tag:'Civil pathway'},
 ]
 export const faculty = [
-  {name:'Smt. Swetha Reddy',role:'Principal',subject:'Academic Leadership',image:'/images/faculty-1.svg',message:'At Sri Chaitanya Junior College, we believe every student has the potential to succeed. Through discipline, personal attention, regular guidance and encouragement, we help students build confidence, knowledge and a strong academic foundation.'},
-  {name:'Sri Shekar Reddy',role:'Correspondent',subject:'Institutional Leadership',image:'/images/faculty-2.svg',message:'Our vision is to provide quality education in a supportive and disciplined environment where students receive the right guidance to achieve academic success and prepare for a responsible future.'},
-  {name:'Senior Lecturer',role:'Faculty',subject:'Mathematics',image:'/images/faculty-3.svg'}, {name:'Senior Lecturer',role:'Faculty',subject:'Physics',image:'/images/faculty-4.svg'}, {name:'Senior Lecturer',role:'Faculty',subject:'Chemistry',image:'/images/faculty-5.svg'}, {name:'Senior Lecturer',role:'Faculty',subject:'Commerce',image:'/images/faculty-6.svg'},
+  {name:'Smt. Swetha Reddy',role:'Principal',subject:'Academic Leadership',image:'/images/principal/principal.svg',message:'At Sri Chaitanya Junior College, we believe every student has the potential to succeed. Through discipline, personal attention, regular guidance and encouragement, we help students build confidence, knowledge and a strong academic foundation.'},
+  {name:'Sri Shekar Reddy',role:'Correspondent',subject:'Institutional Leadership',image:'/images/correspondent/correspondent.svg',message:'Our vision is to provide quality education in a supportive and disciplined environment where students receive the right guidance to achieve academic success and prepare for a responsible future.'},
+  {name:'Senior Lecturer',role:'Faculty',subject:'Mathematics A',image:'/images/faculty/maths-a.svg'},
+  {name:'Senior Lecturer',role:'Faculty',subject:'Mathematics B',image:'/images/faculty/maths-b.svg'},
+  {name:'Senior Lecturer',role:'Faculty',subject:'Physics',image:'/images/faculty/physics.svg'},
+  {name:'Senior Lecturer',role:'Faculty',subject:'Chemistry',image:'/images/faculty/chemistry.svg'},
+  {name:'Senior Lecturer',role:'Faculty',subject:'Botany',image:'/images/faculty/botany.svg'},
+  {name:'Senior Lecturer',role:'Faculty',subject:'Zoology',image:'/images/faculty/zoology.svg'},
+  {name:'Senior Lecturer',role:'Faculty',subject:'Commerce',image:'/images/faculty/commerce.svg'},
+  {name:'Senior Lecturer',role:'Faculty',subject:'Civics',image:'/images/faculty/civics.svg'},
+  {name:'Senior Lecturer',role:'Faculty',subject:'English',image:'/images/faculty/english.svg'},
+  {name:'Senior Lecturer',role:'Faculty',subject:'Sanskrit',image:'/images/faculty/sanskrit.svg'},
 ]
 export const gallery = [1,2,3,4,5,6].map((n)=>({src:`/images/gallery-${n}.svg`,alt:['Classroom learning','Student activity','Faculty guidance','College event','Academic celebration','Student life'][n-1],category:['Classrooms','Activities','Classrooms','Events','Events','Campus'][n-1]}))
 
