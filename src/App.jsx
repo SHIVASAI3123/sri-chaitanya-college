@@ -34,6 +34,7 @@ import SystemAdminDashboard from './components/system/SystemAdminDashboard'
 import { homeForRole, UserRole } from './permissions/rbac'
 import ProfileImage from './components/ProfileImage'
 import Landing from './components/landing/Landing'
+import CoursePage from './components/landing/CoursePage'
 
 const portalTypes = [
   { id: 'student', label: 'Student', caption: 'Learning, progress & campus life', icon: GraduationCap },
@@ -214,6 +215,10 @@ function PublicRoute() {
   const [portal,setPortal]=useState(false),navigate=useNavigate()
   return <><PublicSite onPortal={()=>setPortal(true)}/><AnimatePresence>{portal&&<PortalPicker onClose={()=>setPortal(false)} onSelect={role=>{setPortal(false);navigate(role==='admin'?'/admin/login':'/login')}}/>}</AnimatePresence></>
 }
+function CourseRoute() {
+  const [portal,setPortal]=useState(false),navigate=useNavigate()
+  return <><CoursePage onPortal={()=>setPortal(true)} NotFound={NotFound}/><AnimatePresence>{portal&&<PortalPicker onClose={()=>setPortal(false)} onSelect={role=>{setPortal(false);navigate(role==='admin'?'/admin/login':'/login')}}/>}</AnimatePresence></>
+}
 function InternalRoute() {
   const [portal,setPortal]=useState(false),navigate=useNavigate()
   return <><InternalPublicPage onLogin={()=>setPortal(true)}/><AnimatePresence>{portal&&<PortalPicker onClose={()=>setPortal(false)} onSelect={role=>{setPortal(false);navigate(role==='admin'?'/admin/login':`/login/${role}`)}}/>}</AnimatePresence></>
@@ -226,8 +231,9 @@ export default function App() {
   return <><RouteMetadata/><AnimatePresence mode="wait"><motion.div key={location.pathname} initial={{opacity:0,y:6}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-4}} transition={{duration:.22}}>
     <Routes>
       <Route path="/" element={<PublicRoute/>}/>
-      {['/about','/courses','/faculty','/results','/gallery','/campus-life','/admissions','/contact','/notices','/events'].map(path=><Route key={path} path={path} element={<InternalRoute/>}/>)}
-      <Route path="/courses/:course" element={<InternalRoute/>}/>
+      {[['/about','/#why'],['/courses','/#programs'],['/faculty','/#faculty'],['/results','/#results'],['/gallery','/#campus'],['/campus-life','/#campus'],['/admissions','/#apply'],['/contact','/#contact']].map(([path,to])=><Route key={path} path={path} element={<Navigate to={to} replace/>}/>)}
+      {['/notices','/events'].map(path=><Route key={path} path={path} element={<InternalRoute/>}/>)}
+      <Route path="/courses/:course" element={<CourseRoute/>}/>
       <Route path="/login" element={<RoutedLogin forcedRole="student"/>}/><Route path="/admin/login" element={<RoutedLogin forcedRole="admin"/>}/><Route path="/faculty/login" element={<RoutedFacultyLogin/>}/><Route path="/login/:role" element={<RoutedLogin/>}/><Route path="/signup" element={<RoutedLogin mode="signup"/>}/><Route path="/forgot-password" element={<RoutedLogin mode="forgot"/>}/>
       <Route path="/unauthorized" element={<Unauthorized/>}/>
       {['','dashboard','attendance','tests','assignments','performance','subjects','fees','calendar','downloads','announcements','profile','settings'].map(path=><Route key={path} path={`/student${path?`/${path}`:''}`} element={<RoutedDashboard role="student"/>}/>)}

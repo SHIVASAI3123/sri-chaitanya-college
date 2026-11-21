@@ -4,6 +4,7 @@ import {
   ArrowRight, BookOpenCheck, Check, ChevronDown, ChartNoAxesCombined, Clock3, HeartHandshake,
   LogIn, MapPin, MessageCircle, Phone, Quote, ShieldCheck, Sparkles, Target, Users, Star,
 } from 'lucide-react'
+import { Link, useLocation } from 'react-router-dom'
 import { publicService } from '../../services/api'
 import { socialLinks } from '../../data/socialLinks'
 import {
@@ -15,21 +16,21 @@ const HERO = '/images/placeholders/college-hero.png'
 const SHEET_FACULTY = '/images/placeholders/faculty-contact-sheet.png'
 const SHEET_GALLERY = '/images/placeholders/campus-gallery-contact-sheet.png'
 
-function Reveal({ children, delay = 0, className = '' }) {
+export function Reveal({ children, delay = 0, className = '' }) {
   const reduce = useReducedMotion()
   return <motion.div className={className} initial={reduce ? false : { opacity: 0, y: 26 }} whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}>{children}</motion.div>
 }
 
-function Head({ eyebrow, title, text, light }) {
+export function Head({ eyebrow, title, text, light }) {
   return <Reveal className={`lp-head ${light ? 'light' : ''}`}><span>{eyebrow}</span><h2>{title}</h2>{text && <p>{text}</p>}</Reveal>
 }
 
-function Sample() {
+export function Sample() {
   return SHOW_SAMPLE_TAGS ? <i className="lp-sample">Sample</i> : null
 }
 
-export function LandingHeader({ onLogin }) {
+export function LandingHeader({ onLogin, home = true }) {
   const [solid, setSolid] = useState(false)
   useEffect(() => {
     const update = () => setSolid(scrollY > 30)
@@ -38,16 +39,16 @@ export function LandingHeader({ onLogin }) {
   }, [])
   return <header className={`lp-header ${solid ? 'solid' : ''}`}>
     <div className="lp-wrap lp-header-in">
-      <a className="lp-brand" href="#top" aria-label="Sri Chaitanya Junior College Korutla">
+      <Link className="lp-brand" to="/" aria-label="Sri Chaitanya Junior College Korutla">
         <span className="lp-mark">SC</span>
         <span><b>Sri Chaitanya</b><small>Junior College · Korutla</small></span>
-      </a>
+      </Link>
       <nav className="lp-nav" aria-label="Sections">
-        {[['Programs', '#programs'], ['Why us', '#why'], ['Results', '#results'], ['Campus', '#campus'], ['Contact', '#contact']].map(([l, h]) => <a key={h} href={h}>{l}</a>)}
+        {[['Programs', '#programs'], ['Why us', '#why'], ['Results', '#results'], ['Campus', '#campus'], ['Contact', '#contact']].map(([l, h]) => <Link key={h} to={`/${h}`}>{l}</Link>)}
       </nav>
       <div className="lp-header-cta">
         <button className="lp-login" onClick={onLogin} aria-label="Student and parent login"><LogIn size={16} /><span>Login</span></button>
-        <a className="lp-btn lp-btn-red sm" href="#apply">Apply now</a>
+        <a className="lp-btn lp-btn-red sm" href={home ? '#apply' : '#apply'}>Apply now</a>
       </div>
     </div>
   </header>
@@ -92,7 +93,7 @@ function Stats() {
 
 function Programs({ onPick }) {
   return <section className="lp-section" id="programs"><div className="lp-wrap"><div className="lp-box">
-    <Head eyebrow="Our programs" title="Four pathways. One standard of excellence." text="Tap a program to start your enquiry with it already selected." />
+    <Head eyebrow="Our programs" title="Four pathways. One standard of excellence." text="Open a program to see its syllabus, faculty and career paths." />
     <div className="lp-programs">
       {programs.map((p, i) => <Reveal key={p.code} delay={i * 0.06}>
         <article className={`lp-program ${p.tone}`}>
@@ -100,7 +101,8 @@ function Programs({ onPick }) {
           <h3>{p.title}</h3>
           <p>{p.subjects}</p>
           <small>{p.careers}</small>
-          <a href="#apply" onClick={() => onPick(p.code)}>Enquire for {p.code} <ArrowRight size={16} /></a>
+          <Link to={`/courses/${p.code.toLowerCase()}`}>View {p.code} details <ArrowRight size={16} /></Link>
+          <button type="button" className="lp-enq" onClick={() => { onPick(p.code); document.getElementById('apply')?.scrollIntoView({ behavior: 'smooth' }) }}>Quick enquiry</button>
         </article>
       </Reveal>)}
     </div>
@@ -190,7 +192,7 @@ function Faq() {
   </div></section>
 }
 
-function ApplyForm({ program, setProgram }) {
+export function ApplyForm({ program, setProgram }) {
   const [form, setForm] = useState({ student: '', parent: '', mobile: '', message: '' })
   const [state, setState] = useState('idle')
   const [errors, setErrors] = useState({})
@@ -233,7 +235,7 @@ function ApplyForm({ program, setProgram }) {
   </form>
 }
 
-function Apply({ program, setProgram }) {
+export function Apply({ program, setProgram }) {
   return <section className="lp-section lp-apply" id="apply"><div className="lp-wrap lp-apply-grid">
     <Reveal className="lp-apply-copy">
       <span className="lp-badge dark"><Sparkles size={14} /> Admissions 2026–27</span>
@@ -246,7 +248,7 @@ function Apply({ program, setProgram }) {
   </div></section>
 }
 
-function Contact() {
+export function Contact() {
   return <section className="lp-section" id="contact"><div className="lp-wrap lp-contact">
     <Reveal><span className="lp-eyebrow">Visit us</span><h2>Come experience the difference.</h2>
       <ul>
@@ -260,14 +262,14 @@ function Contact() {
   </div></section>
 }
 
-function Footer() {
+export function Footer() {
   return <footer className="lp-footer"><div className="lp-wrap">
     <div className="lp-footer-top"><span className="lp-brand-f"><span className="lp-mark">SC</span><b>Sri Chaitanya Junior College · Korutla</b></span><a href="#top">Back to top ↑</a></div>
     <small>© 2026 Sri Chaitanya Junior College, Korutla. All rights reserved. · Designed &amp; developed by Shivasai Jagilam</small>
   </div></footer>
 }
 
-function StickyBar() {
+export function StickyBar() {
   const [show, setShow] = useState(false)
   const lock = useRef(false)
   useEffect(() => {
@@ -285,7 +287,18 @@ function StickyBar() {
   </div>
 }
 
+export function useHashScroll() {
+  const { hash } = useLocation()
+  useEffect(() => {
+    if (!hash) { return }
+    const go = () => document.getElementById(hash.slice(1))?.scrollIntoView({ block: 'start', behavior: 'instant' })
+    const timers = [setTimeout(go, 150), setTimeout(go, 700)]
+    return () => timers.forEach(clearTimeout)
+  }, [hash])
+}
+
 export default function Landing({ onPortal }) {
+  useHashScroll()
   const [program, setProgram] = useState('')
   return <div className="lp">
     <a className="skip-link" href="#main-content">Skip to main content</a>
