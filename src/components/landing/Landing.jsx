@@ -7,7 +7,7 @@ import {
 import { publicService } from '../../services/api'
 import { socialLinks } from '../../data/socialLinks'
 import {
-  SHOW_SAMPLE_TAGS, contact, stats, programs, reasons, steps, results, voices, leaders, gallery, faqs,
+  SHOW_SAMPLE_TAGS, contact, stats, programs, reasons, steps, results, voices, leaders, gallery, faqs, facultyList,
 } from '../../data/landingData'
 
 const icons = { users: Users, clipboard: BookOpenCheck, target: Target, heart: HeartHandshake, chart: ChartNoAxesCombined, phone: Phone }
@@ -56,6 +56,9 @@ export function LandingHeader({ onLogin }) {
 function Hero() {
   return <section className="lp-hero" id="top">
     <div className="lp-hero-bg" aria-hidden="true"><i /><i /><i /></div>
+    <motion.div className="lp-hero-photo" aria-hidden="true" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2 }}>
+      <img src={HERO} alt="" width="1250" height="1000" fetchPriority="high" />
+    </motion.div>
     <div className="lp-wrap lp-hero-grid">
       <div className="lp-hero-copy">
         <motion.span className="lp-badge" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}><Sparkles size={14} /> Admissions open 2026–27</motion.span>
@@ -76,11 +79,7 @@ function Hero() {
           <li><Check size={15} /> Parent updates</li>
         </ul>
       </div>
-      <motion.div className="lp-hero-visual" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.2, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}>
-        <div className="lp-photo"><img src={HERO} alt="Sri Chaitanya Junior College Korutla campus" width="1250" height="1000" fetchPriority="high" /></div>
-        <div className="lp-float f1"><b>2019</b><span>Established</span></div>
-        <div className="lp-float f2"><ShieldCheck size={18} /><span>Safe &amp; disciplined campus</span></div>
-      </motion.div>
+      <div className="lp-hero-space" role="img" aria-label="Sri Chaitanya Junior College Korutla students and campus" />
     </div>
   </section>
 }
@@ -92,7 +91,7 @@ function Stats() {
 }
 
 function Programs({ onPick }) {
-  return <section className="lp-section" id="programs"><div className="lp-wrap">
+  return <section className="lp-section" id="programs"><div className="lp-wrap"><div className="lp-box">
     <Head eyebrow="Our programs" title="Four pathways. One standard of excellence." text="Tap a program to start your enquiry with it already selected." />
     <div className="lp-programs">
       {programs.map((p, i) => <Reveal key={p.code} delay={i * 0.06}>
@@ -105,22 +104,22 @@ function Programs({ onPick }) {
         </article>
       </Reveal>)}
     </div>
-  </div></section>
+  </div></div></section>
 }
 
 function Why() {
   return <section className="lp-section lp-soft" id="why"><div className="lp-wrap">
     <Head eyebrow="Why parents choose us" title="Everything a student needs, in one focused place." />
     <div className="lp-why">
-      {reasons.map((r, i) => { const Icon = icons[r.icon]; return <Reveal key={r.title} delay={i * 0.05}>
-        <article className="lp-why-card"><span><Icon size={22} /></span><h3>{r.title}</h3><p>{r.text}</p></article>
+      {reasons.map((r, i) => { const Icon = icons[r.icon]; return <Reveal key={r.title} delay={i * 0.05} className={i === 0 ? 'lp-why-feature' : ''}>
+        <article className={`lp-why-card c${i}`}>{i === 0 && <em className="lp-tag">Our strength</em>}<span><Icon size={i === 0 ? 28 : 22} /></span><h3>{r.title}</h3><p>{r.text}</p></article>
       </Reveal> })}
     </div>
   </div></section>
 }
 
 function Campus() {
-  return <section className="lp-section" id="campus"><div className="lp-wrap">
+  return <section className="lp-section" id="campus"><div className="lp-wrap"><div className="lp-box">
     <Head eyebrow="Care without compromise" title="Safe, separate learning spaces for girls and boys." />
     <div className="lp-campus">
       <Reveal><article className="lp-campus-card girls"><h3>Girls learning block</h3><ul>{['Separate learning block', 'Special care and regular monitoring', 'Personal guidance from the Principal'].map(x => <li key={x}><Check size={16} />{x}</li>)}</ul></article></Reveal>
@@ -129,7 +128,7 @@ function Campus() {
     <div className="lp-gallery" aria-label="Campus gallery">
       {gallery.map(g => <figure key={g.title}><div role="img" aria-label={`${g.title} (sample image)`} style={{ backgroundImage: `url(${SHEET_GALLERY})`, backgroundPosition: g.crop }} /><figcaption>{g.title}{SHOW_SAMPLE_TAGS && <i className="lp-sample">Sample</i>}</figcaption></figure>)}
     </div>
-  </div></section>
+  </div></div></section>
 }
 
 function Steps() {
@@ -163,12 +162,20 @@ function Results() {
 }
 
 function Leaders() {
-  return <section className="lp-section lp-soft"><div className="lp-wrap">
-    <Head eyebrow="Our guiding team" title="Led with care and commitment." />
+  const [group, setGroup] = useState('MPC')
+  const list = facultyList.filter(f => f.groups.includes(group))
+  return <section className="lp-section lp-soft" id="faculty"><div className="lp-wrap">
+    <Head eyebrow="Our guiding team" title="Led with care. Taught by experts." text="Meet the leadership and the subject faculty for every program." />
     <div className="lp-leaders">{leaders.map((l, n) => <Reveal key={l.name} delay={n * 0.08}><article className="lp-leader">
       <div role="img" aria-label={`${l.name}, ${l.role} (placeholder portrait)`} style={{ backgroundImage: `url(${SHEET_FACULTY})`, backgroundPosition: l.crop }} />
       <div><span>{l.role}</span><h3>{l.name}</h3></div>
     </article></Reveal>)}</div>
+    <div className="lp-subhead"><h3>Subject faculty</h3><p>Choose a program to see its teaching team.</p></div>
+    <div className="lp-tabs" role="tablist" aria-label="Faculty by program">{programs.map(p => <button key={p.code} role="tab" aria-selected={group === p.code} className={group === p.code ? 'on' : ''} onClick={() => setGroup(p.code)}>{p.code}</button>)}</div>
+    <div className="lp-faculty">{list.map(f => <article key={f.subject} className="lp-fac">
+      <div role="img" aria-label={`${f.subject} faculty (placeholder portrait)`} style={{ backgroundImage: `url(${SHEET_FACULTY})`, backgroundPosition: f.crop }} />
+      <span>{f.subject}</span><b>Name to be updated</b>{SHOW_SAMPLE_TAGS && <i className="lp-sample">Sample</i>}
+    </article>)}</div>
   </div></section>
 }
 

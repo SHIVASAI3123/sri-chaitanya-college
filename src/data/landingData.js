@@ -62,6 +62,22 @@ export const leaders = [
   { name: 'Smt. Swetha Reddy', role: 'Principal', crop: '33.333% 0%' },
 ]
 
+// Faculty roster. Names are PLACEHOLDERS ("Name to be updated") until the college supplies them.
+// `groups` says which program(s) the subject belongs to; `crop` points into the placeholder portrait sheet.
+export const facultyList = [
+  { subject: 'Mathematics A', groups: ['MPC'], crop: '66.667% 0%' },
+  { subject: 'Mathematics B', groups: ['MPC', 'MEC'], crop: '100% 0%' },
+  { subject: 'Physics', groups: ['MPC', 'BiPC'], crop: '0% 33.333%' },
+  { subject: 'Chemistry', groups: ['MPC', 'BiPC'], crop: '33.333% 33.333%' },
+  { subject: 'Botany', groups: ['BiPC'], crop: '66.667% 33.333%' },
+  { subject: 'Zoology', groups: ['BiPC'], crop: '100% 33.333%' },
+  { subject: 'Commerce', groups: ['MEC', 'CEC'], crop: '0% 66.667%' },
+  { subject: 'Economics', groups: ['MEC', 'CEC'], crop: '33.333% 66.667%' },
+  { subject: 'Civics', groups: ['CEC'], crop: '66.667% 66.667%' },
+  { subject: 'English', groups: ['MPC', 'BiPC', 'MEC', 'CEC'], crop: '100% 66.667%' },
+  { subject: 'Sanskrit', groups: ['MPC', 'BiPC', 'MEC', 'CEC'], crop: '0% 100%' },
+]
+
 export const gallery = [
   { title: 'Classroom learning', crop: '0% 0%' },
   { title: 'Saturday activities', crop: '50% 0%' },
