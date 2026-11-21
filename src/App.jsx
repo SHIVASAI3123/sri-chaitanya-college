@@ -33,6 +33,7 @@ import ExecutiveDashboard from './components/admin/ExecutiveDashboard'
 import SystemAdminDashboard from './components/system/SystemAdminDashboard'
 import { homeForRole, UserRole } from './permissions/rbac'
 import ProfileImage from './components/ProfileImage'
+import Landing from './components/landing/Landing'
 
 const portalTypes = [
   { id: 'student', label: 'Student', caption: 'Learning, progress & campus life', icon: GraduationCap },
@@ -58,7 +59,6 @@ const notices = [
   { type: 'Holiday', title: 'Bonalu holiday circular', date: '01 Aug' },
   { type: 'Academic', title: 'JEE practice material — Set 08', date: '03 Aug' },
 ]
-const featuredCourses = ['MPC','BiPC','CEC','MEC'].map(code=>courses.find(course=>course.code===code))
 function Logo({ compact = false }) {
   return <button className="brand" onClick={() => location.hash = 'home'} aria-label="Go home">
     <span className="brand-mark"><i>S</i><i>C</i></span>
@@ -99,12 +99,7 @@ function GalleryShowcase() {
 }
 
 export function PublicSite({ onPortal }) {
-  return <><a className="skip-link" href="#main-content">Skip to main content</a><ScrollProgress/><PremiumNavbar onLogin={onPortal}/><main id="main-content">
-    <PremiumHero/>
-    <section className="quick-courses" aria-label="Featured programs"><div className="page-shell">{featuredCourses.map((c,i)=><a href={`/courses/${c.code.toLowerCase()}`} key={c.code}><span><GraduationCap/><b>{c.code}</b><small>{['EAPCET · JEE Main','NEET Coaching','CA Foundation','CA Foundation'][i]}</small></span><ArrowRight/></a>)}</div></section>
-    <PremiumHomeSections/>
-    <PremiumClosingSections/>
-  </main><FloatingActions/></>
+  return <Landing onPortal={onPortal}/>
 }
 
 function PortalPicker({ onClose, onSelect }) {
