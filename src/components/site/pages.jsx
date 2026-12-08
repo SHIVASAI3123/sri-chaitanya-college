@@ -113,7 +113,7 @@ export function Home() {
           <span className="lp-badge"><Sparkles size={14} /> Admissions open 2026–27</span>
           <h1>Your child’s <em>bright future</em> starts right here.</h1>
           <p className="lp-te" lang="te">మీ పిల్లల భవిష్యత్తుకు మొదటి అడుగు — శ్రీ చైతన్య, కోరుట్ల</p>
-          <p className="lp-sub">Sri Chaitanya Junior College, Korutla. MPC · BiPC · MEC · CEC with IIT-JEE, EAPCET, NEET and CA Foundation coaching.</p>
+          <p className="lp-sub">Sri Chaitanya Junior College, Korutla. MPC · BiPC · CEC · MEC with IIT-JEE, EAPCET, NEET and CA Foundation coaching.</p>
           <div className="st-both"><span className="girls">Girls</span><span className="boys">Boys</span><b>Separate classrooms</b></div>
           <div className="lp-actions">
             <Link className="lp-btn lp-btn-red" to="/admissions">Admission form <ArrowRight size={18} /></Link>
@@ -176,7 +176,7 @@ export function About() {
     <PageHero photo="building" eyebrow="About us" title="Sri Chaitanya Junior College, Korutla" text="Intermediate education with discipline, regular tests and personal guidance since 2019." />
     <section className="lp-section"><div className="lp-wrap st-split">
       <Reveal><img className="st-photo" src={img('entrance')} alt="Main entrance of the college" /></Reveal>
-      <Reveal delay={0.1}><span className="lp-eyebrow">Who we are</span><h2>Close to home. Serious about results.</h2><p>We are a junior college in Chinnathota Wada, Korutla, recognised by the Government of Telangana (college code 36230).</p><p>Students study MPC, BiPC, MEC or CEC, with IIT-JEE, EAPCET, NEET or CA Foundation coaching, in separate classrooms for girls and boys.</p></Reveal>
+      <Reveal delay={0.1}><span className="lp-eyebrow">Who we are</span><h2>Close to home. Serious about results.</h2><p>We are a junior college in Chinnathota Wada, Korutla, recognised by the Government of Telangana (college code 36230).</p><p>Students study MPC, BiPC, CEC or MEC, with IIT-JEE, EAPCET, NEET or CA Foundation coaching, in separate classrooms for girls and boys.</p></Reveal>
     </div></section>
     <section className="lp-section lp-soft"><div className="lp-wrap st-narrow-video"><Head eyebrow="College video" title="Take a look inside." /><VideoSlot id="tour" /></div></section>
     <Spaces />
@@ -189,7 +189,7 @@ export function About() {
 
 export function Courses() {
   return <SiteLayout>
-    <PageHero photo="class-boys-2" eyebrow="Courses" title="Choose your group" text="MPC, BiPC, MEC and CEC with competitive exam coaching." />
+    <PageHero photo="class-boys-2" eyebrow="Courses" title="Choose your group" text="MPC, BiPC, CEC and MEC with competitive exam coaching." />
     <section className="lp-section lp-soft"><div className="lp-wrap"><ProgramCards /></div></section>
     <ApplyBanner />
   </SiteLayout>

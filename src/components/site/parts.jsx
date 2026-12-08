@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowRight, BookOpen, ChevronLeft, ChevronRight, ClipboardPen, Clock3, House, Images, MapPin, Menu, MessageCircle, Phone, Play, ShieldCheck, X } from 'lucide-react'
+import { ArrowRight, BookOpen, ChevronLeft, ChevronRight, ClipboardPen, Clock3, House, Images, Mail, MapPin, Menu, MessageCircle, Phone, Play, ShieldCheck, X } from 'lucide-react'
 import { useOverlay } from './navigation'
-import { socialLinks } from '../../data/socialLinks'
+import { developerContact, socialLinks } from '../../data/socialLinks'
 import { contact, img, nav, parentReviews, programs, reels, studentReviews, videos } from '../../data/siteData'
 
 export const waLink = text => `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(text)}`
@@ -73,6 +73,13 @@ const Youtube = () => <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="
 const skills = ['Website Development', 'Social Media Marketing', 'Digital Marketing', 'Content Creation', 'Video Production', 'Branding & Promotions']
 
 function DeveloperCard() {
+  const { instagram, whatsapp, facebook, email } = developerContact
+  const links = [
+    ['Instagram', instagram, Instagram],
+    ['WhatsApp', whatsapp && `https://wa.me/${whatsapp}`, MessageCircle],
+    ['Facebook', facebook, Facebook],
+    ['Email', email && `mailto:${email}`, Mail],
+  ].filter(([, url]) => url)
   return <aside className="st-dev" aria-label="Website developer">
     <p className="st-dev-head">Website Designed &amp; Developed By</p>
     <article>
@@ -82,6 +89,7 @@ function DeveloperCard() {
       </header>
       <p>Shivasai Jagilam is a digital creator and web developer focused on building modern digital experiences, website solutions, social media marketing strategies and creative brand promotions.</p>
       <ul>{skills.map(s => <li key={s}>{s}</li>)}</ul>
+      {links.length > 0 && <nav aria-label="Contact the developer">{links.map(([name, url, Icon]) => <a key={name} href={url} target="_blank" rel="noreferrer"><Icon size={18} />{name}</a>)}</nav>}
     </article>
   </aside>
 }
@@ -98,7 +106,7 @@ function Footer() {
     <div className="st-foot">
       <div>
         <span className="lp-brand-f"><img className="st-logo" src="/images/logo.webp" alt="" width="256" height="256" loading="lazy" /><b>Sri Chaitanya Junior College</b></span>
-        <p>Intermediate college in Korutla, recognised by the Government of Telangana. MPC, BiPC, MEC and CEC, with separate classrooms for girls and boys.</p>
+        <p>Intermediate college in Korutla, recognised by the Government of Telangana. MPC, BiPC, CEC and MEC, with separate classrooms for girls and boys.</p>
         <ul className="st-social">{socials.map(([name, url, Icon]) => <li key={name}><a className={name.toLowerCase()} href={url} target="_blank" rel="noreferrer" aria-label={name} title={name}><Icon /></a></li>)}</ul>
       </div>
       <div><h3>Quick links</h3>{nav.map(([l, h]) => <Link key={h} to={h}>{l}</Link>)}<Link to="/admissions">Admissions</Link></div>

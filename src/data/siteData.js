@@ -65,7 +65,7 @@ export const spaces = [
 
 export const facts = [
   { value: '2019', label: 'Established in Korutla', short: 'Since' },
-  { value: '4', label: 'Groups: MPC · BiPC · MEC · CEC', short: 'Groups' },
+  { value: '4', label: 'Groups: MPC · BiPC · CEC · MEC', short: 'Groups' },
   { value: 'Govt.', label: 'Recognised by Government of Telangana', short: 'Recognised' },
   { value: '36230', label: 'College code', short: 'College code' },
 ]
@@ -73,8 +73,8 @@ export const facts = [
 export const programs = [
   { code: 'MPC', title: 'Engineering & Technology', tracks: ['IIT-JEE Advanced', 'IIT-JEE Mains', 'EAPCET'], subjects: ['Mathematics', 'Physics', 'Chemistry'], photo: 'class-boys-2', girls: 'class-girls-1', boys: 'class-boys-2', tone: 'blue' },
   { code: 'BiPC', title: 'Medical & Life Sciences', tracks: ['NEET', 'EAPCET'], subjects: ['Botany', 'Zoology', 'Physics', 'Chemistry'], photo: 'class-boys-4', girls: 'class-girls-2', boys: 'class-boys-4', tone: 'green' },
-  { code: 'MEC', title: 'Commerce & Finance', tracks: ['CA Foundation'], subjects: ['Mathematics', 'Economics', 'Commerce'], photo: 'class-boys-1', girls: 'class-girls-3', boys: 'class-boys-1', tone: 'gold' },
   { code: 'CEC', title: 'Commerce & Civics', tracks: ['CA Foundation'], subjects: ['Civics', 'Economics', 'Commerce'], photo: 'class-boys-3', girls: 'class-girls-4', boys: 'class-boys-3', tone: 'red' },
+  { code: 'MEC', title: 'Commerce & Finance', tracks: ['CA Foundation'], subjects: ['Mathematics', 'Economics', 'Commerce'], photo: 'class-boys-1', girls: 'class-girls-3', boys: 'class-boys-1', tone: 'gold' },
 ]
 export const languages = ['English', 'Sanskrit or Arabic (second language)']
 
@@ -92,8 +92,8 @@ export const reasons = [
 export const toppers = [
   { marks: '992', group: 'MPC', name: 'Uppu Akhila', photo: '' },
   { marks: '980', group: 'BiPC', name: 'Bandi Srisharanya', photo: '' },
-  { marks: '970', group: 'MEC', name: 'Chiluka Harshini', photo: '' },
   { marks: '966', group: 'CEC', name: 'P. Saikumar', photo: '' },
+  { marks: '970', group: 'MEC', name: 'Chiluka Harshini', photo: '' },
 ]
 
 export const leaders = [
@@ -109,8 +109,8 @@ export const faculty = [
   { subject: 'Chemistry', name: '', photo: '', groups: ['MPC', 'BiPC'] },
   { subject: 'Botany', name: '', photo: '', groups: ['BiPC'] },
   { subject: 'Zoology', name: '', photo: '', groups: ['BiPC'] },
-  { subject: 'Economics', name: '', photo: '', groups: ['MEC', 'CEC'] },
-  { subject: 'Commerce', name: '', photo: '', groups: ['MEC', 'CEC'] },
+  { subject: 'Economics', name: '', photo: '', groups: ['CEC', 'MEC'] },
+  { subject: 'Commerce', name: '', photo: '', groups: ['CEC', 'MEC'] },
   { subject: 'Civics', name: '', photo: '', groups: ['CEC'] },
   { subject: 'English', name: '', photo: '', groups: ['MPC', 'BiPC', 'MEC', 'CEC'] },
   { subject: 'Sanskrit', name: '', photo: '', groups: ['MPC', 'BiPC', 'MEC', 'CEC'] },
@@ -146,7 +146,7 @@ export const steps = [
 ]
 
 export const faqs = [
-  { q: 'Which groups are available?', a: 'MPC (IIT-JEE / EAPCET), BiPC (NEET / EAPCET), MEC and CEC (CA Foundation).' },
+  { q: 'Which groups are available?', a: 'MPC (IIT-JEE / EAPCET), BiPC (NEET / EAPCET), CEC and MEC (CA Foundation).' },
   { q: 'Are there separate classes for girls and boys?', a: 'Yes. Girls and boys study in separate classrooms with regular monitoring.' },
   { q: 'How do I apply?', a: 'Fill the admission form on this website. Your details open in WhatsApp; press send and our team will contact you.' },
   { q: 'What about fees and seats?', a: 'Call or WhatsApp the admissions team for the latest fee and seat details.' },

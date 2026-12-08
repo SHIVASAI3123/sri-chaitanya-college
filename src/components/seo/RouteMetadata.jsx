@@ -2,11 +2,11 @@ import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { trackEvent } from '../../services/analytics'
 
-const defaultDescription = 'Sri Chaitanya Junior College, Korutla offers MPC with EAPCET and JEE Main coaching, BiPC with NEET coaching, and MEC and CEC with CA Foundation support.'
+const defaultDescription = 'Sri Chaitanya Junior College, Korutla offers MPC with EAPCET and JEE Main coaching, BiPC with NEET coaching, and CEC and MEC with CA Foundation support.'
 const metadata = {
-  '/': ['Sri Chaitanya Junior College Korutla | MPC, BiPC, MEC & CEC', defaultDescription],
+  '/': ['Sri Chaitanya Junior College Korutla | MPC, BiPC, CEC & MEC', defaultDescription],
   '/about': ['About Sri Chaitanya Junior College Korutla', 'Learn about the academic approach, mentoring and disciplined learning environment at Sri Chaitanya Junior College, Korutla.'],
-  '/courses': ['Intermediate Courses in Korutla | MPC, BiPC, MEC & CEC', defaultDescription],
+  '/courses': ['Intermediate Courses in Korutla | MPC, BiPC, CEC & MEC', defaultDescription],
   '/courses/mpc': ['MPC with EAPCET & JEE Main Coaching in Korutla', 'Explore MPC intermediate education with integrated EAPCET and JEE Main preparation in Korutla.'],
   '/courses/bipc': ['BiPC with NEET Coaching in Korutla', 'Explore BiPC intermediate education with integrated NEET preparation in Korutla.'],
   '/courses/mec': ['MEC with CA Foundation Coaching in Korutla', 'Explore MEC intermediate education with CA Foundation support in Korutla.'],
@@ -15,7 +15,7 @@ const metadata = {
   '/results': ['Academic Results | SCJC Korutla', 'Discover the academic progress and student success stories of Sri Chaitanya Junior College, Korutla.'],
   '/gallery': ['Campus Life Gallery | SCJC Korutla', 'Explore academics, activities and campus life at Sri Chaitanya Junior College, Korutla.'],
   '/videos': ['College Videos | SCJC Korutla', 'Watch the campus, classrooms and messages from Sri Chaitanya Junior College, Korutla.'],
-  '/admissions': ['Admissions 2026–27 | SCJC Korutla', 'Enquire about MPC, BiPC, MEC and CEC admissions for 2026–27 at Sri Chaitanya Junior College, Korutla.'],
+  '/admissions': ['Admissions 2026–27 | SCJC Korutla', 'Enquire about MPC, BiPC, CEC and MEC admissions for 2026–27 at Sri Chaitanya Junior College, Korutla.'],
   '/contact': ['Contact Sri Chaitanya Junior College Korutla', 'Contact the SCJC Korutla admissions team, arrange a campus visit or submit an enquiry.'],
 }
 
