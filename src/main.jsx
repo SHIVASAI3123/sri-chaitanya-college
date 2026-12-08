@@ -9,6 +9,7 @@ import './styles/mobile.css'
 import { BrowserRouter } from 'react-router-dom'
 import { AuthProvider, ThemeProvider } from './context/AppContexts'
 import { initializeAnalytics } from './services/analytics'
+import ContentGate from './components/site/ContentGate'
 
 initializeAnalytics()
 
@@ -35,7 +36,7 @@ if ('serviceWorker' in navigator) {
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <BrowserRouter>
-      <ThemeProvider><AuthProvider><App /></AuthProvider></ThemeProvider>
+      <ThemeProvider><AuthProvider><ContentGate><App /></ContentGate></AuthProvider></ThemeProvider>
     </BrowserRouter>
   </React.StrictMode>,
 )

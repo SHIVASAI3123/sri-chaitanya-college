@@ -1,6 +1,7 @@
 // All public-website content lives here. Only add facts the college has confirmed.
 
-export const img = (name, small = false) => `/images/college/${name}${small ? '-sm' : ''}.webp`
+// A built-in photo is known by name; a photo uploaded in /studio is a full address.
+export const img = (name, small = false) => /^(\/|https?:)/.test(name || '') ? name : `/images/college/${name || 'building'}${small ? '-sm' : ''}.webp`
 
 export const contact = {
   phoneDisplay: '+91 90525 34757',

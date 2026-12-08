@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
 import {
@@ -34,6 +34,9 @@ import SystemAdminDashboard from './components/system/SystemAdminDashboard'
 import { homeForRole, UserRole } from './permissions/rbac'
 import ProfileImage from './components/ProfileImage'
 import { About, Admissions, Contact, Course, Courses, Faculty, Gallery, Home, Results, Videos } from './components/site/pages'
+
+// The owner's dashboard is loaded only when someone opens /studio.
+const Studio = lazy(() => import('./components/studio/Studio'))
 
 const portalTypes = [
   { id: 'student', label: 'Student', caption: 'Learning, progress & campus life', icon: GraduationCap },
@@ -216,6 +219,7 @@ export default function App() {
       <Route path="/videos" element={<Videos/>}/>
       <Route path="/admissions" element={<Admissions/>}/>
       <Route path="/contact" element={<Contact/>}/>
+      <Route path="/studio" element={<Suspense fallback={null}><Studio/></Suspense>}/>
       <Route path="/campus-life" element={<Navigate to="/gallery" replace/>}/>
       {['/notices','/events'].map(path=><Route key={path} path={path} element={<Navigate to="/" replace/>}/>)}
       {PORTALS_ENABLED && <>

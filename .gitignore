@@ -6,3 +6,7 @@ dist/
 *.log
 backend/target/
 backend/data/
+
+# owner dashboard: local secrets and uploaded files
+.dev.vars
+.local-data/

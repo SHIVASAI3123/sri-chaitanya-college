@@ -4,10 +4,10 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, BookOpen, ChevronLeft, ChevronRight, ClipboardPen, Clock3, House, Images, MapPin, Menu, MessageCircle, Phone, Play, ShieldCheck, X } from 'lucide-react'
 import { useOverlay } from './navigation'
 import BrandLogo from './BrandLogo'
-import { developerContact, socialLinks } from '../../data/socialLinks'
-import { contact, img, nav, parentReviews, programs, reels, studentReviews, videos } from '../../data/siteData'
+import { img, nav } from '../../data/siteData'
+import { site, t } from '../../data/live'
 
-export const waLink = text => `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(text)}`
+export const waLink = text => `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(text)}`
 export const hello = 'Hello, I would like to know about admissions at Sri Chaitanya Junior College, Korutla.'
 
 export function Reveal({ children, delay = 0, className = '' }) {
@@ -45,8 +45,8 @@ function Header() {
       <div className="st-lead">
         {pathname !== '/' && <button className="st-back" onClick={back} aria-label="Go back"><ChevronLeft size={24} /></button>}
         <Link className="lp-brand" to="/" replace={open} aria-label="Sri Chaitanya Junior College Korutla">
-          <img className="st-logo" src="/images/logo.webp" alt="" width="256" height="256" />
-          <span><b>Sri Chaitanya</b><small>Junior College <em>Korutla</em></small></span>
+          <img className="st-logo" src={site.logo || '/images/logo.webp'} alt="" width="256" height="256" />
+          <span><b>{site.text.brand.name}</b><small>{site.text.brand.line} <em>{site.text.brand.town}</em></small></span>
         </Link>
       </div>
       <nav className="st-nav" aria-label="Main">{nav.map(([l, h]) => <NavLink key={h} to={h} end={h === '/'}>{l}</NavLink>)}</nav>
@@ -59,7 +59,7 @@ function Header() {
       {nav.map(([l, h]) => <NavLink key={h} to={h} end={h === '/'} replace>{l}<ChevronRight size={18} /></NavLink>)}
       <NavLink to="/admissions" replace>Admission form<ChevronRight size={18} /></NavLink>
       <div className="st-drawer-actions">
-        <a className="lp-btn lp-btn-blue" href={`tel:${contact.phoneLink}`}><Phone size={18} /> Call us</a>
+        <a className="lp-btn lp-btn-blue" href={`tel:${site.contact.phoneLink}`}><Phone size={18} /> Call us</a>
         <a className="lp-btn lp-btn-green" href={waLink(hello)} target="_blank" rel="noreferrer"><MessageCircle size={18} /> WhatsApp</a>
       </div>
     </nav>}
@@ -73,24 +73,23 @@ const Gmail = () => <BrandLogo kind="gmail" />
 const Facebook = () => <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.8l.5-3.3h-3.3V8.600c0-.9.4-1.8 1.9-1.8h1.5V4c-.3 0-1.3-.2-2.400-.2-2.500 0-4.100 1.500-4.100 4.200v2.700H7.600V14h2.800v8z" /></svg>
 const Youtube = () => <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 8.200a3 3 0 0 0-2.1-2.1C18 5.600 12 5.600 12 5.600s-6 0-7.900.5A3 3 0 0 0 2 8.200 31 31 0 0 0 1.600 12 31 31 0 0 0 2 15.800a3 3 0 0 0 2.100 2.100c1.900.5 7.900.5 7.900.5s6 0 7.900-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.3-3.800zM10 15.200V8.800l5.500 3.2z" /></svg>
 
-const skills = ['Website Development', 'Social Media Marketing', 'Digital Marketing', 'Content Creation', 'Video Production', 'Branding & Promotions']
-
 function DeveloperCard() {
-  const { instagram, whatsapp, facebook, email } = developerContact
+  const { instagram, whatsapp, facebook, email, name, initials, roles, bio, skills, show } = site.developer
   const links = [
     ['Instagram', instagram, Instagram],
     ['WhatsApp', whatsapp && `https://wa.me/${whatsapp}`, Whatsapp],
     ['Facebook', facebook, Facebook],
     ['Email', email && `mailto:${email}`, Gmail],
   ].filter(([, url]) => url)
+  if (show === 'no') return null
   return <aside className="st-dev" aria-label="Website developer">
     <p className="st-dev-head">Website Designed &amp; Developed By</p>
     <article>
       <header>
-        <span className="mark" aria-hidden="true">SJ</span>
-        <span><h3>Shivasai Jagilam</h3><em>Website Developer · Social Media Marketer · Content Creator · Digital Branding &amp; Marketing</em></span>
+        <span className="mark" aria-hidden="true">{initials}</span>
+        <span><h3>{name}</h3><em>{roles}</em></span>
       </header>
-      <p>Shivasai Jagilam is a digital creator and web developer focused on building modern digital experiences, website solutions, social media marketing strategies and creative brand promotions.</p>
+      <p>{bio}</p>
       <ul>{skills.map(s => <li key={s}>{s}</li>)}</ul>
       {links.length > 0 && <nav aria-label="Contact the developer">{links.map(([name, url, Icon]) => <a key={name} href={url} target={url.startsWith('mailto:') ? undefined : '_blank'} rel="noreferrer"><Icon />{name}</a>)}</nav>}
     </article>
@@ -100,25 +99,25 @@ function DeveloperCard() {
 function Footer() {
   // A network appears only when its real link is filled in src/data/socialLinks.js.
   const socials = [
-    ['Instagram', socialLinks.college.instagram, Instagram],
+    ['Instagram', site.social.instagram, Instagram],
     ['WhatsApp', waLink(hello), Whatsapp],
-    ['Facebook', socialLinks.college.facebook, Facebook],
-    ['YouTube', socialLinks.college.youtube, Youtube],
+    ['Facebook', site.social.facebook, Facebook],
+    ['YouTube', site.social.youtube, Youtube],
   ].filter(([, url]) => url && url !== '#')
   return <footer className="lp-footer"><div className="lp-wrap">
     <div className="st-foot">
       <div>
-        <span className="lp-brand-f"><img className="st-logo" src="/images/logo.webp" alt="" width="256" height="256" loading="lazy" /><b>Sri Chaitanya Junior College</b></span>
-        <p>Intermediate college in Korutla, recognised by the Government of Telangana. MPC, BiPC, CEC and MEC, with separate classrooms for girls and boys.</p>
+        <span className="lp-brand-f"><img className="st-logo" src={site.logo || '/images/logo.webp'} alt="" width="256" height="256" loading="lazy" /><b>Sri Chaitanya Junior College</b></span>
+        <p>{t(site.text.footer.about)}</p>
         <ul className="st-social">{socials.map(([name, url, Icon]) => <li key={name}><a className={name.toLowerCase()} href={url} target="_blank" rel="noreferrer" aria-label={name} title={name}><Icon /></a></li>)}</ul>
       </div>
       <div><h3>Quick links</h3>{nav.map(([l, h]) => <Link key={h} to={h}>{l}</Link>)}<Link to="/admissions">Admissions</Link></div>
-      <div><h3>Courses</h3>{programs.map(p => <Link key={p.code} to={`/courses/${p.code.toLowerCase()}`}>{p.code} · {p.title}</Link>)}</div>
+      <div><h3>Courses</h3>{site.programs.map(p => <Link key={p.code} to={`/courses/${p.code.toLowerCase()}`}>{p.code} · {p.title}</Link>)}</div>
       <div>
         <h3>Contact</h3>
-        <a href={`tel:${contact.phoneLink}`}><Phone size={16} />{contact.phoneDisplay}</a>
-        <a href={contact.mapUrl} target="_blank" rel="noreferrer"><MapPin size={16} />{contact.address}</a>
-        <p><Clock3 size={16} />{contact.hours}</p>
+        <a href={`tel:${site.contact.phoneLink}`}><Phone size={16} />{site.contact.phoneDisplay}</a>
+        <a href={site.contact.mapUrl} target="_blank" rel="noreferrer"><MapPin size={16} />{site.contact.address}</a>
+        <p><Clock3 size={16} />{site.contact.hours}</p>
       </div>
     </div>
     <DeveloperCard />
@@ -142,7 +141,7 @@ function BottomBar() {
     <NavLink to="/courses"><i><BookOpen size={21} /></i>Courses</NavLink>
     <NavLink className="apply" to="/admissions"><i><ClipboardPen size={21} /></i>Apply</NavLink>
     <NavLink to="/gallery"><i><Images size={21} /></i>Gallery</NavLink>
-    <a href={`tel:${contact.phoneLink}`}><i><Phone size={21} /></i>Call</a>
+    <a href={`tel:${site.contact.phoneLink}`}><i><Phone size={21} /></i>Call</a>
   </nav>
 }
 
@@ -167,12 +166,12 @@ function youtubeId(url) {
 }
 
 export function VideoSlot({ id }) {
-  const v = videos[id]
+  const v = site.videos[id]
   const [playing, setPlaying] = useState(false)
   const yt = v.src ? youtubeId(v.src) : null
   return <figure className="st-video">
     <div>
-      {v.src && !yt && <video src={v.src} poster={img(v.poster)} controls muted loop playsInline autoPlay preload="metadata" />}
+      {v.src && !yt && <video src={v.src} poster={img(v.poster)} controls playsInline preload="metadata" />}
       {yt && playing && <iframe src={`https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0`} title={v.title} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />}
       {(!v.src || (yt && !playing)) && <>
         <img src={img(v.poster)} alt="" loading="lazy" />
@@ -212,10 +211,8 @@ function Reel({ reel }) {
   </figure>
 }
 
-const reelSets = { reels, students: studentReviews, parents: parentReviews }
-
 export function Reels({ set = 'reels' }) {
-  return <div className="st-reels">{reelSets[set].map(r => <Reel key={r.title} reel={r} />)}</div>
+  return <div className="st-reels">{({ reels: site.reels, students: site.studentReviews, parents: site.parentReviews })[set].map((r, i) => <Reel key={i} reel={r} />)}</div>
 }
 
 export function VideoTabs() {
@@ -225,7 +222,7 @@ export function VideoTabs() {
       {[['reels', 'Reels'], ['students', 'Students say'], ['parents', 'Parents say']].map(([id, label]) => <button key={id} className={set === id ? 'on' : ''} aria-pressed={set === id} onClick={() => setSet(id)}>{label}</button>)}
     </div>
     <Reels key={set} set={set} />
-    <a className="st-more" href={socialLinks.college.instagram} target="_blank" rel="noreferrer">Follow us on Instagram <ArrowRight size={16} /></a>
+    <a className="st-more" href={site.social.instagram} target="_blank" rel="noreferrer">Follow us on Instagram <ArrowRight size={16} /></a>
   </>
 }
 
@@ -326,7 +323,7 @@ export function AdmissionForm({ initialProgram = '' }) {
     <label data-field="student">Student name *<input name="student" value={form.student} onChange={set('student')} autoComplete="name" autoCapitalize="words" placeholder="Full name" aria-invalid={!!errors.student} />{errors.student && <em role="alert">{errors.student}</em>}</label>
     <label data-field="mobile">Mobile number *<input name="mobile" type="tel" value={form.mobile} onChange={set('mobile')} inputMode="numeric" autoComplete="tel-national" placeholder="10-digit mobile number" aria-invalid={!!errors.mobile} />{errors.mobile && <em role="alert">{errors.mobile}</em>}</label>
     <fieldset data-field="program"><legend>Group *</legend>
-      <div className="lp-chips st-groups">{programs.map(p => <button type="button" key={p.code} className={program === p.code ? 'on' : ''} aria-pressed={program === p.code} onClick={() => { setProgram(p.code); setErrors(x => ({ ...x, program: '' })) }}>{p.code}<small>{p.tracks.join(' · ')}</small></button>)}</div>
+      <div className="lp-chips st-groups">{site.programs.map(p => <button type="button" key={p.code} className={program === p.code ? 'on' : ''} aria-pressed={program === p.code} onClick={() => { setProgram(p.code); setErrors(x => ({ ...x, program: '' })) }}>{p.code}<small>{p.tracks.join(' · ')}</small></button>)}</div>
       {errors.program && <em role="alert">{errors.program}</em>}
     </fieldset>
     <fieldset><legend>Student is a</legend><div className="lp-chips st-two">{['Boy', 'Girl'].map(x => <button type="button" key={x} className={form.block === x ? 'on' : ''} aria-pressed={form.block === x} onClick={() => setForm({ ...form, block: form.block === x ? '' : x })}>{x}</button>)}</div></fieldset>
