@@ -229,7 +229,7 @@ export function Course({ NotFound }) {
           <h1>{meta.title}</h1>
           <p>{data.intro}</p>
           <ul>{meta.tracks.map(t => <li key={t}><Target size={14} />{t}</li>)}</ul>
-          <div className="lp-actions"><Link className="lp-btn lp-btn-red" to={`/admissions?group=${meta.code}`}>Apply for {meta.code} <ArrowRight size={18} /></Link><a className="lp-btn lp-btn-ghost" href="#syllabus">See syllabus</a></div>
+          <div className="lp-actions"><Link className="lp-btn lp-btn-red" to={`/admissions?group=${meta.code}`}>Apply for {meta.code} <ArrowRight size={18} /></Link><button type="button" className="lp-btn lp-btn-ghost" onClick={() => document.getElementById('syllabus')?.scrollIntoView({ behavior: 'smooth' })}>See syllabus</button></div>
         </div>
         <Split girls={meta.girls} boys={meta.boys} small={false} className="tall" />
       </div>
@@ -291,7 +291,10 @@ export function Results() {
 
 export function Gallery() {
   const cats = ['All', ...new Set(photos.map(p => p.cat))]
-  const [cat, setCat] = useState('All')
+  // The chosen filter lives in the address, so "back" brings the same photos again.
+  const [params, setParams] = useSearchParams()
+  const cat = cats.includes(params.get('cat')) ? params.get('cat') : 'All'
+  const setCat = c => setParams(c === 'All' ? {} : { cat: c }, { replace: true, state: { keepScroll: true } })
   return <SiteLayout>
     <PageHero photo="entrance" eyebrow="Photo gallery" title="Our college in photos" />
     <section className="lp-section"><div className="lp-wrap">

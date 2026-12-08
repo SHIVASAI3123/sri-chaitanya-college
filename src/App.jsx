@@ -22,6 +22,7 @@ import PremiumHomeSections from './components/public/PremiumHomeSections'
 import PremiumClosingSections from './components/public/PremiumClosingSections'
 import PremiumAuth from './components/auth/PremiumAuth'
 import RouteMetadata from './components/seo/RouteMetadata'
+import { ScrollManager } from './components/site/navigation'
 import StudentDashboard from './components/student/StudentDashboard'
 import FacultyPortal from './components/faculty/FacultyPortal'
 import FacultyLogin from './components/faculty/FacultyLogin'
@@ -203,10 +204,7 @@ function NotFound() {
 }
 export default function App() {
   const location=useLocation()
-  useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [location.pathname])
-  return <><RouteMetadata/><AnimatePresence mode="wait"><motion.div key={location.pathname} initial={{opacity:0,y:6}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-4}} transition={{duration:.22}}>
+  return <><RouteMetadata/><ScrollManager/><div key={location.pathname} className="route-fade">
     <Routes>
       <Route path="/" element={<Home/>}/>
       <Route path="/about" element={<About/>}/>
@@ -234,5 +232,5 @@ export default function App() {
       </>}
       <Route path="*" element={<NotFound/>}/>
     </Routes>
-  </motion.div></AnimatePresence></>
+  </div></>
 }

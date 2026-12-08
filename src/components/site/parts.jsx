@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowRight, BookOpen, ChevronLeft, ChevronRight, ClipboardPen, House, Menu, MessageCircle, Phone, Play, ShieldCheck, X } from 'lucide-react'
+import { ArrowRight, BookOpen, ChevronLeft, ChevronRight, ClipboardPen, Clock3, House, Images, MapPin, Menu, MessageCircle, Phone, Play, ShieldCheck, X } from 'lucide-react'
+import { useOverlay } from './navigation'
 import { socialLinks } from '../../data/socialLinks'
 import { contact, img, nav, parentReviews, programs, reels, studentReviews, videos } from '../../data/siteData'
 
@@ -20,7 +21,14 @@ export function Head({ eyebrow, title, text, light }) {
 
 function Header() {
   const [solid, setSolid] = useState(false)
-  const [open, setOpen] = useState(false)
+  const menu = useOverlay('menu')
+  const open = !!menu.state
+  const { pathname } = useLocation()
+  const navigate = useNavigate()
+  const back = () => window.history.state?.idx > 0
+    ? navigate(-1)
+    : navigate(pathname.startsWith('/courses/') ? '/courses' : '/', { replace: true })
+
   useEffect(() => {
     const update = () => setSolid(scrollY > 20)
     update(); addEventListener('scroll', update, { passive: true })
@@ -30,55 +38,107 @@ function Header() {
     document.body.style.overflow = open ? 'hidden' : ''
     return () => { document.body.style.overflow = '' }
   }, [open])
+
   return <header className={`lp-header ${solid || open ? 'solid' : ''}`}>
     <div className="lp-wrap lp-header-in">
-      <Link className="lp-brand" to="/" aria-label="Sri Chaitanya Junior College Korutla">
-        <img className="st-logo" src="/images/logo.webp" alt="" width="256" height="256" />
-        <span><b>Sri Chaitanya</b><small>Junior College · Korutla</small></span>
-      </Link>
+      <div className="st-lead">
+        {pathname !== '/' && <button className="st-back" onClick={back} aria-label="Go back"><ChevronLeft size={24} /></button>}
+        <Link className="lp-brand" to="/" replace={open} aria-label="Sri Chaitanya Junior College Korutla">
+          <img className="st-logo" src="/images/logo.webp" alt="" width="256" height="256" />
+          <span><b>Sri Chaitanya</b><small>Junior College · Korutla</small></span>
+        </Link>
+      </div>
       <nav className="st-nav" aria-label="Main">{nav.map(([l, h]) => <NavLink key={h} to={h} end={h === '/'}>{l}</NavLink>)}</nav>
       <div className="lp-header-cta">
-        <Link className="lp-btn lp-btn-red sm" to="/admissions">Apply now</Link>
-        <button className="st-burger" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Menu">{open ? <X size={22} /> : <Menu size={22} />}</button>
+        <Link className="lp-btn lp-btn-red sm" to="/admissions" replace={open}>Apply now</Link>
+        <button className="st-burger" onClick={() => (open ? menu.close() : menu.open())} aria-expanded={open} aria-label="Menu">{open ? <X size={22} /> : <Menu size={22} />}</button>
       </div>
     </div>
     {open && <nav className="st-drawer" aria-label="Mobile">
-      {nav.map(([l, h]) => <NavLink key={h} to={h} end={h === '/'} onClick={() => setOpen(false)}>{l}<ChevronRight size={18} /></NavLink>)}
+      {nav.map(([l, h]) => <NavLink key={h} to={h} end={h === '/'} replace>{l}<ChevronRight size={18} /></NavLink>)}
+      <NavLink to="/admissions" replace>Admission form<ChevronRight size={18} /></NavLink>
       <a className="lp-btn lp-btn-blue" href={`tel:${contact.phoneLink}`}><Phone size={18} /> {contact.phoneDisplay}</a>
+      <a className="lp-btn lp-btn-green" href={waLink(hello)} target="_blank" rel="noreferrer"><MessageCircle size={18} /> WhatsApp us</a>
     </nav>}
   </header>
 }
 
+// lucide has no brand logos, so these three are drawn here.
+const Instagram = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none" /></svg>
+const Facebook = () => <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.8l.5-3.3h-3.3V8.600c0-.9.4-1.8 1.9-1.8h1.5V4c-.3 0-1.3-.2-2.400-.2-2.500 0-4.100 1.500-4.100 4.200v2.700H7.600V14h2.800v8z" /></svg>
+const Youtube = () => <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 8.200a3 3 0 0 0-2.1-2.1C18 5.600 12 5.600 12 5.600s-6 0-7.900.5A3 3 0 0 0 2 8.200 31 31 0 0 0 1.600 12 31 31 0 0 0 2 15.800a3 3 0 0 0 2.100 2.100c1.900.5 7.900.5 7.900.5s6 0 7.900-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.3-3.800zM10 15.200V8.800l5.500 3.2z" /></svg>
+
+const skills = ['Website Development', 'Social Media Marketing', 'Digital Marketing', 'Content Creation', 'Video Production', 'Branding & Promotions']
+
+function DeveloperCard() {
+  return <aside className="st-dev" aria-label="Website developer">
+    <p className="st-dev-head">Website Designed &amp; Developed By</p>
+    <article>
+      <header>
+        <span className="mark" aria-hidden="true">SJ</span>
+        <span><h3>Shivasai Jagilam</h3><em>Website Developer · Social Media Marketer · Content Creator · Digital Branding &amp; Marketing</em></span>
+      </header>
+      <p>Shivasai Jagilam is a digital creator and web developer focused on building modern digital experiences, website solutions, social media marketing strategies and creative brand promotions.</p>
+      <ul>{skills.map(s => <li key={s}>{s}</li>)}</ul>
+    </article>
+  </aside>
+}
+
 function Footer() {
+  // A network appears only when its real link is filled in src/data/socialLinks.js.
+  const socials = [
+    ['Instagram', socialLinks.college.instagram, Instagram],
+    ['WhatsApp', waLink(hello), MessageCircle],
+    ['Facebook', socialLinks.college.facebook, Facebook],
+    ['YouTube', socialLinks.college.youtube, Youtube],
+  ].filter(([, url]) => url && url !== '#')
   return <footer className="lp-footer"><div className="lp-wrap">
     <div className="st-foot">
-      <div><span className="lp-brand-f"><img className="st-logo" src="/images/logo.webp" alt="" width="256" height="256" /><b>Sri Chaitanya Junior College</b></span><p>{contact.address}</p><p>{contact.hours}</p></div>
-      <div><h3>Explore</h3>{nav.slice(1).map(([l, h]) => <Link key={h} to={h}>{l}</Link>)}</div>
+      <div>
+        <span className="lp-brand-f"><img className="st-logo" src="/images/logo.webp" alt="" width="256" height="256" loading="lazy" /><b>Sri Chaitanya Junior College</b></span>
+        <p>Intermediate college in Korutla, recognised by the Government of Telangana. MPC, BiPC, MEC and CEC, with separate classrooms for girls and boys.</p>
+        <ul className="st-social">{socials.map(([name, url, Icon]) => <li key={name}><a className={name.toLowerCase()} href={url} target="_blank" rel="noreferrer" aria-label={name} title={name}><Icon /></a></li>)}</ul>
+      </div>
+      <div><h3>Quick links</h3>{nav.map(([l, h]) => <Link key={h} to={h}>{l}</Link>)}<Link to="/admissions">Admissions</Link></div>
       <div><h3>Courses</h3>{programs.map(p => <Link key={p.code} to={`/courses/${p.code.toLowerCase()}`}>{p.code} · {p.title}</Link>)}</div>
-      <div><h3>Contact</h3><a href={`tel:${contact.phoneLink}`}>{contact.phoneDisplay}</a><a href={waLink(hello)} target="_blank" rel="noreferrer">WhatsApp</a><a href={socialLinks.college.instagram} target="_blank" rel="noreferrer">Instagram</a><a href={contact.mapUrl} target="_blank" rel="noreferrer">Google Maps</a></div>
+      <div>
+        <h3>Contact</h3>
+        <a href={`tel:${contact.phoneLink}`}><Phone size={16} />{contact.phoneDisplay}</a>
+        <a href={contact.mapUrl} target="_blank" rel="noreferrer"><MapPin size={16} />{contact.address}</a>
+        <p><Clock3 size={16} />{contact.hours}</p>
+      </div>
     </div>
-    <small>© 2026 Sri Chaitanya Junior College, Korutla. All rights reserved. · Designed &amp; developed by Shivasai Jagilam</small>
+    <DeveloperCard />
+    <small>© {new Date().getFullYear()} Sri Chaitanya Junior College, Korutla. All rights reserved.</small>
   </div></footer>
 }
 
-function StickyBar() {
-  return <nav className="lp-sticky show" aria-label="Quick actions">
-    <NavLink to="/" end><House size={20} />Home</NavLink>
-    <NavLink to="/courses"><BookOpen size={20} />Courses</NavLink>
-    <Link className="apply" to="/admissions"><i><ClipboardPen size={22} /></i>Apply</Link>
-    <a href={`tel:${contact.phoneLink}`}><Phone size={20} />Call</a>
-    <a className="wa" href={waLink(hello)} target="_blank" rel="noreferrer"><MessageCircle size={20} />WhatsApp</a>
+function BottomBar() {
+  const { state } = useLocation()
+  const [typing, setTyping] = useState(false)
+  // Step aside while the phone keyboard is open, or behind the menu and photo viewer.
+  useEffect(() => {
+    const focus = e => setTyping(e.target.matches('input, textarea, select'))
+    const blur = () => setTyping(false)
+    document.addEventListener('focusin', focus)
+    document.addEventListener('focusout', blur)
+    return () => { document.removeEventListener('focusin', focus); document.removeEventListener('focusout', blur) }
+  }, [])
+  return <nav className={`lp-sticky ${typing || state?.overlay ? '' : 'show'}`} aria-label="Quick actions">
+    <NavLink to="/" end><i><House size={21} /></i>Home</NavLink>
+    <NavLink to="/courses"><i><BookOpen size={21} /></i>Courses</NavLink>
+    <NavLink to="/gallery"><i><Images size={21} /></i>Gallery</NavLink>
+    <NavLink className="apply" to="/admissions"><i><ClipboardPen size={21} /></i>Apply</NavLink>
+    <a href={`tel:${contact.phoneLink}`}><i><Phone size={21} /></i>Call</a>
   </nav>
 }
 
 export function SiteLayout({ children }) {
-  const { pathname } = useLocation()
-  useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }) }, [pathname])
   return <div className="lp">
     <a className="skip-link" href="#main-content">Skip to main content</a>
     <Header />
     <main id="main-content">{children}</main>
-    <Footer /><StickyBar />
+    <Footer /><BottomBar />
   </div>
 }
 
@@ -157,27 +217,36 @@ export function VideoTabs() {
 }
 
 export function PhotoGrid({ items }) {
-  const [at, setAt] = useState(null)
+  const viewer = useOverlay('photo')
   const count = items.length
+  const at = viewer.state && items[viewer.state.at] ? viewer.state.at : null
+  const touch = useRef(0)
+  const show = i => viewer.update({ at: (i + count) % count })
+  const swipe = e => {
+    const dx = e.changedTouches[0].clientX - touch.current
+    if (Math.abs(dx) > 50) show(at + (dx < 0 ? 1 : -1))
+  }
   useEffect(() => {
-    if (at === null) return
+    if (at === null) return undefined
     const keys = e => {
-      if (e.key === 'Escape') setAt(null)
-      if (e.key === 'ArrowRight') setAt(i => (i + 1) % count)
-      if (e.key === 'ArrowLeft') setAt(i => (i + count - 1) % count)
+      if (e.key === 'Escape') viewer.close()
+      if (e.key === 'ArrowRight') show(at + 1)
+      if (e.key === 'ArrowLeft') show(at - 1)
     }
+    document.body.style.overflow = 'hidden'
     addEventListener('keydown', keys)
-    return () => removeEventListener('keydown', keys)
-  }, [at, count])
+    return () => { removeEventListener('keydown', keys); document.body.style.overflow = '' }
+  })
   return <>
-    <div className="st-grid">{items.map((p, i) => <button key={p.name} onClick={() => setAt(i)}>
-      <img src={img(p.name, true)} alt={p.title} loading="lazy" /><span>{p.title}</span>
+    <div className="st-grid">{items.map((p, i) => <button key={p.name} onClick={() => viewer.open({ at: i })}>
+      <img src={img(p.name, true)} alt={p.title} loading="lazy" decoding="async" /><span>{p.title}</span>
     </button>)}</div>
-    {at !== null && items[at] && <div className="st-lightbox" role="dialog" aria-modal="true" aria-label={items[at].title}>
-      <button className="close" onClick={() => setAt(null)} aria-label="Close"><X /></button>
-      <button className="prev" onClick={() => setAt((at + count - 1) % count)} aria-label="Previous photo"><ChevronLeft /></button>
+    {at !== null && <div className="st-lightbox" role="dialog" aria-modal="true" aria-label={items[at].title}
+      onTouchStart={e => { touch.current = e.touches[0].clientX }} onTouchEnd={swipe}>
+      <button className="close" onClick={viewer.close} aria-label="Close" autoFocus><X /></button>
+      <button className="prev" onClick={() => show(at - 1)} aria-label="Previous photo"><ChevronLeft /></button>
       <img src={img(items[at].name)} alt={items[at].title} />
-      <button className="next" onClick={() => setAt((at + 1) % count)} aria-label="Next photo"><ChevronRight /></button>
+      <button className="next" onClick={() => show(at + 1)} aria-label="Next photo"><ChevronRight /></button>
       <p>{items[at].title} · {at + 1}/{count}</p>
     </div>}
   </>
@@ -188,21 +257,37 @@ export function AdmissionForm({ initialProgram = '' }) {
   const [form, setForm] = useState({ student: '', parent: '', mobile: '', village: '', school: '', block: '', message: '' })
   const [errors, setErrors] = useState({})
   const [sent, setSent] = useState('')
-  const set = k => e => setForm({ ...form, [k]: e.target.value })
+  const formRef = useRef(null)
+  const doneRef = useRef(null)
+  const set = k => e => {
+    let value = e.target.value
+    if (k === 'mobile') {
+      value = value.replace(/\D/g, '')
+      if (value.length > 10) value = value.replace(/^(91|0)/, '')
+      value = value.slice(0, 10)
+    }
+    setForm(f => ({ ...f, [k]: value }))
+    setErrors(x => ({ ...x, [k]: '' }))
+  }
+  useEffect(() => { if (sent) doneRef.current?.scrollIntoView({ block: 'center' }) }, [sent])
 
   const submit = e => {
     e.preventDefault()
     const next = {}
     if (!form.student.trim()) next.student = 'Please enter the student’s name'
-    if (!/^[6-9]\d{9}$/.test(form.mobile.trim())) next.mobile = 'Enter a valid 10-digit mobile number'
+    if (!/^[6-9]\d{9}$/.test(form.mobile)) next.mobile = 'Enter a valid 10-digit mobile number'
     if (!program) next.program = 'Please choose a group'
     setErrors(next)
-    if (Object.keys(next).length) return
+    const first = Object.keys(next)[0]
+    if (first) {
+      formRef.current.querySelector(`[data-field="${first}"] :is(input, button)`)?.focus()
+      return
+    }
     const lines = [
       '*New admission enquiry* (website)',
       `Student: ${form.student.trim()}`,
       form.parent && `Parent: ${form.parent.trim()}`,
-      `Mobile: ${form.mobile.trim()}`,
+      `Mobile: ${form.mobile}`,
       form.village && `Village/Town: ${form.village.trim()}`,
       form.school && `10th school: ${form.school.trim()}`,
       form.block && `Student is a: ${form.block}`,
@@ -214,7 +299,7 @@ export function AdmissionForm({ initialProgram = '' }) {
     window.open(link, '_blank', 'noopener')
   }
 
-  if (sent) return <div className="lp-form-done">
+  if (sent) return <div className="lp-form-done" ref={doneRef}>
     <span><MessageCircle size={28} /></span>
     <h3>Now press “Send” in WhatsApp</h3>
     <p>Your details are typed for you. The enquiry reaches the college only after you press send.</p>
@@ -222,18 +307,20 @@ export function AdmissionForm({ initialProgram = '' }) {
     <button className="lp-link" onClick={() => setSent('')}>Edit details</button>
   </div>
 
-  return <form className="lp-form" onSubmit={submit} noValidate>
-    <label>Student name *<input value={form.student} onChange={set('student')} autoComplete="name" aria-invalid={!!errors.student} />{errors.student && <em role="alert">{errors.student}</em>}</label>
-    <label>Parent name<input value={form.parent} onChange={set('parent')} /></label>
-    <label>Mobile number *<input value={form.mobile} onChange={set('mobile')} inputMode="numeric" maxLength={10} autoComplete="tel-national" placeholder="10-digit mobile number" aria-invalid={!!errors.mobile} />{errors.mobile && <em role="alert">{errors.mobile}</em>}</label>
-    <label>Village / Town<input value={form.village} onChange={set('village')} /></label>
-    <label>10th class school<input value={form.school} onChange={set('school')} /></label>
-    <fieldset><legend>Student is a</legend><div className="lp-chips">{['Boy', 'Girl'].map(x => <button type="button" key={x} className={form.block === x ? 'on' : ''} aria-pressed={form.block === x} onClick={() => setForm({ ...form, block: x })}>{x}</button>)}</div></fieldset>
-    <fieldset><legend>Group *</legend>
-      <div className="lp-chips">{programs.map(p => <button type="button" key={p.code} className={program === p.code ? 'on' : ''} aria-pressed={program === p.code} onClick={() => setProgram(p.code)}>{p.code}<small>{p.tracks.join(' · ')}</small></button>)}</div>
+  return <form className="lp-form" ref={formRef} onSubmit={submit} noValidate>
+    <p className="st-formstep"><b>1</b>Needed to call you</p>
+    <label data-field="student">Student name *<input name="student" value={form.student} onChange={set('student')} autoComplete="name" autoCapitalize="words" placeholder="Full name" aria-invalid={!!errors.student} />{errors.student && <em role="alert">{errors.student}</em>}</label>
+    <label data-field="mobile">Mobile number *<input name="mobile" type="tel" value={form.mobile} onChange={set('mobile')} inputMode="numeric" autoComplete="tel-national" placeholder="10-digit mobile number" aria-invalid={!!errors.mobile} />{errors.mobile && <em role="alert">{errors.mobile}</em>}</label>
+    <fieldset data-field="program"><legend>Group *</legend>
+      <div className="lp-chips">{programs.map(p => <button type="button" key={p.code} className={program === p.code ? 'on' : ''} aria-pressed={program === p.code} onClick={() => { setProgram(p.code); setErrors(x => ({ ...x, program: '' })) }}>{p.code}<small>{p.tracks.join(' · ')}</small></button>)}</div>
       {errors.program && <em role="alert">{errors.program}</em>}
     </fieldset>
-    <label>Message<textarea rows={3} value={form.message} onChange={set('message')} /></label>
+    <p className="st-formstep"><b>2</b>About the student<small>Optional</small></p>
+    <fieldset><legend>Student is a</legend><div className="lp-chips st-two">{['Boy', 'Girl'].map(x => <button type="button" key={x} className={form.block === x ? 'on' : ''} aria-pressed={form.block === x} onClick={() => setForm({ ...form, block: form.block === x ? '' : x })}>{x}</button>)}</div></fieldset>
+    <label>Parent name<input name="parent" value={form.parent} onChange={set('parent')} autoCapitalize="words" placeholder="Father or mother" /></label>
+    <label>Village / Town<input name="village" value={form.village} onChange={set('village')} autoComplete="address-level2" autoCapitalize="words" placeholder="Where you live" /></label>
+    <label>10th class school<input name="school" value={form.school} onChange={set('school')} autoCapitalize="words" placeholder="School name" /></label>
+    <label>Message<textarea name="message" rows={2} value={form.message} onChange={set('message')} placeholder="Any question for us" /></label>
     <button className="lp-btn lp-btn-green full"><MessageCircle size={18} /> Send on WhatsApp <ArrowRight size={18} /></button>
     <p className="lp-privacy"><ShieldCheck size={14} /> Your details go only to the college’s WhatsApp.</p>
   </form>

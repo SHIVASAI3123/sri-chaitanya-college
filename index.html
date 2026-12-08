@@ -2,9 +2,9 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
     <meta name="theme-color" content="#102D8F" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="only light" />
     <meta name="application-name" content="SCJC" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -14,7 +14,8 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" href="/images/college-hero.png" as="image" fetchpriority="high" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@500;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" />
     <meta name="description" content="Sri Chaitanya Junior College, Korutla offers MPC, BiPC, MEC and CEC with experienced faculty, personal attention and disciplined learning." />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Sri Chaitanya Junior College | Korutla" />
@@ -33,7 +34,8 @@
         const resolved = preference === 'system'
           ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
           : preference;
-        document.documentElement.dataset.theme = resolved;
+        const portal = /^\/(login|signup|forgot-password|unauthorized|student|parent|admin|principal|correspondent|system-admin|faculty-dashboard|faculty\/)/.test(location.pathname);
+        document.documentElement.dataset.theme = portal ? resolved : 'light';
         document.documentElement.dataset.themePreference = preference;
       } catch {}
     </script>
