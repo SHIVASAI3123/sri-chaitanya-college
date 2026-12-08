@@ -2,15 +2,15 @@ import { useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
-  ArrowRight, Award, BookOpenCheck, ChartNoAxesCombined, Check, ChevronDown, Clock3, HeartHandshake, MapPin,
-  MessageCircle, Phone, Sparkles, Target, UserRound, Users,
+  ArrowRight, Award, BookOpen, BookOpenCheck, ChartNoAxesCombined, Check, ChevronDown, Clock3, HeartHandshake, Images, MapPin,
+  MessageCircle, Phone, Sparkles, Target, UserRound, Users, Video,
 } from 'lucide-react'
 import { programs as detail } from '../../data/publicContent'
 import { syllabus } from '../../data/syllabus'
 import {
   contact, faculty, facts, faqs, heroPhotos, heroVideo, img, languages, leaders, photos, programs, reasons, spaces, steps, toppers,
 } from '../../data/siteData'
-import { AdmissionForm, Head, PageHero, PhotoGrid, Reels, Reveal, SiteLayout, Split, VideoSlot, hello, waLink } from './parts'
+import { AdmissionForm, Head, PageHero, PhotoGrid, Reels, Reveal, SiteLayout, Split, VideoSlot, VideoTabs, hello, waLink } from './parts'
 
 const icons = { users: Users, clipboard: BookOpenCheck, target: Target, heart: HeartHandshake, chart: ChartNoAxesCombined, phone: Phone }
 const pick = names => names.map(n => photos.find(p => p.name === n))
@@ -98,6 +98,11 @@ function ApplyBanner() {
   </div></section>
 }
 
+function QuickMenu() {
+  const items = [['Courses', '/courses', BookOpen], ['Results', '/results', Award], ['Faculty', '/faculty', Users], ['Photos', '/gallery', Images], ['Videos', '/videos', Video], ['Contact', '/contact', MapPin]]
+  return <div className="st-quickwrap"><nav className="lp-wrap st-quick" aria-label="Explore">{items.map(([label, to, Icon]) => <Link key={to} to={to}><span><Icon size={20} /></span>{label}</Link>)}</nav></div>
+}
+
 export function Home() {
   return <SiteLayout>
     <section className="lp-hero">
@@ -119,7 +124,8 @@ export function Home() {
         <div className="lp-hero-space" role="img" aria-label="Sri Chaitanya Junior College, Korutla" />
       </div>
     </section>
-    <section className="lp-stats" aria-label="College at a glance"><div className="lp-wrap lp-stats-grid">{facts.map(f => <div key={f.label}><b>{f.value}</b><span>{f.label}</span></div>)}</div></section>
+    <section className="lp-stats" aria-label="College at a glance"><div className="lp-wrap lp-stats-grid">{facts.map(f => <div key={f.label}><b>{f.value}</b><span>{f.label}</span><span className="st-short">{f.short}</span></div>)}</div></section>
+    <QuickMenu />
 
     <Spaces />
 
@@ -151,15 +157,14 @@ export function Home() {
 
     <section className="lp-section lp-soft"><div className="lp-wrap">
       <Head eyebrow="Campus in photos" title="See the college." />
-      <PhotoGrid items={pick(['entrance', 'class-girls-1', 'class-boys-2', 'reception', 'class-girls-2', 'class-boys-4'])} />
+      <div className="st-compact"><PhotoGrid items={pick(['entrance', 'class-girls-1', 'class-boys-2', 'reception', 'class-girls-2', 'class-boys-4'])} /></div>
       <Link className="st-more" to="/gallery">All photos <ArrowRight size={16} /></Link>
     </div></section>
 
     <section className="lp-section lp-dark"><div className="lp-wrap">
-      <Head light eyebrow="Videos" title="Watch our college." text="A look inside the classrooms, then short reels from our Instagram." />
+      <Head light eyebrow="Videos" title="Watch our college." text="Our classrooms, reels, and what students and parents say." />
       <div className="st-feature"><VideoSlot id="classroom" /></div>
-      <h3 className="st-subhead light">Reels</h3>
-      <Reels />
+      <VideoTabs />
       <Link className="st-more st-more-gap" to="/videos">All videos <ArrowRight size={16} /></Link>
     </div></section>
     <ApplyBanner />
@@ -299,11 +304,13 @@ export function Gallery() {
 
 export function Videos() {
   return <SiteLayout>
-    <PageHero photo="class-teaching" eyebrow="Video gallery" title="Watch our college" text="Campus tour, messages from our leaders, college life and reels." />
+    <PageHero photo="class-teaching" eyebrow="Video gallery" title="Watch our college" text="Campus tour, student and parent reviews, reels and messages." />
     <section className="lp-section"><div className="lp-wrap"><Head eyebrow="Start here" title="Campus tour." /><div className="st-feature"><VideoSlot id="tour" /></div></div></section>
-    <section className="lp-section lp-soft"><div className="lp-wrap"><Head eyebrow="Messages" title="From our leaders." /><div className="st-videos two"><VideoSlot id="principal" /><VideoSlot id="correspondent" /></div></div></section>
-    <section className="lp-section"><div className="lp-wrap"><Head eyebrow="College life" title="Classrooms, results and parents." /><div className="st-videos"><VideoSlot id="classroom" /><VideoSlot id="results" /><VideoSlot id="parents" /></div></div></section>
+    <section className="lp-section lp-soft"><div className="lp-wrap"><Head eyebrow="Student reviews" title="What our students say." /><Reels set="students" /></div></section>
+    <section className="lp-section"><div className="lp-wrap"><Head eyebrow="Parent reviews" title="What parents say." /><Reels set="parents" /></div></section>
     <section className="lp-section lp-dark"><div className="lp-wrap"><Head light eyebrow="Instagram" title="Reels." /><Reels /></div></section>
+    <section className="lp-section lp-soft"><div className="lp-wrap"><Head eyebrow="Messages" title="From our leaders." /><div className="st-videos two"><VideoSlot id="principal" /><VideoSlot id="correspondent" /></div></div></section>
+    <section className="lp-section"><div className="lp-wrap"><Head eyebrow="College life" title="Classrooms and results." /><div className="st-videos two"><VideoSlot id="classroom" /><VideoSlot id="results" /></div></div></section>
     <ApplyBanner />
   </SiteLayout>
 }

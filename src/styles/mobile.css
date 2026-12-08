@@ -1,0 +1,169 @@
+/* Phone-first app-style layout. Loaded last, so it wins over landing.css and site.css. */
+
+.st-quick,.lp .lp-stats span.st-short{display:none}
+
+/* ---------- Video tabs (all screens) ---------- */
+.st-vtabs{display:flex;gap:6px;padding:5px;margin:26px 0 14px;border-radius:999px;background:rgba(255,255,255,.12);max-width:520px}
+.lp .st-vtabs button{flex:1;min-height:42px;padding:0 6px;border:0;border-radius:999px;background:transparent;color:#fff;font-weight:800;font-size:13.5px;cursor:pointer}
+.lp .st-vtabs button.on{background:#fff;color:var(--navy)}
+.st-reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lp .lp-soft .st-reel,.lp .st-reel{box-shadow:0 18px 34px -24px rgba(7,19,64,.8)}
+
+@media(max-width:959px){
+  /* ---------- Bottom navigation ---------- */
+  .lp .lp-sticky{inset:auto 0 0 0;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;gap:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;border-width:1px 0 0;background:rgba(255,255,255,.97)}
+  .lp .lp-sticky a{flex-direction:column;gap:3px;min-height:50px;background:transparent;color:#5a6584;font-size:11px;border-radius:12px}
+  .lp .lp-sticky a.active{color:var(--red)}
+  .lp .lp-sticky a.apply{color:var(--red);font-weight:800}
+  .lp .lp-sticky a.apply i{display:grid;place-items:center;width:54px;height:54px;margin-top:-30px;border-radius:50%;border:4px solid #fff;background:linear-gradient(135deg,#e5252c,#b90f17);color:#fff;box-shadow:0 10px 22px -8px rgba(215,25,32,.9)}
+  .lp .lp-sticky a.wa{color:#128c4a}
+  .lp .lp-footer{padding-bottom:104px}
+}
+
+@media(max-width:639px){
+  .lp .lp-wrap{width:calc(100% - 28px)}
+  .lp .lp-section{padding:34px 0}
+  .lp .lp-head{margin-bottom:16px}
+  .lp .lp-head>span{font-size:10.5px;padding:6px 11px}
+  .lp .lp-head h2,.lp .lp-contact h2,.lp .lp-apply-copy h2,.lp .st-split h2,.lp .st-banner h2{font-size:25px;line-height:1.18;margin-top:10px}
+  .lp .lp-head p,.lp .st-split p{font-size:14px;line-height:1.6;margin-top:8px}
+  .lp .st-more{margin-top:14px}
+
+  /* header */
+  .lp .lp-header .st-logo{width:42px;height:42px}
+  .lp .lp-header .lp-btn.sm{display:none}
+  .lp .lp-brand small{display:block;font-size:10px}
+
+  /* ---------- Hero fits in the first screen ---------- */
+  .lp .lp-hero-photo{aspect-ratio:auto;height:min(36svh,320px)}
+  .lp .lp-hero-grid{margin-top:-44px;padding-bottom:46px;text-align:center}
+  .lp .lp-badge{font-size:11.5px;padding:6px 12px}
+  .lp .lp-hero h1{font-size:clamp(29px,8.6vw,36px);line-height:1.1;margin:12px 0 8px}
+  .lp .lp-te{font-size:14px;margin-bottom:0}
+  .lp .lp-sub,.lp .lp-trust{display:none}
+  .lp .st-both{justify-content:center;margin-top:12px;font-size:12px}
+  .lp .lp-hero .lp-actions{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;margin-top:16px}
+  .lp .lp-hero .lp-actions .lp-btn{min-height:48px;padding:0 10px;font-size:14px}
+
+  /* ---------- Facts in one row ---------- */
+  .lp .lp-stats-grid{grid-template-columns:repeat(4,1fr);margin-top:-24px;border-radius:18px}
+  .lp .lp-stats-grid>div{padding:13px 3px;border-bottom:0;border-right:1px solid var(--line)}
+  .lp .lp-stats-grid>div:last-child{border-right:0}
+  .lp .lp-stats b{font-size:19px}
+  .lp .lp-stats span{display:none}
+  .lp .lp-stats span.st-short{display:block;font-size:10.5px;font-weight:700;margin-top:2px}
+
+  /* ---------- Quick menu ---------- */
+  .lp .st-quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding-top:18px}
+  .lp .st-quick a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 4px;border-radius:18px;background:var(--soft);color:var(--navy);font-size:12.5px;font-weight:800}
+  .lp .st-quick a span{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:linear-gradient(140deg,#12358f,#0a1a4d);color:#ffd77a}
+  .lp .st-quick a:nth-child(even) span{background:linear-gradient(140deg,#e5252c,#9d0d14);color:#fff}
+  .lp .lp-stats + .st-quickwrap + .lp-section{padding-top:30px}
+
+  /* ---------- Toppers ---------- */
+  .lp .st-toppers{gap:8px}
+  .lp .st-toppers article{padding:14px 6px;border-radius:18px;gap:2px}
+  .lp .st-toppers .face{width:62px;height:62px;border-width:2px}
+  .lp .st-toppers .face em{font-size:21px}
+  .lp .st-toppers .face i{width:23px;height:23px}
+  .lp .st-toppers b{font-size:32px}
+  .lp .st-toppers h3{font-size:12.5px}
+
+  /* ---------- Courses two by two ---------- */
+  .lp .lp-programs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .lp .lp-programs>div{display:flex;flex-direction:column}
+  .lp .st-course{border-radius:18px}
+  .lp .st-course .st-duo figure{aspect-ratio:3/4}
+  .lp .st-duo figcaption{left:5px;bottom:5px;font-size:9.5px;padding:3px 7px}
+  .lp .st-course>div:not(.st-duo){padding:11px;gap:4px}
+  .lp .st-course b{font-size:24px}
+  .lp .st-course h3{font-size:13px;line-height:1.3}
+  .lp .st-course p,.lp .st-course ul{display:none}
+  .lp .st-course span{font-size:12.5px;padding-top:6px}
+
+  /* ---------- Why: compact tiles ---------- */
+  .lp .lp-why{gap:8px}
+  .lp .lp-why>div:not(.lp-why-feature) .lp-why-card{flex-direction:row;align-items:center;gap:9px;padding:11px;border-radius:16px}
+  .lp .lp-why>div:not(.lp-why-feature) .lp-why-card>span{width:36px;height:36px;flex:none;border-radius:12px}
+  .lp .lp-why>div:not(.lp-why-feature) .lp-why-card>span svg{width:18px;height:18px}
+  .lp .lp-why>div:not(.lp-why-feature) .lp-why-card h3{font-size:12.5px;line-height:1.3;margin:0}
+  .lp .lp-why>div:not(.lp-why-feature) .lp-why-card p{display:none}
+  .lp .lp-why>div:last-child .lp-why-card{justify-content:center}
+
+  /* ---------- People ---------- */
+  .lp .st-leaders p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .lp .st-subhead{font-size:21px;margin:24px 0 10px}
+  .lp .st-grouptabs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;overflow:visible;margin-bottom:12px;padding:0}
+  .lp .st-grouptabs button{min-width:0;padding:0;min-height:38px;font-size:12.5px}
+  .lp .st-faculty{grid-template-columns:repeat(3,1fr);gap:7px}
+  .lp .st-faculty article{padding:11px 3px;border-radius:15px;border-top-width:3px}
+  .lp .st-faculty .face{width:46px;height:46px;margin-bottom:7px}
+  .lp .st-faculty .face svg{width:22px;height:22px}
+  .lp .st-faculty h3{font-size:12px}
+  .lp .st-faculty p{font-size:10px;line-height:1.3}
+  .lp .st-faculty small{margin-top:6px;padding:2px 6px;font-size:9px}
+
+  /* ---------- Photos and videos ---------- */
+  .lp .st-compact .st-grid{grid-template-columns:repeat(3,1fr);gap:6px}
+  .lp .st-compact .st-grid button{aspect-ratio:1/1;border-radius:12px}
+  .lp .st-compact .st-grid span{display:none}
+  .lp .st-reels{gap:8px}
+  .lp .st-reel{aspect-ratio:4/5}
+  .lp .st-reel figcaption{font-size:12.5px;padding:28px 10px 10px}
+  .lp .st-vtabs{margin:20px 0 12px}
+  .lp .st-vtabs button{font-size:12.5px}
+
+  /* ---------- Inner pages ---------- */
+  .lp .st-pagehero{padding:92px 0 28px}
+  .lp .st-pagehero h1{font-size:28px;margin-top:12px}
+  .lp .st-pagehero p{font-size:14px;margin-top:8px}
+  .lp .st-chero{padding:86px 0 28px}
+  .lp .st-chero .lp-wrap{gap:18px}
+  .lp .st-chero strong{font-size:62px;margin-top:8px}
+  .lp .st-chero .lp-actions{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;margin-top:16px}
+  .lp .st-chero .lp-actions .lp-btn{padding:0 8px;font-size:13.5px;min-height:48px}
+  .lp .st-chero .st-duo figure{aspect-ratio:1/1}
+  .lp .st-perks{grid-template-columns:1fr 1fr;gap:8px}
+  .lp .st-perks article{flex-direction:column;align-items:flex-start;gap:6px;padding:12px;border-radius:15px}
+  .lp .st-perks b{font-size:21px;line-height:1}
+  .lp .st-perks p{font-size:12.5px;margin:0}
+  .lp .lp-journey{grid-template-columns:1fr 1fr;gap:8px}
+  .lp .lp-journey li{padding:11px;gap:9px;font-size:12.5px}
+  .lp .lp-journey b{font-size:18px}
+  .lp .st-chapters{padding:14px}
+  .lp .st-chapters li{padding:9px 11px;font-size:13.5px}
+
+  /* the form comes first on the admission page */
+  .lp .lp-apply-grid.top>.lp-form-card{order:-1}
+  .lp .lp-form-card{padding:18px;border-radius:20px}
+
+  /* ---------- Footer ---------- */
+  .lp .st-foot{gap:18px;margin-bottom:16px}
+  .lp .st-foot>div:nth-child(3){display:none}
+  .lp .st-foot>div:nth-child(2){grid-template-columns:repeat(3,1fr)}
+  .lp .st-foot>div:nth-child(4){display:grid;grid-template-columns:1fr 1fr}
+  .lp .st-foot>div:nth-child(4) h3{grid-column:1/-1}
+  .lp .lp-footer{padding-top:34px}
+}
+
+.lp .lp-dark .lp-head p{color:rgba(255,255,255,.82)}
+@media(max-width:639px){
+  /* a lone last teacher sits in the middle; footer links are easy to tap */
+  .lp .st-faculty article:last-child:nth-child(3n+1){grid-column:2}
+  .lp .st-foot a{min-height:42px}
+  .lp .st-more{min-height:44px;margin-top:8px}
+}
+@media(max-width:639px){
+  .lp .lp-journey li{min-width:0;overflow-wrap:anywhere}
+  .lp .st-chero nav a{display:inline-block;padding:10px 8px 10px 0}
+}
+@media(max-width:359px){
+  .lp .lp-journey,.lp .st-perks{grid-template-columns:1fr}
+  .lp .lp-hero h1{font-size:27px}
+  .lp .lp-hero .lp-actions .lp-btn{font-size:13px;gap:6px}
+  .lp .st-faculty{grid-template-columns:1fr 1fr}
+  .lp .st-faculty article:last-child:nth-child(3n+1){grid-column:auto}
+}
+
+/* Tablet: shorter hero photo so the headline and buttons are on the first screen */
+@media(min-width:640px) and (max-width:959px){.lp .lp-hero-photo{aspect-ratio:auto;height:min(34svh,360px)}}

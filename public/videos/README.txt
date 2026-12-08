@@ -14,7 +14,6 @@ principal       Principal garu parents ki welcome       principal.mp4
 correspondent   Correspondent garu college vision       correspondent.mp4
 classroom       Class jarugutunnappudu teaching         classroom.mp4
 results         Result celebrations, toppers            results.mp4
-parents         Parents matalu (permission tho)         parents.mp4
 
 Landscape (adda) ga record cheyandi. 30-90 seconds chalu.
 
@@ -26,3 +25,9 @@ src/data/siteData.js lo  heroVideo = '/videos/hero.mp4'  ani rayandi.
 Instagram reels
 ---------------
 src/data/siteData.js lo reels list lo prati url daggara reel link paste cheyandi.
+
+Student / Parent reviews
+------------------------
+Niluvu (portrait) ga 30-60 seconds record cheyandi, permission teesukoni.
+src/data/siteData.js lo studentReviews / parentReviews lo url daggara
+Instagram reel link leda '/videos/student-1.mp4' rayandi.

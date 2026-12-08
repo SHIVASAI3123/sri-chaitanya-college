@@ -27,7 +27,6 @@ export const videos = {
   correspondent: { title: 'Correspondent’s message', hint: 'Vision of the college', poster: 'correspondent', src: '' },
   classroom: { title: 'Inside our classrooms', hint: 'Real teaching in progress', poster: 'class-teaching', src: '' },
   results: { title: 'Result celebrations', hint: 'Our toppers and their parents', poster: 'reception', src: '' },
-  parents: { title: 'Parents speak', hint: 'What families say about the college', poster: 'entrance', src: '' },
 }
 
 // HOME PAGE BACKGROUND VIDEO: put a silent MP4 in public/videos/ and write '/videos/hero.mp4' here.
@@ -44,16 +43,31 @@ export const reels = [
   { title: 'Principal’s message', poster: 'principal', url: '' },
 ]
 
+// REVIEW VIDEOS from students and parents (take their permission first).
+// `url`: an Instagram reel link, or a file such as '/videos/student-1.mp4'
+export const studentReviews = [
+  { title: 'Student review 1', poster: 'class-girls-2', url: '' },
+  { title: 'Student review 2', poster: 'class-boys-3', url: '' },
+  { title: 'Student review 3', poster: 'class-girls-4', url: '' },
+  { title: 'Student review 4', poster: 'class-boys-4', url: '' },
+]
+export const parentReviews = [
+  { title: 'Parent review 1', poster: 'reception', url: '' },
+  { title: 'Parent review 2', poster: 'entrance', url: '' },
+  { title: 'Parent review 3', poster: 'office', url: '' },
+  { title: 'Parent review 4', poster: 'gate', url: '' },
+]
+
 export const spaces = [
   { who: 'Girls', title: 'Girls’ classrooms', photo: 'class-girls-1', tone: 'girls', points: ['Separate classrooms for girls', 'A safe, caring place to study', 'Weekly tests and regular monitoring'] },
   { who: 'Boys', title: 'Boys’ classrooms', photo: 'class-boys-2', tone: 'boys', points: ['Separate classrooms for boys', 'A disciplined, focused place to study', 'Weekly tests and regular monitoring'] },
 ]
 
 export const facts = [
-  { value: '2019', label: 'Established in Korutla' },
-  { value: '4', label: 'Groups: MPC · BiPC · MEC · CEC' },
-  { value: 'Govt.', label: 'Recognised by Government of Telangana' },
-  { value: '36230', label: 'College code' },
+  { value: '2019', label: 'Established in Korutla', short: 'Since' },
+  { value: '4', label: 'Groups: MPC · BiPC · MEC · CEC', short: 'Groups' },
+  { value: 'Govt.', label: 'Recognised by Government of Telangana', short: 'Recognised' },
+  { value: '36230', label: 'College code', short: 'College code' },
 ]
 
 export const programs = [

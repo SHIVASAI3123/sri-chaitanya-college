@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowRight, ChevronLeft, ChevronRight, Menu, MessageCircle, Phone, Play, ShieldCheck, X } from 'lucide-react'
+import { ArrowRight, BookOpen, ChevronLeft, ChevronRight, ClipboardPen, House, Menu, MessageCircle, Phone, Play, ShieldCheck, X } from 'lucide-react'
 import { socialLinks } from '../../data/socialLinks'
-import { contact, img, nav, programs, reels, videos } from '../../data/siteData'
+import { contact, img, nav, parentReviews, programs, reels, studentReviews, videos } from '../../data/siteData'
 
 export const waLink = text => `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(text)}`
 export const hello = 'Hello, I would like to know about admissions at Sri Chaitanya Junior College, Korutla.'
@@ -62,13 +62,13 @@ function Footer() {
 }
 
 function StickyBar() {
-  const { pathname } = useLocation()
-  if (pathname === '/admissions') return null
-  return <div className="lp-sticky show" role="navigation" aria-label="Quick actions">
-    <a href={`tel:${contact.phoneLink}`}><Phone size={18} />Call</a>
-    <a href={waLink(hello)} target="_blank" rel="noreferrer"><MessageCircle size={18} />WhatsApp</a>
-    <Link className="primary" to="/admissions">Admission form</Link>
-  </div>
+  return <nav className="lp-sticky show" aria-label="Quick actions">
+    <NavLink to="/" end><House size={20} />Home</NavLink>
+    <NavLink to="/courses"><BookOpen size={20} />Courses</NavLink>
+    <Link className="apply" to="/admissions"><i><ClipboardPen size={22} /></i>Apply</Link>
+    <a href={`tel:${contact.phoneLink}`}><Phone size={20} />Call</a>
+    <a className="wa" href={waLink(hello)} target="_blank" rel="noreferrer"><MessageCircle size={20} />WhatsApp</a>
+  </nav>
 }
 
 export function SiteLayout({ children }) {
@@ -123,6 +123,9 @@ export function Split({ girls, boys, small = true, className = '' }) {
 function Reel({ reel }) {
   const [playing, setPlaying] = useState(false)
   const code = reel.url.match(/instagram\.com\/(?:[\w.]+\/)?(?:reel|reels|p)\/([\w-]+)/)?.[1]
+  if (/\.(mp4|webm)$/i.test(reel.url)) return <figure className="st-reel">
+    <video src={reel.url} poster={img(reel.poster, true)} controls playsInline preload="none" aria-label={reel.title} />
+  </figure>
   return <figure className="st-reel">
     {code && playing
       ? <iframe src={`https://www.instagram.com/reel/${code}/embed/`} title={reel.title} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
@@ -136,9 +139,19 @@ function Reel({ reel }) {
   </figure>
 }
 
-export function Reels() {
+const reelSets = { reels, students: studentReviews, parents: parentReviews }
+
+export function Reels({ set = 'reels' }) {
+  return <div className="st-reels">{reelSets[set].map(r => <Reel key={r.title} reel={r} />)}</div>
+}
+
+export function VideoTabs() {
+  const [set, setSet] = useState('reels')
   return <>
-    <div className="st-reels">{reels.map(r => <Reel key={r.title} reel={r} />)}</div>
+    <div className="st-vtabs" role="group" aria-label="Choose videos">
+      {[['reels', 'Reels'], ['students', 'Students say'], ['parents', 'Parents say']].map(([id, label]) => <button key={id} className={set === id ? 'on' : ''} aria-pressed={set === id} onClick={() => setSet(id)}>{label}</button>)}
+    </div>
+    <Reels key={set} set={set} />
     <a className="st-more" href={socialLinks.college.instagram} target="_blank" rel="noreferrer">Follow us on Instagram <ArrowRight size={16} /></a>
   </>
 }
