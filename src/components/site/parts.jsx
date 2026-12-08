@@ -89,7 +89,7 @@ function DeveloperCard() {
       </header>
       <p>Shivasai Jagilam is a digital creator and web developer focused on building modern digital experiences, website solutions, social media marketing strategies and creative brand promotions.</p>
       <ul>{skills.map(s => <li key={s}>{s}</li>)}</ul>
-      {links.length > 0 && <nav aria-label="Contact the developer">{links.map(([name, url, Icon]) => <a key={name} href={url} target="_blank" rel="noreferrer"><Icon size={18} />{name}</a>)}</nav>}
+      {links.length > 0 && <nav aria-label="Contact the developer">{links.map(([name, url, Icon]) => <a key={name} href={url} target={url.startsWith('mailto:') ? undefined : '_blank'} rel="noreferrer"><Icon size={18} />{name}</a>)}</nav>}
     </article>
   </aside>
 }

@@ -17,5 +17,5 @@ export const developerContact = {
   instagram: '', // e.g. 'https://www.instagram.com/your_id'
   whatsapp: '',  // number with country code, digits only: '91XXXXXXXXXX'
   facebook: '',  // profile or page link
-  email: '',     // address people can write to
+  email: 'jagilamshivasai@gmail.com',     // address people can write to
 }
