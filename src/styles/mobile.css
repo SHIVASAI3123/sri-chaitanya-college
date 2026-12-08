@@ -421,3 +421,4 @@
 .lp .st-foot .st-social a.instagram,.lp .st-foot .st-social a.whatsapp,.lp .st-foot .st-social a.instagram:hover,.lp .st-foot .st-social a.whatsapp:hover{width:52px;height:54px;background:none;border:0;border-radius:15px}
 .lp .st-social .st-logo3d{width:52px;height:54px}
 @media(min-width:960px){.lp .st-dev nav{justify-content:flex-start}}
+.lp .st-faculty p.exp{margin-top:2px;color:var(--red);font-weight:700}
