@@ -104,9 +104,38 @@ const civics = {
   ],
 }
 
+// Languages (every group). English 1st year: pw.live 2026-27. Sanskrit 2nd year: pw.live 2026-27.
+const english = {
+  name: 'English',
+  years: [
+    [
+      'Father, Dear Father', 'The Green Champion, Thimmakka', 'The First Four Minutes', 'Box and Cox (One-Act Play)',
+      'Keep Going (poem)', 'Happiness (poem)', 'The Beggar (poem)', 'The Noble Nature (poem)', 'Playing the Game (story)',
+      'The Five Boons of Life (story)', 'The Short-sighted Brothers (story)', 'The Dinner Party (story)',
+    ],
+    null,
+  ],
+}
+
+const sanskrit = {
+  name: 'Sanskrit',
+  years: [
+    null,
+    [
+      'साधुवर्तनम्', 'कुमुद्वतीपरिणयः', 'विक्रमाङ्कस्य औदार्यम्', 'गायत्रीनीतिगीतावलिः', 'नृसिंहाविर्भावः', 'रुद्रमदेवी',
+      'सोमदत्तचरितम्', 'भ्रातृवात्सल्यम्', 'सुहृदः', 'वृक्षरक्षिकापितामही', 'भिषजो भैषज्यम्', 'भारतभूषा वीरयोषा',
+      'न्यासरक्षा', 'आनूरवम्', 'मुद्राराक्षसम्',
+    ],
+  ],
+}
+
+const arabic = { name: 'Arabic', years: [null, null] }
+
+const tongues = [english, sanskrit, arabic]
+
 export const syllabus = {
-  MPC: [mathsA, mathsB, physics, chemistry],
-  BiPC: [botany, zoology, physics, chemistry],
-  MEC: [mathsA, mathsB, economics, commerce],
-  CEC: [civics, economics, commerce],
+  MPC: [mathsA, mathsB, physics, chemistry, ...tongues],
+  BiPC: [botany, zoology, physics, chemistry, ...tongues],
+  MEC: [mathsA, mathsB, economics, commerce, ...tongues],
+  CEC: [civics, economics, commerce, ...tongues],
 }

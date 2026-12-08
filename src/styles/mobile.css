@@ -10,17 +10,18 @@
 .lp .lp-soft .st-reel,.lp .st-reel{box-shadow:0 18px 34px -24px rgba(7,19,64,.8)}
 
 @media(max-width:959px){
-  /* ---------- Bottom navigation: floating glass bar ---------- */
-  .lp .lp-sticky{inset:auto 10px calc(8px + env(safe-area-inset-bottom)) 10px;max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:6px;border-radius:24px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.86);backdrop-filter:saturate(1.8) blur(20px);-webkit-backdrop-filter:saturate(1.8) blur(20px);box-shadow:0 16px 40px -14px rgba(7,19,64,.55),0 0 0 1px rgba(10,26,77,.06)}
-  .lp .lp-sticky a{flex-direction:column;gap:2px;min-height:52px;min-width:0;background:transparent;color:#56617f;font-size:11px;font-weight:700;border-radius:18px;-webkit-tap-highlight-color:transparent}
-  .lp .lp-sticky a i{display:grid;place-items:center;width:46px;height:28px;border-radius:999px;font-style:normal;transition:background .25s,color .25s,transform .15s}
+  /* ---------- Bottom navigation: fixed to the bottom edge like an app ---------- */
+  .lp .lp-sticky{inset:auto 0 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding:4px 4px calc(3px + env(safe-area-inset-bottom));border-radius:0;border:0;border-top:1px solid #e3e7f1;background:#fff;box-shadow:0 -6px 18px -12px rgba(7,19,64,.35)}
+  .lp .lp-sticky a{flex-direction:column;gap:1px;min-height:48px;min-width:0;background:transparent;color:#56617f;font-size:10.5px;font-weight:700;border-radius:12px;-webkit-tap-highlight-color:transparent}
+  .lp .lp-sticky a i{display:grid;place-items:center;width:44px;height:26px;border-radius:999px;font-style:normal;transition:background .25s,color .25s,transform .15s}
+  .lp .lp-sticky a i svg{width:20px;height:20px}
   .lp .lp-sticky a:active i{transform:scale(.9)}
   .lp .lp-sticky a.active{color:var(--navy);font-weight:800}
   .lp .lp-sticky a.active i{background:var(--navy);color:#ffd77a}
   .lp .lp-sticky a.apply{color:var(--red);font-weight:800}
-  .lp .lp-sticky a.apply i{background:linear-gradient(135deg,#e5252c,#b90f17);color:#fff;box-shadow:0 8px 16px -8px rgba(215,25,32,.9)}
+  .lp .lp-sticky a.apply i{background:linear-gradient(135deg,#e5252c,#b90f17);color:#fff}
   .lp .lp-sticky a.apply.active i{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--red)}
-  .lp .lp-footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+  .lp .lp-footer{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 }
 
 @media(max-width:639px){
@@ -274,3 +275,118 @@
 
 /* stop phones from auto-darkening the public site */
 :root:not([data-theme=dark]){color-scheme:only light}
+
+/* ---------- Header colours: red name, blue "Junior College", white KORUTLA ---------- */
+.lp .lp-brand small em{font-style:normal}
+@media(min-width:960px){.lp .lp-brand small em:before{content:"\00b7  "}}
+@media(max-width:959px){
+  .lp .lp-header,.lp .lp-header:not(.solid){background:#fff;box-shadow:0 1px 0 #e6eaf3}
+  .lp .lp-header .lp-brand,.lp .lp-header .st-back,.lp .lp-header .st-burger{color:var(--navy)}
+  .lp .lp-header .st-burger{border-color:#dfe4f0;background:#fff}
+  .lp .lp-header .lp-brand b{color:var(--red);font-size:17px;font-weight:800;line-height:1.1}
+  .lp .lp-header .lp-brand small{display:flex;align-items:center;gap:6px;margin-top:3px;opacity:1;color:var(--navy2);font-size:10px;font-weight:800;letter-spacing:.04em}
+  .lp .lp-header .lp-brand small em{padding:2px 7px;border-radius:6px;background:var(--red);color:#fff;font-weight:800;letter-spacing:.07em}
+
+  /* ---------- Short menu: everything on one screen ---------- */
+  .lp .st-drawer{height:calc(100dvh - 68px);padding:2px 18px calc(18px + env(safe-area-inset-bottom))}
+  .lp .st-drawer>a:not(.lp-btn){min-height:42px;flex:none;font-size:14px}
+  .lp .st-drawer-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .lp .st-drawer-actions .lp-btn{margin:0;min-height:44px;padding:0 8px;font-size:13.5px}
+}
+@media(max-width:359px){
+  .lp .lp-header .st-back{width:30px}
+  .lp .lp-header .st-logo{width:36px;height:36px}
+  .lp .lp-header .lp-brand{gap:7px}
+  .lp .lp-header .lp-brand b{font-size:15px}
+  .lp .lp-header .lp-brand small{font-size:9px;gap:4px}
+}
+
+/* ---------- Folded extra questions ---------- */
+.lp .st-extra summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;padding:0 13px;border:1.5px dashed #c9d1e6;border-radius:13px;color:var(--navy2);font-weight:800;font-size:13px;cursor:pointer;list-style:none}
+.lp .st-extra summary::-webkit-details-marker{display:none}
+.lp .st-extra summary:before{content:"+";font-size:18px;line-height:1}
+.lp .st-extra[open] summary:before{content:"\2212"}
+.lp .st-extra summary small{margin-left:auto}
+.lp .st-extra>div{display:grid;gap:12px;margin-top:12px}
+@media(min-width:960px){.lp .st-extra summary{display:none}.lp .st-extra>div{gap:16px;margin-top:0}}
+
+@media(max-width:639px){
+  /* ---------- Smaller, phone-sized text and less empty space ---------- */
+  .lp .lp-section{padding:24px 0}
+  .lp .lp-head{margin-bottom:12px}
+  .lp .lp-head>span,.lp .lp-eyebrow{font-size:9.5px;padding:5px 9px}
+  .lp .lp-head h2,.lp .lp-contact h2,.lp .lp-apply-copy h2,.lp .st-split h2,.lp .st-banner h2{font-size:20px;line-height:1.22;margin-top:8px}
+  .lp .lp-head p,.lp .st-split p,.lp .st-banner p,.lp .lp-apply-copy p{font-size:12.5px;line-height:1.55;margin-top:5px}
+  .lp .st-subhead{font-size:17px;margin:18px 0 8px}
+  .lp .lp-btn{min-height:44px;font-size:13.5px}
+  .lp .lp-hero h1{font-size:clamp(24px,7vw,29px);margin:8px 0 6px}
+  .lp .lp-te{font-size:12.5px}
+  .lp .lp-hero-grid{padding-bottom:40px}
+  .lp .lp-hero .lp-actions{margin-top:12px}
+  .lp .lp-hero .lp-actions .lp-btn{min-height:44px;font-size:13px}
+  .lp .st-pagehero{padding:80px 0 18px}
+  .lp .st-pagehero h1{font-size:21px;margin-top:8px}
+  .lp .st-pagehero p{font-size:12.5px;margin-top:5px;line-height:1.5}
+  .lp .st-chero{padding:70px 0 18px}
+  .lp .st-chero .lp-wrap{gap:14px}
+  .lp .st-chero nav a{padding:6px 6px 6px 0}
+  .lp .st-chero strong{font-size:40px;margin:2px 0}
+  .lp .st-chero h1{font-size:19px}
+  .lp .st-chero p{font-size:12.5px;line-height:1.55;margin-top:6px}
+  .lp .st-chero ul{gap:6px;margin:10px 0 0}
+  .lp .st-chero li{padding:5px 10px;font-size:11px}
+  .lp .st-chero .lp-actions{margin-top:12px}
+  .lp .st-chero .lp-actions .lp-btn{min-height:44px;font-size:13px}
+  .lp .st-chero .st-duo figure{aspect-ratio:4/3}
+  .lp .lp-contact li{font-size:13px}
+
+  /* ---------- Admission form on one screen ---------- */
+  .lp .st-pagehero.compact{padding:74px 0 10px}
+  .lp .st-pagehero.compact .lp-badge,.lp .st-pagehero.compact p{display:none}
+  .lp .st-pagehero.compact h1{font-size:19px;margin:0}
+  .lp .st-pagehero.compact+.lp-apply{padding-top:10px}
+  .lp .lp-form-card{padding:13px;border-radius:16px}
+  .lp .lp-form{gap:9px}
+  .lp .lp-form label,.lp .lp-form legend{font-size:12px;gap:4px}
+  .lp .lp-form legend{margin-bottom:4px}
+  .lp .lp-form input{min-height:42px;padding:8px 12px;border-radius:11px}
+  .lp .lp-form textarea{min-height:64px;border-radius:11px}
+  .lp .lp-chips{gap:6px}
+  .lp .lp-chips.st-groups{grid-template-columns:repeat(4,1fr)}
+  .lp .lp-chips.st-groups button{min-height:42px;padding:0;text-align:center;font-size:14px}
+  .lp .lp-chips.st-groups small{display:none}
+  .lp .lp-chips.st-two button{min-height:38px;padding:0;font-size:13.5px;border-radius:11px}
+  .lp .st-extra>div{gap:9px;margin-top:9px}
+  .lp .lp-privacy{font-size:11px;margin:0}
+
+  /* ---------- Teachers two in a row ---------- */
+  .lp .st-faculty{grid-template-columns:1fr 1fr;gap:9px}
+  .lp .st-faculty article:last-child:nth-child(3n+1){grid-column:auto}
+  .lp .st-faculty article:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 5px);justify-self:center}
+  .lp .st-faculty article{padding:12px 8px}
+  .lp .st-faculty h3{font-size:13px}
+  .lp .st-faculty p{font-size:11px}
+  .lp .st-faculty small{font-size:9.5px}
+
+  /* ---------- Subjects three in a row ---------- */
+  .lp .st-years button{padding:8px 20px;font-size:13px}
+  .lp .st-subtabs{grid-template-columns:repeat(3,1fr);gap:6px}
+  .lp .st-subtabs button{padding:8px 6px;border-radius:12px;text-align:center;min-width:0}
+  .lp .st-subtabs b{font-size:12px;line-height:1.25}
+  .lp .st-subtabs small{font-size:9.5px}
+  .lp .st-chapters h3{font-size:15px}
+  .lp .st-chapters li{padding:8px 10px;font-size:12.5px}
+  .lp .st-chapters>p,.lp .st-note{font-size:12px}
+}
+
+/* ---------- Every person gets the same rounded-square photo box ---------- */
+.lp .st-leaders img{width:calc(100% - 20px);margin:10px 10px 0;aspect-ratio:1/1;border-radius:20px;object-fit:cover;object-position:50% 18%}
+.lp .st-faculty .face{width:96px;height:96px;border-radius:22px;border:1px solid var(--line)}
+.lp .st-faculty .face svg{width:40px;height:40px}
+@media(min-width:960px){
+  .lp .st-leaders img{width:210px;flex:none;align-self:center;margin:18px 0 18px 18px}
+}
+@media(max-width:639px){
+  .lp .st-leaders img{width:calc(100% - 16px);margin:8px 8px 0;border-radius:16px}
+  .lp .st-faculty .face{width:104px;height:104px;border-radius:20px;margin-bottom:9px}
+}

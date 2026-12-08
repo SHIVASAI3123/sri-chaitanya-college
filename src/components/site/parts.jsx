@@ -45,7 +45,7 @@ function Header() {
         {pathname !== '/' && <button className="st-back" onClick={back} aria-label="Go back"><ChevronLeft size={24} /></button>}
         <Link className="lp-brand" to="/" replace={open} aria-label="Sri Chaitanya Junior College Korutla">
           <img className="st-logo" src="/images/logo.webp" alt="" width="256" height="256" />
-          <span><b>Sri Chaitanya</b><small>Junior College · Korutla</small></span>
+          <span><b>Sri Chaitanya</b><small>Junior College <em>Korutla</em></small></span>
         </Link>
       </div>
       <nav className="st-nav" aria-label="Main">{nav.map(([l, h]) => <NavLink key={h} to={h} end={h === '/'}>{l}</NavLink>)}</nav>
@@ -57,8 +57,10 @@ function Header() {
     {open && <nav className="st-drawer" aria-label="Mobile">
       {nav.map(([l, h]) => <NavLink key={h} to={h} end={h === '/'} replace>{l}<ChevronRight size={18} /></NavLink>)}
       <NavLink to="/admissions" replace>Admission form<ChevronRight size={18} /></NavLink>
-      <a className="lp-btn lp-btn-blue" href={`tel:${contact.phoneLink}`}><Phone size={18} /> {contact.phoneDisplay}</a>
-      <a className="lp-btn lp-btn-green" href={waLink(hello)} target="_blank" rel="noreferrer"><MessageCircle size={18} /> WhatsApp us</a>
+      <div className="st-drawer-actions">
+        <a className="lp-btn lp-btn-blue" href={`tel:${contact.phoneLink}`}><Phone size={18} /> Call us</a>
+        <a className="lp-btn lp-btn-green" href={waLink(hello)} target="_blank" rel="noreferrer"><MessageCircle size={18} /> WhatsApp</a>
+      </div>
     </nav>}
   </header>
 }
@@ -127,8 +129,8 @@ function BottomBar() {
   return <nav className={`lp-sticky ${typing || state?.overlay ? '' : 'show'}`} aria-label="Quick actions">
     <NavLink to="/" end><i><House size={21} /></i>Home</NavLink>
     <NavLink to="/courses"><i><BookOpen size={21} /></i>Courses</NavLink>
-    <NavLink to="/gallery"><i><Images size={21} /></i>Gallery</NavLink>
     <NavLink className="apply" to="/admissions"><i><ClipboardPen size={21} /></i>Apply</NavLink>
+    <NavLink to="/gallery"><i><Images size={21} /></i>Gallery</NavLink>
     <a href={`tel:${contact.phoneLink}`}><i><Phone size={21} /></i>Call</a>
   </nav>
 }
@@ -142,8 +144,8 @@ export function SiteLayout({ children }) {
   </div>
 }
 
-export function PageHero({ eyebrow, title, text, photo }) {
-  return <section className="st-pagehero">
+export function PageHero({ eyebrow, title, text, photo, compact }) {
+  return <section className={`st-pagehero ${compact ? 'compact' : ''}`}>
     <img src={img(photo)} alt="" aria-hidden="true" />
     <div className="lp-wrap"><span className="lp-badge">{eyebrow}</span><h1>{title}</h1>{text && <p>{text}</p>}</div>
   </section>
@@ -257,6 +259,8 @@ export function AdmissionForm({ initialProgram = '' }) {
   const [form, setForm] = useState({ student: '', parent: '', mobile: '', village: '', school: '', block: '', message: '' })
   const [errors, setErrors] = useState({})
   const [sent, setSent] = useState('')
+  // Extra questions are folded away on phones so the form fits one screen.
+  const [wide] = useState(() => window.matchMedia('(min-width: 960px)').matches)
   const formRef = useRef(null)
   const doneRef = useRef(null)
   const set = k => e => {
@@ -308,20 +312,23 @@ export function AdmissionForm({ initialProgram = '' }) {
   </div>
 
   return <form className="lp-form" ref={formRef} onSubmit={submit} noValidate>
-    <p className="st-formstep"><b>1</b>Needed to call you</p>
     <label data-field="student">Student name *<input name="student" value={form.student} onChange={set('student')} autoComplete="name" autoCapitalize="words" placeholder="Full name" aria-invalid={!!errors.student} />{errors.student && <em role="alert">{errors.student}</em>}</label>
     <label data-field="mobile">Mobile number *<input name="mobile" type="tel" value={form.mobile} onChange={set('mobile')} inputMode="numeric" autoComplete="tel-national" placeholder="10-digit mobile number" aria-invalid={!!errors.mobile} />{errors.mobile && <em role="alert">{errors.mobile}</em>}</label>
     <fieldset data-field="program"><legend>Group *</legend>
-      <div className="lp-chips">{programs.map(p => <button type="button" key={p.code} className={program === p.code ? 'on' : ''} aria-pressed={program === p.code} onClick={() => { setProgram(p.code); setErrors(x => ({ ...x, program: '' })) }}>{p.code}<small>{p.tracks.join(' · ')}</small></button>)}</div>
+      <div className="lp-chips st-groups">{programs.map(p => <button type="button" key={p.code} className={program === p.code ? 'on' : ''} aria-pressed={program === p.code} onClick={() => { setProgram(p.code); setErrors(x => ({ ...x, program: '' })) }}>{p.code}<small>{p.tracks.join(' · ')}</small></button>)}</div>
       {errors.program && <em role="alert">{errors.program}</em>}
     </fieldset>
-    <p className="st-formstep"><b>2</b>About the student<small>Optional</small></p>
     <fieldset><legend>Student is a</legend><div className="lp-chips st-two">{['Boy', 'Girl'].map(x => <button type="button" key={x} className={form.block === x ? 'on' : ''} aria-pressed={form.block === x} onClick={() => setForm({ ...form, block: form.block === x ? '' : x })}>{x}</button>)}</div></fieldset>
-    <label>Parent name<input name="parent" value={form.parent} onChange={set('parent')} autoCapitalize="words" placeholder="Father or mother" /></label>
-    <label>Village / Town<input name="village" value={form.village} onChange={set('village')} autoComplete="address-level2" autoCapitalize="words" placeholder="Where you live" /></label>
-    <label>10th class school<input name="school" value={form.school} onChange={set('school')} autoCapitalize="words" placeholder="School name" /></label>
-    <label>Message<textarea name="message" rows={2} value={form.message} onChange={set('message')} placeholder="Any question for us" /></label>
-    <button className="lp-btn lp-btn-green full"><MessageCircle size={18} /> Send on WhatsApp <ArrowRight size={18} /></button>
-    <p className="lp-privacy"><ShieldCheck size={14} /> Your details go only to the college’s WhatsApp.</p>
+    <details className="st-extra" open={wide || undefined}>
+      <summary>Add more details <small>optional</small></summary>
+      <div>
+        <label>Parent name<input name="parent" value={form.parent} onChange={set('parent')} autoCapitalize="words" placeholder="Father or mother" /></label>
+        <label>Village / Town<input name="village" value={form.village} onChange={set('village')} autoComplete="address-level2" autoCapitalize="words" placeholder="Where you live" /></label>
+        <label>10th class school<input name="school" value={form.school} onChange={set('school')} autoCapitalize="words" placeholder="School name" /></label>
+        <label>Message<textarea name="message" rows={2} value={form.message} onChange={set('message')} placeholder="Any question for us" /></label>
+      </div>
+    </details>
+    <button className="lp-btn lp-btn-red full"><Phone size={18} /> Request call back</button>
+    <p className="lp-privacy"><ShieldCheck size={14} /> WhatsApp opens with your details. Press Send.</p>
   </form>
 }

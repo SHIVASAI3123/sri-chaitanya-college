@@ -76,7 +76,7 @@ export const programs = [
   { code: 'MEC', title: 'Commerce & Finance', tracks: ['CA Foundation'], subjects: ['Mathematics', 'Economics', 'Commerce'], photo: 'class-boys-1', girls: 'class-girls-3', boys: 'class-boys-1', tone: 'gold' },
   { code: 'CEC', title: 'Commerce & Civics', tracks: ['CA Foundation'], subjects: ['Civics', 'Economics', 'Commerce'], photo: 'class-boys-3', girls: 'class-girls-4', boys: 'class-boys-3', tone: 'red' },
 ]
-export const languages = ['English', 'Sanskrit']
+export const languages = ['English', 'Sanskrit or Arabic (second language)']
 
 export const reasons = [
   { icon: 'users', title: 'Experienced faculty', text: 'Subject teachers who guide students in class and clear doubts.' },
@@ -114,6 +114,7 @@ export const faculty = [
   { subject: 'Civics', name: '', photo: '', groups: ['CEC'] },
   { subject: 'English', name: '', photo: '', groups: ['MPC', 'BiPC', 'MEC', 'CEC'] },
   { subject: 'Sanskrit', name: '', photo: '', groups: ['MPC', 'BiPC', 'MEC', 'CEC'] },
+  { subject: 'Arabic', name: '', photo: '', groups: ['MPC', 'BiPC', 'MEC', 'CEC'] },
 ]
 
 export const photos = [

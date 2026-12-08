@@ -323,7 +323,7 @@ export function Admissions() {
   const wanted = programs.find(p => p.code.toLowerCase() === params.get('group')?.toLowerCase())?.code
   const [open, setOpen] = useState(0)
   return <SiteLayout>
-    <PageHero photo="office" eyebrow="Admissions 2026–27" title="Admission form" text="Fill your details and send them to the college on WhatsApp." />
+    <PageHero compact photo="office" eyebrow="Admissions 2026–27" title="Admission form" text="Fill your details and send them to the college on WhatsApp." />
     <section className="lp-section lp-apply"><div className="lp-wrap lp-apply-grid top">
       <div className="lp-apply-copy">
         <h2>Four simple steps</h2>
