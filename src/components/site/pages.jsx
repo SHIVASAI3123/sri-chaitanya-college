@@ -6,10 +6,11 @@ import {
   MessageCircle, Phone, Sparkles, Target, Users,
 } from 'lucide-react'
 import { programs as detail } from '../../data/publicContent'
+import { syllabus } from '../../data/syllabus'
 import {
-  contact, facts, faqs, img, languages, leaders, photos, programs, reasons, steps, toppers, videos,
+  contact, facts, faqs, heroPhotos, heroVideo, img, languages, leaders, photos, programs, reasons, spaces, steps, toppers, videos,
 } from '../../data/siteData'
-import { AdmissionForm, Head, PageHero, PhotoGrid, Reveal, SiteLayout, VideoSlot, hello, waLink } from './parts'
+import { AdmissionForm, Head, PageHero, PhotoGrid, Reels, Reveal, SiteLayout, Split, VideoSlot, hello, waLink } from './parts'
 
 const icons = { users: Users, clipboard: BookOpenCheck, target: Target, heart: HeartHandshake, chart: ChartNoAxesCombined, phone: Phone }
 const pick = names => names.map(n => photos.find(p => p.name === n))
@@ -17,7 +18,7 @@ const pick = names => names.map(n => photos.find(p => p.name === n))
 function ProgramCards() {
   return <div className="lp-programs">{programs.map((p, i) => <Reveal key={p.code} delay={i * 0.05}>
     <Link className="st-course" to={`/courses/${p.code.toLowerCase()}`}>
-      <img src={img(p.photo, true)} alt="" loading="lazy" />
+      <Split girls={p.girls} boys={p.boys} />
       <div>
         <b>{p.code}</b><h3>{p.title}</h3>
         <p>{p.subjects.join(' · ')}</p>
@@ -39,8 +40,35 @@ function WhyCards() {
 
 function Toppers() {
   return <div className="st-toppers">{toppers.map((t, i) => <Reveal key={t.group} delay={i * 0.06}>
-    <article><Award size={22} /><b>{t.marks}</b><span>{t.group}</span><h3>{t.name}</h3></article>
+    <article>
+      <span className="face">{t.photo ? <img src={t.photo} alt={t.name} loading="lazy" /> : <em aria-hidden="true">{t.name.split(' ').map(w => w[0]).join('')}</em>}<i><Award size={15} /></i></span>
+      <b>{t.marks}</b><span className="group">{t.group}</span><h3>{t.name}</h3>
+    </article>
   </Reveal>)}</div>
+}
+
+function Spaces() {
+  return <section className="lp-section st-spaces"><div className="lp-wrap">
+    <Head eyebrow="Girls & boys study separately" title="Two spaces. Equal care." text="Separate classrooms for girls and for boys, so every student studies comfortably." />
+    <div className="st-spaces-grid">{spaces.map((x, i) => <Reveal key={x.who} delay={i * 0.1}>
+      <article className={x.tone}>
+        <img src={img(x.photo)} alt={x.title} loading="lazy" />
+        <div><span>{x.who}</span><h3>{x.title}</h3><ul>{x.points.map(t => <li key={t}><Check size={16} />{t}</li>)}</ul><Link to="/admissions">Apply now <ArrowRight size={16} /></Link></div>
+      </article>
+    </Reveal>)}</div>
+  </div></section>
+}
+
+function Departments() {
+  return <div className="st-depts">{programs.map(p => <article key={p.code}><h3>{p.code}</h3><ul>{[...p.subjects, ...languages].map(s => <li key={s}><BookOpenCheck size={16} />{s}</li>)}</ul></article>)}</div>
+}
+
+function HeroMedia() {
+  return <motion.div className="lp-hero-photo" aria-hidden="true" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1 }}>
+    {heroVideo
+      ? <video src={heroVideo} poster={img(heroPhotos[0])} autoPlay muted loop playsInline />
+      : <div className="st-slides">{heroPhotos.map((n, i) => <img key={n} src={img(n)} alt="" style={{ animationDelay: `${i * 6 - 1.5}s` }} fetchPriority={i ? 'low' : 'high'} />)}</div>}
+  </motion.div>
 }
 
 function Leaders() {
@@ -60,59 +88,62 @@ export function Home() {
   return <SiteLayout>
     <section className="lp-hero">
       <div className="lp-hero-bg" aria-hidden="true"><i /><i /><i /></div>
-      <motion.div className="lp-hero-photo" aria-hidden="true" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1 }}>
-        <img src={img('building')} alt="" width="1500" height="1360" fetchPriority="high" />
-      </motion.div>
+      <HeroMedia />
       <div className="lp-wrap lp-hero-grid">
         <div>
           <span className="lp-badge"><Sparkles size={14} /> Admissions open 2026–27</span>
           <h1>Your child’s <em>bright future</em> starts right here.</h1>
           <p className="lp-te" lang="te">మీ పిల్లల భవిష్యత్తుకు మొదటి అడుగు — శ్రీ చైతన్య, కోరుట్ల</p>
           <p className="lp-sub">Sri Chaitanya Junior College, Korutla. MPC · BiPC · MEC · CEC with IIT-JEE, EAPCET, NEET and CA Foundation coaching.</p>
+          <div className="st-both"><span className="girls">Girls</span><span className="boys">Boys</span><b>Separate classrooms</b></div>
           <div className="lp-actions">
             <Link className="lp-btn lp-btn-red" to="/admissions">Admission form <ArrowRight size={18} /></Link>
             <a className="lp-btn lp-btn-ghost" href={waLink(hello)} target="_blank" rel="noreferrer"><MessageCircle size={18} /> WhatsApp us</a>
           </div>
-          <ul className="lp-trust"><li><Check size={15} /> Separate classes for girls &amp; boys</li><li><Check size={15} /> Weekly tests</li><li><Check size={15} /> Parent updates</li></ul>
+          <ul className="lp-trust"><li><Check size={15} /> Weekly tests</li><li><Check size={15} /> Parent updates</li></ul>
         </div>
-        <div className="lp-hero-space" role="img" aria-label="Sri Chaitanya Junior College building in Korutla" />
+        <div className="lp-hero-space" role="img" aria-label="Sri Chaitanya Junior College, Korutla" />
       </div>
     </section>
     <section className="lp-stats" aria-label="College at a glance"><div className="lp-wrap lp-stats-grid">{facts.map(f => <div key={f.label}><b>{f.value}</b><span>{f.label}</span></div>)}</div></section>
 
-    <section className="lp-section"><div className="lp-wrap">
+    <Spaces />
+
+    <section className="lp-section lp-soft"><div className="lp-wrap">
       <Head eyebrow="2025 Intermediate results" title="Our toppers." text="Marks announced by the college for the 2025 results." />
       <Toppers />
       <Link className="st-more" to="/results">See results <ArrowRight size={16} /></Link>
     </div></section>
 
-    <section className="lp-section lp-soft"><div className="lp-wrap">
-      <Head eyebrow="Our courses" title="Four groups. Clear goals." text="Open a group to see subjects, syllabus and career paths." />
+    <section className="lp-section"><div className="lp-wrap">
+      <Head eyebrow="Our courses" title="Four groups. Clear goals." text="Open a group to see its subjects, full chapter list and career paths." />
       <ProgramCards />
     </div></section>
 
-    <section className="lp-section"><div className="lp-wrap st-split">
+    <section className="lp-section lp-soft"><div className="lp-wrap st-split">
       <Reveal><VideoSlot id="tour" /></Reveal>
-      <Reveal delay={0.1}><span className="lp-eyebrow">About the college</span><h2>A focused, disciplined place to study.</h2><p>Recognised by the Government of Telangana, our college in Chinnathotawada, Korutla offers intermediate education with competitive exam coaching and personal guidance.</p><Link className="lp-btn lp-btn-blue" to="/about">Know more <ArrowRight size={18} /></Link></Reveal>
+      <Reveal delay={0.1}><span className="lp-eyebrow">About the college</span><h2>A focused, disciplined place to study.</h2><p>Recognised by the Government of Telangana, our college in Chinnathotawada, Korutla offers intermediate education with competitive exam coaching, personal guidance and separate classrooms for girls and boys.</p><Link className="lp-btn lp-btn-blue" to="/about">Know more <ArrowRight size={18} /></Link></Reveal>
     </div></section>
 
-    <section className="lp-section lp-soft"><div className="lp-wrap"><Head eyebrow="Why parents choose us" title="Everything a student needs, in one place." /><WhyCards /></div></section>
+    <section className="lp-section lp-dark"><div className="lp-wrap"><Head light eyebrow="Why parents choose us" title="Everything a student needs, in one place." /><WhyCards /></div></section>
 
     <section className="lp-section"><div className="lp-wrap">
-      <Head eyebrow="Campus in photos" title="See the college." />
-      <PhotoGrid items={pick(['entrance', 'class-teaching', 'class-girls-1', 'reception', 'class-boys-2', 'corridor-2'])} />
-      <Link className="st-more" to="/gallery">All photos <ArrowRight size={16} /></Link>
+      <Head eyebrow="Our faculty" title="The people who guide your child." />
+      <Leaders />
+      <div className="st-gap"><Departments /></div>
+      <Link className="st-more" to="/faculty">Meet the faculty <ArrowRight size={16} /></Link>
     </div></section>
 
     <section className="lp-section lp-soft"><div className="lp-wrap">
-      <Head eyebrow="Our leadership" title="Led with care and commitment." />
-      <Leaders />
+      <Head eyebrow="Campus in photos" title="See the college." />
+      <PhotoGrid items={pick(['entrance', 'class-girls-1', 'class-boys-2', 'reception', 'class-girls-2', 'class-boys-4'])} />
+      <Link className="st-more" to="/gallery">All photos <ArrowRight size={16} /></Link>
     </div></section>
 
     <section className="lp-section"><div className="lp-wrap">
-      <Head eyebrow="Videos" title="Watch our college." />
-      <div className="st-videos"><VideoSlot id="principal" /><VideoSlot id="classroom" /><VideoSlot id="parents" /></div>
-      <Link className="st-more" to="/videos">All videos <ArrowRight size={16} /></Link>
+      <Head eyebrow="Videos" title="Watch our college." text="Short reels from our Instagram. Swipe sideways." />
+      <Reels />
+      <Link className="st-more st-more-gap" to="/videos">All videos <ArrowRight size={16} /></Link>
     </div></section>
     <ApplyBanner />
   </SiteLayout>
@@ -125,8 +156,10 @@ export function About() {
       <Reveal><img className="st-photo" src={img('entrance')} alt="Main entrance of the college" /></Reveal>
       <Reveal delay={0.1}><span className="lp-eyebrow">Who we are</span><h2>Close to home. Serious about results.</h2><p>We are a junior college in Chinnathotawada, Korutla, recognised by the Government of Telangana (college code 36230).</p><p>Students study MPC, BiPC, MEC or CEC, with IIT-JEE, EAPCET, NEET or CA Foundation coaching, in separate classrooms for girls and boys.</p></Reveal>
     </div></section>
+    <section className="lp-section lp-soft"><div className="lp-wrap st-narrow-video"><Head eyebrow="College video" title="Take a look inside." /><VideoSlot id="tour" /></div></section>
+    <Spaces />
     <section className="lp-section lp-soft"><div className="lp-wrap"><Head eyebrow="Leadership" title="Messages from our leaders." /><Leaders /><div className="st-videos two"><VideoSlot id="correspondent" /><VideoSlot id="principal" /></div></div></section>
-    <section className="lp-section"><div className="lp-wrap"><Head eyebrow="Our approach" title="How we support students." /><WhyCards /></div></section>
+    <section className="lp-section lp-dark"><div className="lp-wrap"><Head light eyebrow="Our approach" title="How we support students." /><WhyCards /></div></section>
     <section className="lp-section lp-soft"><div className="lp-wrap"><Head eyebrow="Facilities" title="Around the campus." /><PhotoGrid items={pick(['reception', 'gate', 'corridor', 'class-teaching'])} /></div></section>
     <ApplyBanner />
   </SiteLayout>
@@ -140,21 +173,52 @@ export function Courses() {
   </SiteLayout>
 }
 
+function Syllabus({ code }) {
+  const subjects = syllabus[code]
+  const [year, setYear] = useState(0)
+  const [at, setAt] = useState(0)
+  const chapters = subjects[at].years[year]
+  return <div className="st-syl">
+    <div className="st-years" role="group" aria-label="Year">{['1st year', '2nd year'].map((y, i) => <button key={y} className={year === i ? 'on' : ''} aria-pressed={year === i} onClick={() => setYear(i)}>{y}</button>)}</div>
+    <div className="st-subtabs" role="group" aria-label="Subject">{subjects.map((x, i) => <button key={x.name} className={at === i ? 'on' : ''} aria-pressed={at === i} onClick={() => setAt(i)}>
+      <b>{x.name}</b><small>{x.years[year] ? `${x.years[year].length} chapters` : 'Ask the college'}</small>
+    </button>)}</div>
+    <div className="st-chapters">
+      <h3>{subjects[at].name} · {year ? '2nd' : '1st'} year</h3>
+      {chapters
+        ? <ol>{chapters.map((c, i) => <li key={c}><b>{String(i + 1).padStart(2, '0')}</b><span>{c}</span></li>)}</ol>
+        : <p>The chapter list for this subject will be added soon. Please <a href={waLink(`Hello, please share the ${code} ${subjects[at].name} syllabus.`)} target="_blank" rel="noreferrer">ask us on WhatsApp</a>.</p>}
+    </div>
+    <p className="st-note">Chapter lists follow the Telangana Intermediate syllabus and may be revised by the Board. Languages: {languages.join(' and ')}.</p>
+  </div>
+}
+
 export function Course({ NotFound }) {
   const { course } = useParams()
   const data = detail[course?.toLowerCase()]
   const meta = programs.find(p => p.code.toLowerCase() === course?.toLowerCase())
   if (!data || !meta) return <NotFound />
   return <SiteLayout key={meta.code}>
-    <PageHero photo={meta.photo} eyebrow={data.identity} title={`${meta.code} — ${meta.title}`} text={data.intro} />
+    <section className={`st-chero ${meta.tone}`}>
+      <div className="lp-wrap">
+        <div>
+          <nav aria-label="Breadcrumb"><Link to="/courses">Courses</Link> / {meta.code}</nav>
+          <strong>{meta.code}</strong>
+          <h1>{meta.title}</h1>
+          <p>{data.intro}</p>
+          <ul>{meta.tracks.map(t => <li key={t}><Target size={14} />{t}</li>)}</ul>
+          <div className="lp-actions"><Link className="lp-btn lp-btn-red" to={`/admissions?group=${meta.code}`}>Apply for {meta.code} <ArrowRight size={18} /></Link><a className="lp-btn lp-btn-ghost" href="#syllabus">See syllabus</a></div>
+        </div>
+        <Split girls={meta.girls} boys={meta.boys} small={false} className="tall" />
+      </div>
+    </section>
     <section className="lp-section"><div className="lp-wrap">
-      <Head eyebrow="Coaching options" title={`${meta.code} with`} />
-      <div className="lp-careers">{meta.tracks.map(t => <span key={t}><Target size={15} />{t}</span>)}</div>
-      <ul className="lp-checks st-gap">{data.overview.map(o => <li key={o}><span><Check size={16} /></span>{o}</li>)}</ul>
+      <Head eyebrow="What you get" title={`Why study ${meta.code} here.`} />
+      <div className="st-perks">{data.overview.map((o, i) => <Reveal key={o} delay={i * 0.05}><article><b>{String(i + 1).padStart(2, '0')}</b><p>{o}</p></article></Reveal>)}</div>
     </div></section>
-    <section className="lp-section lp-soft"><div className="lp-wrap">
-      <Head eyebrow="Subjects & syllabus" title="What your child will study." text={`Indicative topic outline. Languages: ${languages.join(' and ')}. The college confirms the detailed syllabus during counselling.`} />
-      <div className="lp-subjects">{data.subjects.map(([name, topics], i) => <article key={name} className="lp-subject"><span className="lp-sn">0{i + 1}</span><h3>{name}</h3><ul>{topics.map(t => <li key={t}><Check size={14} />{t}</li>)}</ul></article>)}</div>
+    <section className="lp-section lp-soft" id="syllabus"><div className="lp-wrap">
+      <Head eyebrow="Subjects & syllabus" title="What your child will study." text="Choose the year, then tap a subject." />
+      <Syllabus code={meta.code} />
     </div></section>
     <section className="lp-section lp-dark"><div className="lp-wrap">
       <Head light eyebrow="Learning journey" title="How a student progresses." />
@@ -180,7 +244,7 @@ export function Faculty() {
     <section className="lp-section"><div className="lp-wrap"><Head eyebrow="Leadership" title="Correspondent and Principal." /><Leaders /></div></section>
     <section className="lp-section lp-soft"><div className="lp-wrap">
       <Head eyebrow="Departments" title="Subjects taught, group by group." />
-      <div className="st-depts">{programs.map(p => <article key={p.code}><h3>{p.code}</h3><ul>{[...p.subjects, ...languages].map(s => <li key={s}><BookOpenCheck size={16} />{s}</li>)}</ul></article>)}</div>
+      <Departments />
     </div></section>
     <section className="lp-section"><div className="lp-wrap"><Head eyebrow="In class" title="Teaching at work." /><PhotoGrid items={pick(['class-teaching', 'class-boys-3', 'class-girls-2'])} /></div></section>
     <ApplyBanner />
@@ -215,7 +279,8 @@ export function Gallery() {
 export function Videos() {
   return <SiteLayout>
     <PageHero photo="class-teaching" eyebrow="Video gallery" title="Watch our college" />
-    <section className="lp-section"><div className="lp-wrap"><div className="st-videos">{Object.keys(videos).map(id => <VideoSlot key={id} id={id} />)}</div></div></section>
+    <section className="lp-section"><div className="lp-wrap"><Head eyebrow="Instagram" title="Reels." /><Reels /></div></section>
+    <section className="lp-section lp-soft"><div className="lp-wrap"><Head eyebrow="Videos" title="Full videos." /><div className="st-videos">{Object.keys(videos).map(id => <VideoSlot key={id} id={id} />)}</div></div></section>
     <ApplyBanner />
   </SiteLayout>
 }

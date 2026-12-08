@@ -17,3 +17,12 @@ results         Result celebrations, toppers            results.mp4
 parents         Parents matalu (permission tho)         parents.mp4
 
 Landscape (adda) ga record cheyandi. 30-90 seconds chalu.
+
+Home background video
+---------------------
+Silent MP4, 10-20 seconds, 720p, 8 MB lopu: ee folder lo hero.mp4 ga pettandi,
+src/data/siteData.js lo  heroVideo = '/videos/hero.mp4'  ani rayandi.
+
+Instagram reels
+---------------
+src/data/siteData.js lo reels list lo prati url daggara reel link paste cheyandi.

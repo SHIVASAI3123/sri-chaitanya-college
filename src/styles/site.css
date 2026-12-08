@@ -127,3 +127,115 @@
   .lp .lp-hero-photo:after{background:linear-gradient(90deg,#0c2a73 0%,transparent 32%),linear-gradient(120deg,rgba(6,18,58,.22),rgba(10,90,116,.06))}
 }
 .lp .lp-header:not(.solid){background:linear-gradient(180deg,rgba(6,18,58,.82),rgba(6,18,58,.45) 65%,transparent)}
+
+/* ---------- Girls | Boys theme (red = girls, blue = boys) ---------- */
+.st-duo{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:#fff}
+.lp .st-duo figure{position:relative;aspect-ratio:4/5;overflow:hidden}
+.lp .st-duo img{width:100%;height:100%;object-fit:cover;object-position:50% 65%}
+.st-duo figcaption{position:absolute;left:8px;bottom:8px;padding:4px 11px;border-radius:999px;color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.04em}
+.st-duo .girls figcaption{background:var(--red)}
+.st-duo .boys figcaption{background:#12358f}
+.st-duo .girls{border-bottom:4px solid var(--red)}
+.st-duo .boys{border-bottom:4px solid #12358f}
+
+.st-both{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:16px;font-size:13px}
+.st-both span{padding:5px 13px;border-radius:999px;font-weight:800;color:#fff}
+.st-both .girls{background:var(--red)}
+.st-both .boys{background:#2f63d8}
+.st-both b{margin-left:4px;color:#fff}
+
+.st-spaces-grid{display:grid;gap:16px}
+.st-spaces article{height:100%;border-radius:26px;overflow:hidden;color:#fff;display:flex;flex-direction:column;box-shadow:0 30px 55px -34px rgba(10,26,77,.65)}
+.st-spaces article.girls{background:linear-gradient(160deg,#d71920,#7d0c13)}
+.st-spaces article.boys{background:linear-gradient(160deg,#1a46b5,#0a1a4d)}
+.st-spaces article>img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 70%}
+.st-spaces article>div{padding:20px}
+.st-spaces span{display:inline-block;padding:5px 14px;border-radius:999px;background:#fff;color:var(--navy);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.st-spaces h3{font:600 28px 'Fraunces',serif;margin:12px 0 10px}
+.st-spaces li{display:flex;gap:10px;align-items:center;padding:5px 0;font-size:14.5px}
+.st-spaces li svg{color:#ffd77a;flex:none}
+.st-spaces a{display:inline-flex;gap:6px;align-items:center;margin-top:12px;font-weight:800;color:#ffd77a}
+
+/* ---------- Toppers with photo ---------- */
+.st-toppers .face{position:relative;width:92px;height:92px;border-radius:50%;margin-bottom:8px;border:3px solid #ffd77a;display:grid;place-items:center;background:rgba(255,255,255,.12)}
+.st-toppers .face img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.st-toppers .face em{font:600 30px 'Fraunces',serif;font-style:normal}
+.st-toppers .face i{position:absolute;right:-4px;bottom:-2px;width:30px;height:30px;border-radius:50%;background:#ffd77a;display:grid;place-items:center}
+.st-toppers .face i svg{color:var(--navy)}
+
+/* ---------- Why cards on dark ---------- */
+.lp .lp-dark .lp-why-card{position:relative;overflow:hidden;background:#fff;border:0;border-top:5px solid var(--red);box-shadow:0 24px 44px -28px rgba(0,0,0,.7);transition:transform .25s}
+.lp .lp-dark .lp-why-card:hover{transform:translateY(-6px)}
+.lp .lp-dark .lp-why-card:nth-child(1){border-top-color:var(--red)}
+.lp .lp-dark .lp-why>div:nth-child(even) .lp-why-card{border-top-color:#f5b942}
+.lp .lp-dark .lp-why-card h3{color:var(--navy)}
+.lp .lp-dark .lp-why-card p{color:#55607c}
+.lp .lp-dark .lp-why-card>span{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(140deg,#12358f,#0a1a4d);color:#ffd77a}
+.lp .lp-dark .lp-why-feature .lp-why-card{background:linear-gradient(145deg,rgba(215,25,32,.94),rgba(10,26,77,.94)),url('/images/college/class-teaching-sm.webp') center/cover;border-top-color:#f5b942}
+.lp .lp-dark .lp-why-feature .lp-why-card h3,.lp .lp-dark .lp-why-feature .lp-why-card p{color:#fff}
+.lp .lp-dark .lp-why-feature .lp-why-card>span{background:#fff;color:var(--red)}
+
+/* ---------- Hero slideshow / video ---------- */
+.st-slides{position:absolute;inset:0}
+.lp .st-slides img{position:absolute;inset:0;opacity:0;animation:st-fade 24s infinite}
+.lp .lp-hero-photo video{width:100%;height:100%;object-fit:cover}
+@keyframes st-fade{0%{opacity:0;transform:scale(1)}4%{opacity:1}25%{opacity:1}29%{opacity:0;transform:scale(1.09)}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.lp .st-slides img{animation:none}.lp .st-slides img:first-child{opacity:1}}
+
+/* ---------- Instagram reels ---------- */
+.st-reels{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.lp .st-reel{position:relative;flex:0 0 min(68vw,260px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#071340;scroll-snap-align:start}
+.lp .st-reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72}
+.st-reel iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.st-reel figcaption{position:absolute;inset:auto 0 0;padding:34px 14px 14px;background:linear-gradient(transparent,rgba(7,19,64,.92));color:#fff;font-weight:800;font-size:14px}
+.st-more-gap{margin-left:20px}
+.st-narrow-video{max-width:880px}
+
+/* ---------- Course page ---------- */
+.st-chero{--tone:#12358f;background:linear-gradient(145deg,#071340,var(--tone));color:#fff;padding:100px 0 44px}
+.st-chero.green{--tone:#0b6b57}
+.st-chero.gold{--tone:#8a5a06}
+.st-chero.red{--tone:#9c1218}
+.st-chero .lp-wrap{display:grid;gap:28px;align-items:center}
+.st-chero nav{font-size:13px;opacity:.75}
+.st-chero strong{display:block;font:600 clamp(68px,20vw,132px)/1 'Fraunces',serif;color:#ffd77a;margin:12px 0 4px}
+.lp .st-chero h1{font:600 clamp(26px,6vw,40px)/1.15 'Fraunces',serif}
+.lp .st-chero p{margin-top:10px;line-height:1.65;opacity:.85;max-width:560px}
+.lp .st-chero ul{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.st-chero li{display:flex;gap:6px;align-items:center;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.14);font-weight:700;font-size:13px}
+.st-chero .st-duo{border-radius:24px;overflow:hidden;background:transparent;gap:8px}
+.st-chero .st-duo figure{border-radius:18px}
+.st-perks{display:grid;gap:12px}
+.st-perks article{height:100%;display:flex;gap:16px;align-items:center;padding:18px;border-radius:20px;background:var(--soft);border:1px solid var(--line)}
+.st-perks b{font:600 30px 'Fraunces',serif;color:var(--red)}
+.lp .st-perks p{font-weight:600;color:var(--navy);line-height:1.5}
+#syllabus{scroll-margin-top:60px}
+.st-years{display:inline-flex;padding:5px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.st-years button{border:0;background:transparent;padding:11px 24px;border-radius:999px;font-weight:800;color:var(--navy);cursor:pointer}
+.st-years button.on{background:var(--red);color:#fff}
+.st-syl{display:grid;gap:16px;justify-items:start}
+.st-subtabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.st-subtabs button{text-align:left;padding:14px;border-radius:18px;border:1.5px solid var(--line);background:#fff;color:var(--navy);cursor:pointer}
+.st-subtabs b{display:block;font-size:15px}
+.st-subtabs small{font-size:12px;opacity:.7}
+.st-subtabs button.on{background:linear-gradient(140deg,#12358f,#0a1a4d);border-color:transparent;color:#fff}
+.st-chapters{width:100%;background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:0 24px 44px -32px rgba(10,26,77,.45)}
+.lp .st-chapters h3{font:600 22px 'Fraunces',serif;color:var(--navy);margin-bottom:12px}
+.lp .st-chapters ol{display:grid;gap:8px}
+.st-chapters li{display:flex;gap:12px;align-items:center;padding:11px 14px;border-radius:14px;background:var(--soft);color:var(--navy);font-weight:600;font-size:14.5px;line-height:1.4}
+.st-chapters li b{color:var(--red);font-size:13px;min-width:20px}
+.st-chapters p a{color:var(--red);font-weight:800;text-decoration:underline}
+.lp .st-note{font-size:12.5px;color:var(--muted)}
+
+@media(min-width:640px){
+  .st-spaces-grid,.st-perks{grid-template-columns:1fr 1fr}
+  .st-subtabs{grid-template-columns:repeat(4,1fr)}
+  .lp .st-chapters ol{grid-template-columns:1fr 1fr}
+}
+@media(min-width:960px){
+  .st-chero{padding:128px 0 70px}
+  .st-chero .lp-wrap{grid-template-columns:1.1fr 1fr;gap:48px}
+  .lp .st-chapters ol{grid-template-columns:repeat(3,1fr)}
+}
+
+.st-course>.st-duo{display:grid;flex:none;padding:0;gap:3px}

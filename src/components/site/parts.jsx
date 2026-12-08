@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, ChevronLeft, ChevronRight, Menu, MessageCircle, Phone, Play, ShieldCheck, X } from 'lucide-react'
 import { socialLinks } from '../../data/socialLinks'
-import { contact, img, nav, programs, videos } from '../../data/siteData'
+import { contact, img, nav, programs, reels, videos } from '../../data/siteData'
 
 export const waLink = text => `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(text)}`
 export const hello = 'Hello, I would like to know about admissions at Sri Chaitanya Junior College, Korutla.'
@@ -110,6 +110,37 @@ export function VideoSlot({ id }) {
     </div>
     <figcaption><b>{v.title}</b><span>{v.hint}</span></figcaption>
   </figure>
+}
+
+// One picture, two halves: girls and boys study separately.
+export function Split({ girls, boys, small = true, className = '' }) {
+  return <div className={`st-duo ${className}`}>
+    <figure className="girls"><img src={img(girls, small)} alt="Girls’ classroom" loading="lazy" /><figcaption>Girls</figcaption></figure>
+    <figure className="boys"><img src={img(boys, small)} alt="Boys’ classroom" loading="lazy" /><figcaption>Boys</figcaption></figure>
+  </div>
+}
+
+function Reel({ reel }) {
+  const [playing, setPlaying] = useState(false)
+  const code = reel.url.match(/instagram\.com\/(?:[\w.]+\/)?(?:reel|reels|p)\/([\w-]+)/)?.[1]
+  return <figure className="st-reel">
+    {code && playing
+      ? <iframe src={`https://www.instagram.com/reel/${code}/embed/`} title={reel.title} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
+      : <>
+        <img src={img(reel.poster, true)} alt="" loading="lazy" />
+        {code
+          ? <button className="st-play" onClick={() => setPlaying(true)} aria-label={`Play ${reel.title}`}><Play size={26} /></button>
+          : <span className="st-soon"><Play size={18} /> Reel soon</span>}
+        <figcaption>{reel.title}</figcaption>
+      </>}
+  </figure>
+}
+
+export function Reels() {
+  return <>
+    <div className="st-reels">{reels.map(r => <Reel key={r.title} reel={r} />)}</div>
+    <a className="st-more" href={socialLinks.college.instagram} target="_blank" rel="noreferrer">Follow us on Instagram <ArrowRight size={16} /></a>
+  </>
 }
 
 export function PhotoGrid({ items }) {

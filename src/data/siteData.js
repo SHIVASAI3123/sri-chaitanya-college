@@ -30,6 +30,27 @@ export const videos = {
   parents: { title: 'Parents speak', hint: 'What families say about the college', poster: 'entrance', src: '' },
 }
 
+// HOME PAGE BACKGROUND VIDEO: put a silent MP4 in public/videos/ and write '/videos/hero.mp4' here.
+// While it is empty, the home page slowly changes between the photos in `heroPhotos`.
+export const heroVideo = ''
+export const heroPhotos = ['building', 'class-girls-1', 'class-boys-2', 'entrance']
+
+// INSTAGRAM REELS (vertical videos): paste each reel link in `url`,
+// for example 'https://www.instagram.com/reel/XXXXXXXX/'
+export const reels = [
+  { title: 'Campus walk', poster: 'building', url: '' },
+  { title: 'Girls’ classroom', poster: 'class-girls-3', url: '' },
+  { title: 'Boys’ classroom', poster: 'class-boys-2', url: '' },
+  { title: 'Principal’s message', poster: 'principal', url: '' },
+  { title: 'Toppers', poster: 'reception', url: '' },
+  { title: 'College events', poster: 'class-girls-4', url: '' },
+]
+
+export const spaces = [
+  { who: 'Girls', title: 'Girls’ classrooms', photo: 'class-girls-1', tone: 'girls', points: ['Separate classrooms for girls', 'A safe, caring place to study', 'Weekly tests and regular monitoring'] },
+  { who: 'Boys', title: 'Boys’ classrooms', photo: 'class-boys-2', tone: 'boys', points: ['Separate classrooms for boys', 'A disciplined, focused place to study', 'Weekly tests and regular monitoring'] },
+]
+
 export const facts = [
   { value: '2019', label: 'Established in Korutla' },
   { value: '4', label: 'Groups: MPC · BiPC · MEC · CEC' },
@@ -38,10 +59,10 @@ export const facts = [
 ]
 
 export const programs = [
-  { code: 'MPC', title: 'Engineering & Technology', tracks: ['IIT-JEE Advanced', 'IIT-JEE Mains', 'EAPCET'], subjects: ['Mathematics', 'Physics', 'Chemistry'], photo: 'class-boys-2', tone: 'blue' },
-  { code: 'BiPC', title: 'Medical & Life Sciences', tracks: ['NEET', 'EAPCET'], subjects: ['Botany', 'Zoology', 'Physics', 'Chemistry'], photo: 'class-girls-1', tone: 'green' },
-  { code: 'MEC', title: 'Commerce & Finance', tracks: ['CA Foundation'], subjects: ['Mathematics', 'Economics', 'Commerce'], photo: 'class-boys-4', tone: 'gold' },
-  { code: 'CEC', title: 'Commerce & Civics', tracks: ['CA Foundation'], subjects: ['Civics', 'Economics', 'Commerce'], photo: 'class-girls-2', tone: 'red' },
+  { code: 'MPC', title: 'Engineering & Technology', tracks: ['IIT-JEE Advanced', 'IIT-JEE Mains', 'EAPCET'], subjects: ['Mathematics', 'Physics', 'Chemistry'], photo: 'class-boys-2', girls: 'class-girls-1', boys: 'class-boys-2', tone: 'blue' },
+  { code: 'BiPC', title: 'Medical & Life Sciences', tracks: ['NEET', 'EAPCET'], subjects: ['Botany', 'Zoology', 'Physics', 'Chemistry'], photo: 'class-boys-4', girls: 'class-girls-2', boys: 'class-boys-4', tone: 'green' },
+  { code: 'MEC', title: 'Commerce & Finance', tracks: ['CA Foundation'], subjects: ['Mathematics', 'Economics', 'Commerce'], photo: 'class-boys-1', girls: 'class-girls-3', boys: 'class-boys-1', tone: 'gold' },
+  { code: 'CEC', title: 'Commerce & Civics', tracks: ['CA Foundation'], subjects: ['Civics', 'Economics', 'Commerce'], photo: 'class-boys-3', girls: 'class-girls-4', boys: 'class-boys-3', tone: 'red' },
 ]
 export const languages = ['English', 'Sanskrit']
 
@@ -55,11 +76,12 @@ export const reasons = [
 ]
 
 // 2025 Intermediate results as shown on the college's own banner (published with the college's approval).
+// Topper photo: put it in public/images/toppers/ and write e.g. photo: '/images/toppers/akhila.jpg'
 export const toppers = [
-  { marks: '992', group: 'MPC', name: 'Uppu Akhila' },
-  { marks: '980', group: 'BiPC', name: 'Bandi Srisharanya' },
-  { marks: '970', group: 'MEC', name: 'Chiluka Harshini' },
-  { marks: '966', group: 'CEC', name: 'P. Saikumar' },
+  { marks: '992', group: 'MPC', name: 'Uppu Akhila', photo: '' },
+  { marks: '980', group: 'BiPC', name: 'Bandi Srisharanya', photo: '' },
+  { marks: '970', group: 'MEC', name: 'Chiluka Harshini', photo: '' },
+  { marks: '966', group: 'CEC', name: 'P. Saikumar', photo: '' },
 ]
 
 export const leaders = [
@@ -77,15 +99,15 @@ export const photos = [
   { name: 'corridor-2', title: 'Open corridor', cat: 'Campus' },
   { name: 'stairs', title: 'Staircase', cat: 'Campus' },
   { name: 'class-teaching', title: 'Teaching in progress', cat: 'Classrooms' },
-  { name: 'class-boys-1', title: 'Boys’ classroom', cat: 'Classrooms' },
-  { name: 'class-boys-2', title: 'Test session', cat: 'Classrooms' },
-  { name: 'class-boys-3', title: 'Supervised practice', cat: 'Classrooms' },
-  { name: 'class-boys-4', title: 'Study hour', cat: 'Classrooms' },
-  { name: 'class-boys-5', title: 'Class in session', cat: 'Classrooms' },
-  { name: 'class-girls-1', title: 'Girls’ classroom', cat: 'Girls block' },
-  { name: 'class-girls-2', title: 'Girls’ test session', cat: 'Girls block' },
-  { name: 'class-girls-3', title: 'Focused study', cat: 'Girls block' },
-  { name: 'class-girls-4', title: 'Guided practice', cat: 'Girls block' },
+  { name: 'class-boys-1', title: 'Boys’ classroom', cat: 'Boys' },
+  { name: 'class-boys-2', title: 'Test session', cat: 'Boys' },
+  { name: 'class-boys-3', title: 'Supervised practice', cat: 'Boys' },
+  { name: 'class-boys-4', title: 'Study hour', cat: 'Boys' },
+  { name: 'class-boys-5', title: 'Class in session', cat: 'Boys' },
+  { name: 'class-girls-1', title: 'Girls’ classroom', cat: 'Girls' },
+  { name: 'class-girls-2', title: 'Girls’ test session', cat: 'Girls' },
+  { name: 'class-girls-3', title: 'Focused study', cat: 'Girls' },
+  { name: 'class-girls-4', title: 'Guided practice', cat: 'Girls' },
 ]
 
 export const steps = [
