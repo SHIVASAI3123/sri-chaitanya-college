@@ -11,7 +11,7 @@ export const hello = 'Hello, I would like to know about admissions at Sri Chaita
 export function Reveal({ children, delay = 0, className = '' }) {
   const reduce = useReducedMotion()
   return <motion.div className={className} initial={reduce ? false : { opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}>{children}</motion.div>
+    viewport={{ once: true, margin: '0px 0px 25% 0px' }} transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}>{children}</motion.div>
 }
 
 export function Head({ eyebrow, title, text, light }) {
@@ -105,7 +105,7 @@ export function VideoSlot({ id }) {
         <img src={img(v.poster)} alt="" loading="lazy" />
         {yt
           ? <button className="st-play" onClick={() => setPlaying(true)} aria-label={`Play ${v.title}`}><Play size={26} /></button>
-          : <span className="st-soon"><Play size={22} /> Video coming soon</span>}
+          : <><span className="st-play idle" aria-hidden="true"><Play size={24} /></span><span className="st-soon">Coming soon</span></>}
       </>}
     </div>
     <figcaption><b>{v.title}</b><span>{v.hint}</span></figcaption>
@@ -130,7 +130,7 @@ function Reel({ reel }) {
         <img src={img(reel.poster, true)} alt="" loading="lazy" />
         {code
           ? <button className="st-play" onClick={() => setPlaying(true)} aria-label={`Play ${reel.title}`}><Play size={26} /></button>
-          : <span className="st-soon"><Play size={18} /> Reel soon</span>}
+          : <><span className="st-play idle" aria-hidden="true"><Play size={22} /></span><span className="st-soon">Coming soon</span></>}
         <figcaption>{reel.title}</figcaption>
       </>}
   </figure>

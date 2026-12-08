@@ -42,8 +42,6 @@ export const reels = [
   { title: 'Girls’ classroom', poster: 'class-girls-3', url: '' },
   { title: 'Boys’ classroom', poster: 'class-boys-2', url: '' },
   { title: 'Principal’s message', poster: 'principal', url: '' },
-  { title: 'Toppers', poster: 'reception', url: '' },
-  { title: 'College events', poster: 'class-girls-4', url: '' },
 ]
 
 export const spaces = [
@@ -87,6 +85,21 @@ export const toppers = [
 export const leaders = [
   { name: 'Sri Shekar Reddy', role: 'Correspondent', photo: 'correspondent', message: 'We aim to provide focused education that prepares students for responsible and successful futures.' },
   { name: 'Smt. Swetha Reddy', role: 'Principal', photo: 'principal', message: 'Every student receives guidance, encouragement and a clear path toward academic confidence.' },
+]
+
+// FACULTY: one entry per teacher. Fill `name`, and put the photo in public/images/faculty/
+// (for example photo: '/images/faculty/ramesh.jpg'). Add more entries for more teachers.
+export const faculty = [
+  { subject: 'Mathematics', name: '', photo: '', groups: ['MPC', 'MEC'] },
+  { subject: 'Physics', name: '', photo: '', groups: ['MPC', 'BiPC'] },
+  { subject: 'Chemistry', name: '', photo: '', groups: ['MPC', 'BiPC'] },
+  { subject: 'Botany', name: '', photo: '', groups: ['BiPC'] },
+  { subject: 'Zoology', name: '', photo: '', groups: ['BiPC'] },
+  { subject: 'Economics', name: '', photo: '', groups: ['MEC', 'CEC'] },
+  { subject: 'Commerce', name: '', photo: '', groups: ['MEC', 'CEC'] },
+  { subject: 'Civics', name: '', photo: '', groups: ['CEC'] },
+  { subject: 'English', name: '', photo: '', groups: ['MPC', 'BiPC', 'MEC', 'CEC'] },
+  { subject: 'Sanskrit', name: '', photo: '', groups: ['MPC', 'BiPC', 'MEC', 'CEC'] },
 ]
 
 export const photos = [

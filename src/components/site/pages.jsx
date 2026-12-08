@@ -3,12 +3,12 @@ import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
   ArrowRight, Award, BookOpenCheck, ChartNoAxesCombined, Check, ChevronDown, Clock3, HeartHandshake, MapPin,
-  MessageCircle, Phone, Sparkles, Target, Users,
+  MessageCircle, Phone, Sparkles, Target, UserRound, Users,
 } from 'lucide-react'
 import { programs as detail } from '../../data/publicContent'
 import { syllabus } from '../../data/syllabus'
 import {
-  contact, facts, faqs, heroPhotos, heroVideo, img, languages, leaders, photos, programs, reasons, spaces, steps, toppers, videos,
+  contact, faculty, facts, faqs, heroPhotos, heroVideo, img, languages, leaders, photos, programs, reasons, spaces, steps, toppers,
 } from '../../data/siteData'
 import { AdmissionForm, Head, PageHero, PhotoGrid, Reels, Reveal, SiteLayout, Split, VideoSlot, hello, waLink } from './parts'
 
@@ -59,8 +59,22 @@ function Spaces() {
   </div></section>
 }
 
-function Departments() {
-  return <div className="st-depts">{programs.map(p => <article key={p.code}><h3>{p.code}</h3><ul>{[...p.subjects, ...languages].map(s => <li key={s}><BookOpenCheck size={16} />{s}</li>)}</ul></article>)}</div>
+function FacultyGrid({ group = 'All' }) {
+  const list = faculty.filter(f => group === 'All' || f.groups.includes(group))
+  return <div className="st-faculty">{list.map(f => <article key={`${f.subject}-${f.name}`}>
+    <span className="face">{f.photo ? <img src={f.photo} alt={f.name} loading="lazy" /> : <UserRound size={30} aria-hidden="true" />}</span>
+    <h3>{f.subject}</h3>
+    <p>{f.name || 'Name & photo soon'}</p>
+    <small>{f.groups.length === 4 ? 'All groups' : f.groups.join(' · ')}</small>
+  </article>)}</div>
+}
+
+function AllFaculty() {
+  const [group, setGroup] = useState('All')
+  return <>
+    <div className="lp-tabs st-grouptabs">{['All', ...programs.map(p => p.code)].map(g => <button key={g} className={g === group ? 'on' : ''} aria-pressed={g === group} onClick={() => setGroup(g)}>{g}</button>)}</div>
+    <FacultyGrid group={group} />
+  </>
 }
 
 function HeroMedia() {
@@ -130,7 +144,8 @@ export function Home() {
     <section className="lp-section"><div className="lp-wrap">
       <Head eyebrow="Our faculty" title="The people who guide your child." />
       <Leaders />
-      <div className="st-gap"><Departments /></div>
+      <h3 className="st-subhead">All faculty</h3>
+      <AllFaculty />
       <Link className="st-more" to="/faculty">Meet the faculty <ArrowRight size={16} /></Link>
     </div></section>
 
@@ -140,8 +155,10 @@ export function Home() {
       <Link className="st-more" to="/gallery">All photos <ArrowRight size={16} /></Link>
     </div></section>
 
-    <section className="lp-section"><div className="lp-wrap">
-      <Head eyebrow="Videos" title="Watch our college." text="Short reels from our Instagram. Swipe sideways." />
+    <section className="lp-section lp-dark"><div className="lp-wrap">
+      <Head light eyebrow="Videos" title="Watch our college." text="A look inside the classrooms, then short reels from our Instagram." />
+      <div className="st-feature"><VideoSlot id="classroom" /></div>
+      <h3 className="st-subhead light">Reels</h3>
       <Reels />
       <Link className="st-more st-more-gap" to="/videos">All videos <ArrowRight size={16} /></Link>
     </div></section>
@@ -220,6 +237,10 @@ export function Course({ NotFound }) {
       <Head eyebrow="Subjects & syllabus" title="What your child will study." text="Choose the year, then tap a subject." />
       <Syllabus code={meta.code} />
     </div></section>
+    <section className="lp-section"><div className="lp-wrap">
+      <Head eyebrow={`${meta.code} faculty`} title={`Who teaches ${meta.code}.`} />
+      <FacultyGrid group={meta.code} />
+    </div></section>
     <section className="lp-section lp-dark"><div className="lp-wrap">
       <Head light eyebrow="Learning journey" title="How a student progresses." />
       <ol className="lp-journey">{data.journey.map((j, i) => <li key={j}><b>{String(i + 1).padStart(2, '0')}</b><span>{j}</span></li>)}</ol>
@@ -240,11 +261,11 @@ export function Course({ NotFound }) {
 
 export function Faculty() {
   return <SiteLayout>
-    <PageHero photo="class-teaching" eyebrow="Faculty" title="The people who teach and guide" text="Leadership and subject departments for every group." />
+    <PageHero photo="class-teaching" eyebrow="Faculty" title="The people who teach and guide" text="Leadership and subject teachers for every group." />
     <section className="lp-section"><div className="lp-wrap"><Head eyebrow="Leadership" title="Correspondent and Principal." /><Leaders /></div></section>
     <section className="lp-section lp-soft"><div className="lp-wrap">
-      <Head eyebrow="Departments" title="Subjects taught, group by group." />
-      <Departments />
+      <Head eyebrow="All faculty" title="Teachers for every group." text="Tap a group to see its teachers." />
+      <AllFaculty />
     </div></section>
     <section className="lp-section"><div className="lp-wrap"><Head eyebrow="In class" title="Teaching at work." /><PhotoGrid items={pick(['class-teaching', 'class-boys-3', 'class-girls-2'])} /></div></section>
     <ApplyBanner />
@@ -278,9 +299,11 @@ export function Gallery() {
 
 export function Videos() {
   return <SiteLayout>
-    <PageHero photo="class-teaching" eyebrow="Video gallery" title="Watch our college" />
-    <section className="lp-section"><div className="lp-wrap"><Head eyebrow="Instagram" title="Reels." /><Reels /></div></section>
-    <section className="lp-section lp-soft"><div className="lp-wrap"><Head eyebrow="Videos" title="Full videos." /><div className="st-videos">{Object.keys(videos).map(id => <VideoSlot key={id} id={id} />)}</div></div></section>
+    <PageHero photo="class-teaching" eyebrow="Video gallery" title="Watch our college" text="Campus tour, messages from our leaders, college life and reels." />
+    <section className="lp-section"><div className="lp-wrap"><Head eyebrow="Start here" title="Campus tour." /><div className="st-feature"><VideoSlot id="tour" /></div></div></section>
+    <section className="lp-section lp-soft"><div className="lp-wrap"><Head eyebrow="Messages" title="From our leaders." /><div className="st-videos two"><VideoSlot id="principal" /><VideoSlot id="correspondent" /></div></div></section>
+    <section className="lp-section"><div className="lp-wrap"><Head eyebrow="College life" title="Classrooms, results and parents." /><div className="st-videos"><VideoSlot id="classroom" /><VideoSlot id="results" /><VideoSlot id="parents" /></div></div></section>
+    <section className="lp-section lp-dark"><div className="lp-wrap"><Head light eyebrow="Instagram" title="Reels." /><Reels /></div></section>
     <ApplyBanner />
   </SiteLayout>
 }

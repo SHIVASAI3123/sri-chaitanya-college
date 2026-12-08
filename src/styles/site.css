@@ -183,8 +183,8 @@
 @media(prefers-reduced-motion:reduce){.lp .st-slides img{animation:none}.lp .st-slides img:first-child{opacity:1}}
 
 /* ---------- Instagram reels ---------- */
-.st-reels{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
-.lp .st-reel{position:relative;flex:0 0 min(68vw,260px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#071340;scroll-snap-align:start}
+.st-reels{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lp .st-reel{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#071340}
 .lp .st-reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72}
 .st-reel iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
 .st-reel figcaption{position:absolute;inset:auto 0 0;padding:34px 14px 14px;background:linear-gradient(transparent,rgba(7,19,64,.92));color:#fff;font-weight:800;font-size:14px}
@@ -243,3 +243,102 @@
 /* College logo */
 .lp .st-logo{width:48px;height:48px;flex:none;border-radius:50%;background:#fff;box-shadow:0 6px 16px -8px rgba(0,0,0,.6)}
 .lp .lp-brand-f .st-logo{width:64px;height:64px}
+
+/* ---------- Faculty cards ---------- */
+.lp .st-subhead{font:600 26px 'Fraunces',serif;color:var(--navy);margin:34px 0 14px}
+.st-grouptabs{margin-bottom:16px}
+.st-faculty{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.st-faculty article{display:flex;flex-direction:column;align-items:center;text-align:center;padding:16px 8px;border-radius:20px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy2)}
+.st-faculty article:nth-child(even){border-top-color:var(--red)}
+.st-faculty .face{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:#8b97b8;overflow:hidden;margin-bottom:10px}
+.lp .st-faculty .face img{width:100%;height:100%;object-fit:cover}
+.lp .st-faculty h3{font-size:15px;color:var(--navy)}
+.lp .st-faculty p{font-size:12.5px;color:var(--muted);margin-top:2px}
+.st-faculty small{margin-top:8px;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--navy2);font-size:11px;font-weight:800}
+
+/* ---------- Footer: tidy columns ---------- */
+.lp .st-foot>div{display:block}
+.lp .st-foot .lp-brand-f{display:flex;align-items:center;gap:12px}
+.lp .st-foot>div:nth-child(2){display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+.lp .st-foot>div:nth-child(2) h3{grid-column:1/-1}
+
+/* ---------- Phone: hero picture is its own clear frame above the words ---------- */
+@media(max-width:959px){
+  .lp .lp-hero{padding-top:68px}
+  .lp .lp-hero-photo{position:relative;right:auto;bottom:auto;width:100%;height:auto;aspect-ratio:4/3.3;z-index:0;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+  .lp .lp-hero-photo:after{display:none}
+  .lp .lp-hero-photo img,.lp .lp-hero-photo video{object-position:50% 20%}
+  .lp .lp-hero-grid{position:relative;margin-top:-34px;padding-bottom:64px}
+  .lp .lp-hero-space{display:none}
+  .lp .lp-trust{margin-top:14px}
+}
+@media(min-width:640px) and (max-width:959px){.lp .lp-hero-photo{aspect-ratio:16/9}}
+
+/* ---------- Phone: shorter pages ---------- */
+@media(max-width:639px){
+  .lp .st-course .st-duo figure{aspect-ratio:1/1}
+  .lp .st-spaces article>img{aspect-ratio:16/9}
+  .lp .st-leaders{grid-template-columns:1fr 1fr;gap:10px}
+  .lp .st-leaders img{aspect-ratio:3/4}
+  .lp .st-leaders article>div{padding:12px}
+  .lp .st-leaders h3{font-size:16px}
+  .lp .st-leaders span{font-size:10.5px}
+  .lp .st-leaders p{font-size:12.5px;line-height:1.5}
+  .lp .lp-why{grid-template-columns:1fr 1fr;gap:10px}
+  .lp .lp-why-feature{grid-column:1/-1}
+  .lp .lp-why>div:not(.lp-why-feature) .lp-why-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:14px}
+  .lp .lp-why>div:not(.lp-why-feature) .lp-why-card h3{font-size:14.5px;grid-column:auto}
+  .lp .lp-why>div:not(.lp-why-feature) .lp-why-card p{font-size:12.5px;grid-column:auto}
+}
+@media(min-width:640px){
+  .st-reels{grid-template-columns:repeat(4,1fr);gap:14px}
+  .st-faculty{grid-template-columns:repeat(4,1fr);gap:14px}
+}
+@media(min-width:960px){
+  .lp .st-faculty{grid-template-columns:repeat(5,1fr)}
+  .lp .st-foot>div:nth-child(2){grid-template-columns:1fr}
+}
+
+/* ---------- Videos ---------- */
+.lp .st-play.idle{width:58px;height:58px;background:rgba(215,25,32,.92);cursor:default;pointer-events:none;box-shadow:0 0 0 8px rgba(255,255,255,.18)}
+.lp .st-soon{left:10px;top:10px;transform:none;padding:5px 11px;font-size:11px;letter-spacing:.04em}
+.st-feature{max-width:880px;margin:0 auto}
+.lp .st-feature .st-video>div{box-shadow:0 30px 60px -30px rgba(7,19,64,.75)}
+.lp .lp-dark .st-video figcaption b{color:#fff}
+.lp .lp-dark .st-video figcaption span{color:rgba(255,255,255,.72)}
+.lp .st-subhead.light{color:#fff}
+.lp .lp-dark .st-reel{border:1.5px solid rgba(255,255,255,.22)}
+.lp .lp-dark .st-more{color:#ffd77a}
+
+/* ---------- Girls and boys side by side on every screen ---------- */
+.lp .st-spaces-grid{grid-template-columns:1fr 1fr}
+@media(max-width:639px){
+  .lp .st-spaces-grid{gap:8px}
+  .lp .st-spaces article{border-radius:18px}
+  .lp .st-spaces article>img{aspect-ratio:3/4}
+  .lp .st-spaces article>div{padding:12px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
+  .lp .st-spaces span{font-size:10.5px;padding:4px 10px}
+  .lp .st-spaces h3{font-size:17px;line-height:1.2;margin:10px 0 6px}
+  .lp .st-spaces li{align-items:flex-start;gap:6px;font-size:12px;line-height:1.4;padding:4px 0}
+  .lp .st-spaces li svg{width:13px;height:13px;margin-top:2px}
+  .lp .st-spaces a{margin-top:auto;padding-top:10px;font-size:13px}
+
+  /* last "why" card fills its row */
+  .lp .lp-why>div:last-child{grid-column:1/-1}
+}
+@media(min-width:960px){
+  .lp .lp-why{grid-template-columns:repeat(3,1fr)}
+  .lp .lp-why-feature{grid-column:auto;grid-row:auto}
+}
+
+/* ---------- Footer spacing and wide leader cards ---------- */
+.lp .st-foot>div:nth-child(2){align-content:start}
+.lp .st-foot a{min-height:32px;margin:0;padding:0}
+@media(min-width:960px){
+  .lp .st-leaders{max-width:none;gap:18px}
+  .lp .st-leaders article{flex-direction:row;align-items:stretch}
+  .lp .st-leaders img{width:44%;aspect-ratio:4/5}
+  .lp .st-leaders article>div{align-self:center;padding:24px}
+}
+.lp .st-foot>div:nth-child(2){row-gap:0}
+@media(min-width:960px){.lp .lp-apply-grid{align-items:start}}
