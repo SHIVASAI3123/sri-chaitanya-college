@@ -65,6 +65,7 @@ function FacultyGrid({ group = 'All' }) {
     <span className="face">{f.photo ? <img src={f.photo} alt={f.name} loading="lazy" /> : <UserRound size={30} aria-hidden="true" />}</span>
     <h3>{f.subject}</h3>
     <p>{f.name || 'Name & photo soon'}</p>
+    {f.qualification && <p className="qual">{f.qualification}</p>}
     {f.experience && <p className="exp">{f.experience} experience</p>}
     <small>{f.groups.length === 4 ? 'All groups' : f.groups.join(' · ')}</small>
   </article>)}</div>

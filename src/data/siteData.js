@@ -101,20 +101,20 @@ export const leaders = [
   { name: 'Smt. Swetha Reddy', role: 'Principal', photo: 'principal', message: 'Every student receives guidance, encouragement and a clear path toward academic confidence.' },
 ]
 
-// FACULTY: one entry per teacher. Fill `name` and `experience` (for example '8 years'), and put the photo in public/images/faculty/
+// FACULTY: one entry per teacher. Fill `name`, `qualification` (for example 'M.Sc, B.Ed') and `experience` (for example '8 years'), and put the photo in public/images/faculty/
 // (for example photo: '/images/faculty/ramesh.jpg'). Add more entries for more teachers.
 export const faculty = [
-  { subject: 'Mathematics', name: '', experience: '', photo: '', groups: ['MPC', 'MEC'] },
-  { subject: 'Physics', name: '', experience: '', photo: '', groups: ['MPC', 'BiPC'] },
-  { subject: 'Chemistry', name: '', experience: '', photo: '', groups: ['MPC', 'BiPC'] },
-  { subject: 'Botany', name: '', experience: '', photo: '', groups: ['BiPC'] },
-  { subject: 'Zoology', name: '', experience: '', photo: '', groups: ['BiPC'] },
-  { subject: 'Economics', name: '', experience: '', photo: '', groups: ['CEC', 'MEC'] },
-  { subject: 'Commerce', name: '', experience: '', photo: '', groups: ['CEC', 'MEC'] },
-  { subject: 'Civics', name: '', experience: '', photo: '', groups: ['CEC'] },
-  { subject: 'English', name: '', experience: '', photo: '', groups: ['MPC', 'BiPC', 'MEC', 'CEC'] },
-  { subject: 'Sanskrit', name: '', experience: '', photo: '', groups: ['MPC', 'BiPC', 'MEC', 'CEC'] },
-  { subject: 'Arabic', name: '', experience: '', photo: '', groups: ['MPC', 'BiPC', 'MEC', 'CEC'] },
+  { subject: 'Mathematics', name: '', qualification: '', experience: '', photo: '', groups: ['MPC', 'MEC'] },
+  { subject: 'Physics', name: '', qualification: '', experience: '', photo: '', groups: ['MPC', 'BiPC'] },
+  { subject: 'Chemistry', name: '', qualification: '', experience: '', photo: '', groups: ['MPC', 'BiPC'] },
+  { subject: 'Botany', name: '', qualification: '', experience: '', photo: '', groups: ['BiPC'] },
+  { subject: 'Zoology', name: '', qualification: '', experience: '', photo: '', groups: ['BiPC'] },
+  { subject: 'Economics', name: '', qualification: '', experience: '', photo: '', groups: ['CEC', 'MEC'] },
+  { subject: 'Commerce', name: '', qualification: '', experience: '', photo: '', groups: ['CEC', 'MEC'] },
+  { subject: 'Civics', name: '', qualification: '', experience: '', photo: '', groups: ['CEC'] },
+  { subject: 'English', name: '', qualification: '', experience: '', photo: '', groups: ['MPC', 'BiPC', 'MEC', 'CEC'] },
+  { subject: 'Sanskrit', name: '', qualification: '', experience: '', photo: '', groups: ['MPC', 'BiPC', 'MEC', 'CEC'] },
+  { subject: 'Arabic', name: '', qualification: '', experience: '', photo: '', groups: ['MPC', 'BiPC', 'MEC', 'CEC'] },
 ]
 
 export const photos = [

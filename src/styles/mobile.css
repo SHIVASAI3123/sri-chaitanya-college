@@ -422,3 +422,4 @@
 .lp .st-social .st-logo3d{width:52px;height:54px}
 @media(min-width:960px){.lp .st-dev nav{justify-content:flex-start}}
 .lp .st-faculty p.exp{margin-top:2px;color:var(--red);font-weight:700}
+.lp .st-faculty p.qual{margin-top:2px;color:var(--navy);font-weight:600}
