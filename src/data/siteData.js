@@ -6,7 +6,7 @@ export const contact = {
   phoneDisplay: '+91 90525 34757',
   phoneLink: '+919052534757',
   whatsapp: '919052534757',
-  address: 'Chinnathotawada, Opposite Indian Oil Petrol Bunk, Korutla, Telangana',
+  address: 'Opp. Indian Oil Petrol Pump, Chinnathota Wada, Korutla – 505 326, Telangana',
   hours: 'Mon–Sat · 9 AM–6 PM',
   mapUrl: 'https://maps.google.com/?q=Sri+Chaitanya+Junior+College+Korutla',
 }
@@ -122,5 +122,5 @@ export const faqs = [
   { q: 'Are there separate classes for girls and boys?', a: 'Yes. Girls and boys study in separate classrooms with regular monitoring.' },
   { q: 'How do I apply?', a: 'Fill the admission form on this website. Your details open in WhatsApp; press send and our team will contact you.' },
   { q: 'What about fees and seats?', a: 'Call or WhatsApp the admissions team for the latest fee and seat details.' },
-  { q: 'Where is the college?', a: 'Chinnathotawada, Opposite Indian Oil Petrol Bunk, Korutla, Telangana.' },
+  { q: 'Where is the college?', a: 'Opp. Indian Oil Petrol Pump, Chinnathota Wada, Korutla – 505 326, Telangana.' },
 ]

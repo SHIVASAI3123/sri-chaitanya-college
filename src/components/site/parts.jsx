@@ -33,7 +33,7 @@ function Header() {
   return <header className={`lp-header ${solid || open ? 'solid' : ''}`}>
     <div className="lp-wrap lp-header-in">
       <Link className="lp-brand" to="/" aria-label="Sri Chaitanya Junior College Korutla">
-        <span className="lp-mark">SC</span>
+        <img className="st-logo" src="/images/logo.webp" alt="" width="256" height="256" />
         <span><b>Sri Chaitanya</b><small>Junior College · Korutla</small></span>
       </Link>
       <nav className="st-nav" aria-label="Main">{nav.map(([l, h]) => <NavLink key={h} to={h} end={h === '/'}>{l}</NavLink>)}</nav>
@@ -52,7 +52,7 @@ function Header() {
 function Footer() {
   return <footer className="lp-footer"><div className="lp-wrap">
     <div className="st-foot">
-      <div><span className="lp-brand-f"><span className="lp-mark">SC</span><b>Sri Chaitanya Junior College</b></span><p>{contact.address}</p><p>{contact.hours}</p></div>
+      <div><span className="lp-brand-f"><img className="st-logo" src="/images/logo.webp" alt="" width="256" height="256" /><b>Sri Chaitanya Junior College</b></span><p>{contact.address}</p><p>{contact.hours}</p></div>
       <div><h3>Explore</h3>{nav.slice(1).map(([l, h]) => <Link key={h} to={h}>{l}</Link>)}</div>
       <div><h3>Courses</h3>{programs.map(p => <Link key={p.code} to={`/courses/${p.code.toLowerCase()}`}>{p.code} · {p.title}</Link>)}</div>
       <div><h3>Contact</h3><a href={`tel:${contact.phoneLink}`}>{contact.phoneDisplay}</a><a href={waLink(hello)} target="_blank" rel="noreferrer">WhatsApp</a><a href={socialLinks.college.instagram} target="_blank" rel="noreferrer">Instagram</a><a href={contact.mapUrl} target="_blank" rel="noreferrer">Google Maps</a></div>

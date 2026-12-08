@@ -122,7 +122,7 @@ export function Home() {
 
     <section className="lp-section lp-soft"><div className="lp-wrap st-split">
       <Reveal><VideoSlot id="tour" /></Reveal>
-      <Reveal delay={0.1}><span className="lp-eyebrow">About the college</span><h2>A focused, disciplined place to study.</h2><p>Recognised by the Government of Telangana, our college in Chinnathotawada, Korutla offers intermediate education with competitive exam coaching, personal guidance and separate classrooms for girls and boys.</p><Link className="lp-btn lp-btn-blue" to="/about">Know more <ArrowRight size={18} /></Link></Reveal>
+      <Reveal delay={0.1}><span className="lp-eyebrow">About the college</span><h2>A focused, disciplined place to study.</h2><p>Recognised by the Government of Telangana, our college in Chinnathota Wada, Korutla offers intermediate education with competitive exam coaching, personal guidance and separate classrooms for girls and boys.</p><Link className="lp-btn lp-btn-blue" to="/about">Know more <ArrowRight size={18} /></Link></Reveal>
     </div></section>
 
     <section className="lp-section lp-dark"><div className="lp-wrap"><Head light eyebrow="Why parents choose us" title="Everything a student needs, in one place." /><WhyCards /></div></section>
@@ -154,7 +154,7 @@ export function About() {
     <PageHero photo="building" eyebrow="About us" title="Sri Chaitanya Junior College, Korutla" text="Intermediate education with discipline, regular tests and personal guidance since 2019." />
     <section className="lp-section"><div className="lp-wrap st-split">
       <Reveal><img className="st-photo" src={img('entrance')} alt="Main entrance of the college" /></Reveal>
-      <Reveal delay={0.1}><span className="lp-eyebrow">Who we are</span><h2>Close to home. Serious about results.</h2><p>We are a junior college in Chinnathotawada, Korutla, recognised by the Government of Telangana (college code 36230).</p><p>Students study MPC, BiPC, MEC or CEC, with IIT-JEE, EAPCET, NEET or CA Foundation coaching, in separate classrooms for girls and boys.</p></Reveal>
+      <Reveal delay={0.1}><span className="lp-eyebrow">Who we are</span><h2>Close to home. Serious about results.</h2><p>We are a junior college in Chinnathota Wada, Korutla, recognised by the Government of Telangana (college code 36230).</p><p>Students study MPC, BiPC, MEC or CEC, with IIT-JEE, EAPCET, NEET or CA Foundation coaching, in separate classrooms for girls and boys.</p></Reveal>
     </div></section>
     <section className="lp-section lp-soft"><div className="lp-wrap st-narrow-video"><Head eyebrow="College video" title="Take a look inside." /><VideoSlot id="tour" /></div></section>
     <Spaces />
@@ -316,7 +316,7 @@ export function Contact() {
         <ul><li><MapPin size={18} /><span>{contact.address}</span></li><li><Phone size={18} /><a href={`tel:${contact.phoneLink}`}>{contact.phoneDisplay}</a></li><li><Clock3 size={18} /><span>{contact.hours}</span></li></ul>
         <div className="lp-actions"><a className="lp-btn lp-btn-blue" href={contact.mapUrl} target="_blank" rel="noreferrer"><MapPin size={18} /> Open in Maps</a><a className="lp-btn lp-btn-green" href={waLink(hello)} target="_blank" rel="noreferrer"><MessageCircle size={18} /> WhatsApp</a></div>
       </div>
-      <img className="st-photo" src={img('entrance')} alt="College entrance, Chinnathotawada" />
+      <img className="st-photo" src={img('entrance')} alt="College entrance, Chinnathota Wada" />
     </div></section>
     <ApplyBanner />
   </SiteLayout>

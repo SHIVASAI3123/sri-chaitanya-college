@@ -239,3 +239,7 @@
 }
 
 .st-course>.st-duo{display:grid;flex:none;padding:0;gap:3px}
+
+/* College logo */
+.lp .st-logo{width:48px;height:48px;flex:none;border-radius:50%;background:#fff;box-shadow:0 6px 16px -8px rgba(0,0,0,.6)}
+.lp .lp-brand-f .st-logo{width:64px;height:64px}

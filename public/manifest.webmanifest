@@ -1,18 +1,18 @@
 {
   "name": "Sri Chaitanya Junior College Korutla",
   "short_name": "SCJC",
-  "description": "Premium academic information and digital campus access for SCJC Korutla.",
+  "description": "Courses, admissions and campus information of SCJC Korutla.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#102d8f",
   "icons": [
-    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
   ],
   "shortcuts": [
     { "name": "Admissions", "url": "/admissions" },
-    { "name": "Courses", "url": "/courses" },
-    { "name": "Portal Login", "url": "/login" }
+    { "name": "Courses", "url": "/courses" }
   ]
 }
