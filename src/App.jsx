@@ -22,7 +22,6 @@ import PremiumHomeSections from './components/public/PremiumHomeSections'
 import PremiumClosingSections from './components/public/PremiumClosingSections'
 import PremiumAuth from './components/auth/PremiumAuth'
 import RouteMetadata from './components/seo/RouteMetadata'
-import InternalPublicPage from './components/public/InternalPublicPages'
 import StudentDashboard from './components/student/StudentDashboard'
 import FacultyPortal from './components/faculty/FacultyPortal'
 import FacultyLogin from './components/faculty/FacultyLogin'
@@ -33,8 +32,7 @@ import ExecutiveDashboard from './components/admin/ExecutiveDashboard'
 import SystemAdminDashboard from './components/system/SystemAdminDashboard'
 import { homeForRole, UserRole } from './permissions/rbac'
 import ProfileImage from './components/ProfileImage'
-import Landing from './components/landing/Landing'
-import CoursePage from './components/landing/CoursePage'
+import { About, Admissions, Contact, Course, Courses, Faculty, Gallery, Home, Results, Videos } from './components/site/pages'
 
 const portalTypes = [
   { id: 'student', label: 'Student', caption: 'Learning, progress & campus life', icon: GraduationCap },
@@ -43,6 +41,8 @@ const portalTypes = [
   { id: 'admin', label: 'Admin', caption: 'Operate the entire institution', icon: ShieldCheck },
 ]
 const portalHome = homeForRole
+// Student / faculty / admin portals are version 2: on in local development, off in the live website.
+const PORTALS_ENABLED = import.meta.env.DEV || import.meta.env.VITE_ENABLE_PORTALS === 'true'
 const dashboardMenus = {
   student: ['Overview','Attendance','Tests','Performance','Assignments','Fees','Calendar','Downloads','Announcements','Profile','Settings'],
   parent: ['Overview','Attendance','Performance','Tests','Fees','Remarks','Announcements','Calendar','Profile','Settings'],
@@ -97,16 +97,6 @@ function GalleryShowcase() {
   useEffect(()=>{const close=e=>e.key==='Escape'&&setSelected(null);addEventListener('keydown',close);return()=>removeEventListener('keydown',close)},[])
   const visible=gallery.filter(g=>category==='All'||g.category===category)
   return <section className="section gallery-section" id="gallery"><div className="page-shell"><div className="gallery-heading"><SectionHead eyebrow="Campus in focus" title="A closer look at college life."/><div>{['All','Campus','Classrooms','Events','Activities'].map(x=><button onClick={()=>setCategory(x)} aria-pressed={category===x} className={category===x?'active':''} key={x}>{x}</button>)}</div></div><div className="masonry">{visible.map((g,i)=><button onClick={()=>setSelected(g)} key={g.src} className={`g${i}`}><img loading="lazy" src={g.src} alt={g.alt}/><span>{g.alt}<Image size={16}/></span></button>)}</div></div>{selected&&<div className="lightbox" role="dialog" aria-modal="true" aria-label={selected.alt} onClick={()=>setSelected(null)}><button aria-label="Close image"><X/></button><img src={selected.src} alt={selected.alt}/><span>{selected.alt}</span></div>}</section>
-}
-
-export function PublicSite({ onPortal }) {
-  return <Landing onPortal={onPortal}/>
-}
-
-function PortalPicker({ onClose, onSelect }) {
-  return <motion.div className="modal-backdrop" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onMouseDown={onClose}><motion.div className="portal-modal" initial={{opacity:0,y:24,scale:.97}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:20}} onMouseDown={e=>e.stopPropagation()}>
-    <button className="modal-close" onClick={onClose}><X/></button><span className="pill"><ShieldCheck size={14}/> Secure access</span><h2>Login</h2><p>Select the appropriate access area.</p><div className="portal-grid">{[{id:'student',label:'Student / Parent Login',caption:'Academic details and progress',icon:GraduationCap},{id:'admin',label:'Admin Login',caption:'College administration',icon:ShieldCheck}].map(p=><button key={p.id} onClick={()=>onSelect(p.id)}><span><p.icon/></span><div><b>{p.label}</b><small>{p.caption}</small></div><ArrowRight/></button>)}</div>
-  </motion.div></motion.div>
 }
 
 export function Login({ role, onBack, onLogin }) {
@@ -211,18 +201,6 @@ function NotFound() {
   const {user}=useAuth(),navigate=useNavigate()
   return <div className="status-page"><div className="lost-orbit"><i/><b>404</b></div><h1>This page took a study break.</h1><p>The address may have changed, or the page does not exist.</p><div className="button-row"><button className="btn primary" onClick={()=>navigate('/')}>Go home</button>{user&&<button className="btn ghost" onClick={()=>navigate(portalHome(user.role))}>Open dashboard</button>}</div></div>
 }
-function PublicRoute() {
-  const [portal,setPortal]=useState(false),navigate=useNavigate()
-  return <><PublicSite onPortal={()=>setPortal(true)}/><AnimatePresence>{portal&&<PortalPicker onClose={()=>setPortal(false)} onSelect={role=>{setPortal(false);navigate(role==='admin'?'/admin/login':'/login')}}/>}</AnimatePresence></>
-}
-function CourseRoute() {
-  const [portal,setPortal]=useState(false),navigate=useNavigate()
-  return <><CoursePage onPortal={()=>setPortal(true)} NotFound={NotFound}/><AnimatePresence>{portal&&<PortalPicker onClose={()=>setPortal(false)} onSelect={role=>{setPortal(false);navigate(role==='admin'?'/admin/login':'/login')}}/>}</AnimatePresence></>
-}
-function InternalRoute() {
-  const [portal,setPortal]=useState(false),navigate=useNavigate()
-  return <><InternalPublicPage onLogin={()=>setPortal(true)}/><AnimatePresence>{portal&&<PortalPicker onClose={()=>setPortal(false)} onSelect={role=>{setPortal(false);navigate(role==='admin'?'/admin/login':`/login/${role}`)}}/>}</AnimatePresence></>
-}
 export default function App() {
   const location=useLocation()
   useEffect(() => {
@@ -230,10 +208,19 @@ export default function App() {
   }, [location.pathname])
   return <><RouteMetadata/><AnimatePresence mode="wait"><motion.div key={location.pathname} initial={{opacity:0,y:6}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-4}} transition={{duration:.22}}>
     <Routes>
-      <Route path="/" element={<PublicRoute/>}/>
-      {[['/about','/#why'],['/courses','/#programs'],['/faculty','/#faculty'],['/results','/#results'],['/gallery','/#campus'],['/campus-life','/#campus'],['/admissions','/#apply'],['/contact','/#contact']].map(([path,to])=><Route key={path} path={path} element={<Navigate to={to} replace/>}/>)}
-      {['/notices','/events'].map(path=><Route key={path} path={path} element={<InternalRoute/>}/>)}
-      <Route path="/courses/:course" element={<CourseRoute/>}/>
+      <Route path="/" element={<Home/>}/>
+      <Route path="/about" element={<About/>}/>
+      <Route path="/courses" element={<Courses/>}/>
+      <Route path="/courses/:course" element={<Course NotFound={NotFound}/>}/>
+      <Route path="/faculty" element={<Faculty/>}/>
+      <Route path="/results" element={<Results/>}/>
+      <Route path="/gallery" element={<Gallery/>}/>
+      <Route path="/videos" element={<Videos/>}/>
+      <Route path="/admissions" element={<Admissions/>}/>
+      <Route path="/contact" element={<Contact/>}/>
+      <Route path="/campus-life" element={<Navigate to="/gallery" replace/>}/>
+      {['/notices','/events'].map(path=><Route key={path} path={path} element={<Navigate to="/" replace/>}/>)}
+      {PORTALS_ENABLED && <>
       <Route path="/login" element={<RoutedLogin forcedRole="student"/>}/><Route path="/admin/login" element={<RoutedLogin forcedRole="admin"/>}/><Route path="/faculty/login" element={<RoutedFacultyLogin/>}/><Route path="/login/:role" element={<RoutedLogin/>}/><Route path="/signup" element={<RoutedLogin mode="signup"/>}/><Route path="/forgot-password" element={<RoutedLogin mode="forgot"/>}/>
       <Route path="/unauthorized" element={<Unauthorized/>}/>
       {['','dashboard','attendance','tests','assignments','performance','subjects','fees','calendar','downloads','announcements','profile','settings'].map(path=><Route key={path} path={`/student${path?`/${path}`:''}`} element={<RoutedDashboard role="student"/>}/>)}
@@ -244,6 +231,7 @@ export default function App() {
       <Route path="/principal/dashboard" element={<RoutedDashboard role="admin"/>}/>
       <Route path="/correspondent/dashboard" element={<RoutedDashboard role="admin"/>}/>
       <Route path="/system-admin" element={<Protected roles={[UserRole.SUPER_ADMIN]}><SystemAdminDashboard/></Protected>}/>
+      </>}
       <Route path="*" element={<NotFound/>}/>
     </Routes>
   </motion.div></AnimatePresence></>
