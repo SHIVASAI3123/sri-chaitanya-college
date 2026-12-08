@@ -64,10 +64,11 @@ function FacultyGrid({ group = 'All' }) {
   return <div className="st-faculty">{list.map(f => <article key={`${f.subject}-${f.name}`}>
     <span className="face">{f.photo ? <img src={f.photo} alt={f.name} loading="lazy" /> : <UserRound size={30} aria-hidden="true" />}</span>
     <h3>{f.subject}</h3>
-    <p>{f.name || 'Name & photo soon'}</p>
-    {f.qualification && <p className="qual">{f.qualification}</p>}
-    {f.experience && <p className="exp">{f.experience} experience</p>}
-    <small>{f.groups.length === 4 ? 'All groups' : f.groups.join(' · ')}</small>
+    <dl>
+      <div><dt>Name</dt><dd>{f.name || '—'}</dd></div>
+      <div><dt>Qualification</dt><dd>{f.qualification || '—'}</dd></div>
+      <div><dt>Experience</dt><dd>{f.experience || '—'}</dd></div>
+    </dl>
   </article>)}</div>
 }
 
