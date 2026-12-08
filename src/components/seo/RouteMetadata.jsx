@@ -15,7 +15,7 @@ const metadata = {
   '/results': ['Academic Results | SCJC Korutla', 'Discover the academic progress and student success stories of Sri Chaitanya Junior College, Korutla.'],
   '/gallery': ['Campus Life Gallery | SCJC Korutla', 'Explore academics, activities and campus life at Sri Chaitanya Junior College, Korutla.'],
   '/videos': ['College Videos | SCJC Korutla', 'Watch the campus, classrooms and messages from Sri Chaitanya Junior College, Korutla.'],
-  '/admissions': ['Admissions 2026–27 | SCJC Korutla', 'Enquire about MPC, BiPC, CEC and MEC admissions for 2026–27 at Sri Chaitanya Junior College, Korutla.'],
+  '/admissions': ['Admissions 2027–28 | SCJC Korutla', 'Enquire about MPC, BiPC, CEC and MEC admissions for 2027–28 at Sri Chaitanya Junior College, Korutla.'],
   '/contact': ['Contact Sri Chaitanya Junior College Korutla', 'Contact the SCJC Korutla admissions team, arrange a campus visit or submit an enquiry.'],
 }
 

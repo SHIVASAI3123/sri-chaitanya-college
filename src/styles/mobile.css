@@ -410,3 +410,14 @@
   .lp .st-dev nav{grid-template-columns:repeat(auto-fit,minmax(70px,1fr))}
   .lp .st-dev nav a{flex-direction:column;gap:5px;min-height:56px;font-size:11.5px}
 }
+
+/* ---------- 3D logo buttons: the logo itself is the button ---------- */
+.lp .st-logo3d{display:block;width:52px;height:54px;filter:drop-shadow(0 8px 8px rgba(0,0,0,.35))}
+.lp .st-dev nav{display:flex;flex-wrap:wrap;justify-content:center;gap:26px}
+.lp .st-dev nav a,.lp .st-dev nav a:hover{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:0;padding:0;background:none;border:0;font-size:11.5px;transition:transform .18s}
+.lp .st-dev nav a:hover{transform:translateY(-3px)}
+.lp .st-dev nav a:active,.lp .st-foot .st-social a:active{transform:translateY(2px) scale(.95)}
+.lp .st-dev nav .st-logo3d{width:52px;height:54px}
+.lp .st-foot .st-social a.instagram,.lp .st-foot .st-social a.whatsapp,.lp .st-foot .st-social a.instagram:hover,.lp .st-foot .st-social a.whatsapp:hover{width:52px;height:54px;background:none;border:0;border-radius:15px}
+.lp .st-social .st-logo3d{width:52px;height:54px}
+@media(min-width:960px){.lp .st-dev nav{justify-content:flex-start}}

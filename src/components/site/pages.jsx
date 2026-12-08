@@ -93,7 +93,7 @@ function Leaders() {
 
 function ApplyBanner() {
   return <section className="lp-section lp-dark"><div className="lp-wrap st-banner">
-    <div><h2>Admissions open for 2026–27</h2><p>Fill the form in one minute. Your details come to us on WhatsApp.</p></div>
+    <div><h2>Admissions open for 2027–28</h2><p>Fill the form in one minute. Your details come to us on WhatsApp.</p></div>
     <div className="lp-actions"><Link className="lp-btn lp-btn-red" to="/admissions">Admission form <ArrowRight size={18} /></Link><a className="lp-btn lp-btn-ghost" href={`tel:${contact.phoneLink}`}><Phone size={18} /> Call us</a></div>
   </div></section>
 }
@@ -110,7 +110,7 @@ export function Home() {
       <HeroMedia />
       <div className="lp-wrap lp-hero-grid">
         <div>
-          <span className="lp-badge"><Sparkles size={14} /> Admissions open 2026–27</span>
+          <span className="lp-badge"><Sparkles size={14} /> Admissions open 2027–28</span>
           <h1>Your child’s <em>bright future</em> starts right here.</h1>
           <p className="lp-te" lang="te">మీ పిల్లల భవిష్యత్తుకు మొదటి అడుగు — శ్రీ చైతన్య, కోరుట్ల</p>
           <p className="lp-sub">Sri Chaitanya Junior College, Korutla. MPC · BiPC · CEC · MEC with IIT-JEE, EAPCET, NEET and CA Foundation coaching.</p>
@@ -323,7 +323,7 @@ export function Admissions() {
   const wanted = programs.find(p => p.code.toLowerCase() === params.get('group')?.toLowerCase())?.code
   const [open, setOpen] = useState(0)
   return <SiteLayout>
-    <PageHero compact photo="office" eyebrow="Admissions 2026–27" title="Admission form" text="Fill your details and send them to the college on WhatsApp." />
+    <PageHero compact photo="office" eyebrow="Admissions 2027–28" title="Admission form" text="Fill your details and send them to the college on WhatsApp." />
     <section className="lp-section lp-apply"><div className="lp-wrap lp-apply-grid top">
       <div className="lp-apply-copy">
         <h2>Four simple steps</h2>
