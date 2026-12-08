@@ -406,3 +406,7 @@
 .lp .st-dev nav a:hover{background:rgba(255,255,255,.2)}
 .lp .st-dev nav svg{width:18px;height:18px}
 @media(min-width:640px){.lp .st-dev nav{display:flex;flex-wrap:wrap}.lp .st-dev nav a{padding:0 18px}}
+@media(max-width:639px){
+  .lp .st-dev nav{grid-template-columns:repeat(auto-fit,minmax(70px,1fr))}
+  .lp .st-dev nav a{flex-direction:column;gap:5px;min-height:56px;font-size:11.5px}
+}

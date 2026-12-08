@@ -14,8 +14,8 @@ export const socialLinks = {
 
 // Buttons on the "Website Designed & Developed By" card. A button appears only when filled.
 export const developerContact = {
-  instagram: '', // e.g. 'https://www.instagram.com/your_id'
-  whatsapp: '',  // number with country code, digits only: '91XXXXXXXXXX'
+  instagram: 'https://www.instagram.com/shiva_versee', // e.g. 'https://www.instagram.com/your_id'
+  whatsapp: '919963261741',  // number with country code, digits only: '91XXXXXXXXXX'
   facebook: '',  // profile or page link
   email: 'jagilamshivasai@gmail.com',     // address people can write to
 }
