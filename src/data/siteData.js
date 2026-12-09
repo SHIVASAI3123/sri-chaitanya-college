@@ -38,7 +38,7 @@ export const heroPhotos = ['building', 'class-girls-1', 'class-boys-2', 'entranc
 // INSTAGRAM REELS (vertical videos): paste each reel link in `url`,
 // for example 'https://www.instagram.com/reel/XXXXXXXX/'
 export const reels = [
-  { title: 'Campus walk', poster: 'building', url: '' },
+  { title: 'Visit SCJC Korutla', poster: 'building', url: 'https://www.instagram.com/reel/DXgyKnAEnzG/' },
   { title: 'Girls’ classroom', poster: 'class-girls-3', url: '' },
   { title: 'Boys’ classroom', poster: 'class-boys-2', url: '' },
   { title: 'Principal’s message', poster: 'principal', url: '' },
@@ -47,10 +47,10 @@ export const reels = [
 // REVIEW VIDEOS from students and parents (take their permission first).
 // `url`: an Instagram reel link, or a file such as '/videos/student-1.mp4'
 export const studentReviews = [
-  { title: 'Student review 1', poster: 'class-girls-2', url: '' },
-  { title: 'Student review 2', poster: 'class-boys-3', url: '' },
-  { title: 'Student review 3', poster: 'class-girls-4', url: '' },
-  { title: 'Student review 4', poster: 'class-boys-4', url: '' },
+  { title: 'Student review 1', poster: 'class-girls-2', url: 'https://www.instagram.com/reel/DUdLovsiU5m/' },
+  { title: 'Student review 2 · Hindi', poster: 'class-boys-3', url: 'https://www.instagram.com/reel/DVRFGVuCWnU/' },
+  { title: 'Student review 3', poster: 'class-girls-4', url: 'https://www.instagram.com/reel/DU8HJbHiRIY/' },
+  { title: 'Student review 4', poster: 'class-boys-4', url: 'https://www.instagram.com/reel/DVdryFniRyA/' },
 ]
 export const parentReviews = [
   { title: 'Parent review 1', poster: 'reception', url: '' },
