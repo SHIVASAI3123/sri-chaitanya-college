@@ -30,10 +30,15 @@ function ProgramCards() {
 }
 
 function WhyCards() {
-  return <div className="lp-why">{site.reasons.map((r, i) => {
+  return <div className="st-why">{site.reasons.map((r, i) => {
     const Icon = icons[r.icon] || Users
-    return <Reveal key={r.title} delay={i * 0.04} className={i === 0 ? 'lp-why-feature' : ''}>
-      <article className={`lp-why-card c${i}`}>{i === 0 && <em className="lp-tag">Our strength</em>}<span><Icon size={i === 0 ? 28 : 22} /></span><h3>{r.title}</h3><p>{r.text}</p></article>
+    return <Reveal key={i} delay={i * 0.05} className={i === 0 ? 'feature' : ''}>
+      <article className={`w${i % 6}`}>
+        <i className="ghost" aria-hidden="true"><Icon size={96} strokeWidth={1.4} /></i>
+        <span className="ico"><Icon size={i === 0 ? 28 : 22} /></span>
+        {i === 0 && <em>Our strength</em>}
+        <h3>{r.title}</h3><p>{r.text}</p>
+      </article>
     </Reveal>
   })}</div>
 }
@@ -315,7 +320,7 @@ export function Gallery() {
     <PageHero {...words(site.text.gallery.hero)} />
     <section className="lp-section"><div className="lp-wrap">
       <div className="lp-tabs">{cats.map(c => <button key={c} className={c === cat ? 'on' : ''} aria-pressed={c === cat} onClick={() => setCat(c)}>{c}</button>)}</div>
-      <PhotoGrid key={cat} items={site.photos.filter(p => p.name && (cat === 'All' || p.cat === cat))} />
+      <PhotoGrid key={cat} items={site.photos.filter(p => (p.name || p.more?.length) && (cat === 'All' || p.cat === cat))} />
     </div></section>
     <ApplyBanner />
   </SiteLayout>
@@ -325,9 +330,10 @@ export function Videos() {
   return <SiteLayout>
     <PageHero {...words(site.text.videos.hero)} />
     <section className="lp-section"><div className="lp-wrap"><Head eyebrow="Start here" title="Campus tour." /><div className="st-feature"><VideoSlot id="tour" /></div></div></section>
-    <section className="lp-section lp-soft"><div className="lp-wrap"><Head eyebrow="Student reviews" title="What our students say." /><Reels set="students" /></div></section>
-    <section className="lp-section"><div className="lp-wrap"><Head eyebrow="Parent reviews" title="What parents say." /><Reels set="parents" /></div></section>
-    <section className="lp-section lp-dark"><div className="lp-wrap"><Head light eyebrow="Instagram" title="Reels." /><Reels /></div></section>
+    {site.studentReviews.length > 0 && <section className="lp-section lp-soft"><div className="lp-wrap"><Head eyebrow="Student reviews" title="What our students say." /><Reels set="students" /></div></section>}
+    {site.parentReviews.length > 0 && <section className="lp-section"><div className="lp-wrap"><Head eyebrow="Parent reviews" title="What parents say." /><Reels set="parents" /></div></section>}
+    {site.reels.length > 0 && <section className="lp-section lp-dark"><div className="lp-wrap"><Head light eyebrow="Instagram" title="Reels." /><Reels /></div></section>}
+    {site.videoSections.filter(x => x.reels?.length).map((x, i) => <section key={i} className="lp-section"><div className="lp-wrap"><Head eyebrow="Videos" title={x.title || 'More videos'} /><Reels items={x.reels} /></div></section>)}
     <section className="lp-section lp-soft"><div className="lp-wrap"><Head eyebrow="Messages" title="From our leaders." /><div className="st-videos two"><VideoSlot id="principal" /><VideoSlot id="correspondent" /></div></div></section>
     <section className="lp-section"><div className="lp-wrap"><Head eyebrow="College life" title="Classrooms and results." /><div className="st-videos two"><VideoSlot id="classroom" /><VideoSlot id="results" /></div></div></section>
     <ApplyBanner />

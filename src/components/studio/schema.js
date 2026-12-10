@@ -37,6 +37,7 @@ export const sections = [
       f('admissionYear', 'Admission year'),
       f('contact.phoneDisplay', 'Phone number', 'text', { input: 'tel' }),
       f('contact.whatsapp', 'WhatsApp number (with 91)', 'text', { input: 'tel' }),
+      f('contact.enquiry', 'Admission form goes to (WhatsApp with 91)', 'text', { input: 'tel', help: 'For example Madam’s number. Empty means the WhatsApp number above.' }),
       f('contact.address', 'Address', 'area'),
       f('contact.hours', 'Office hours'),
       f('contact.mapUrl', 'Google Maps link'),
@@ -71,8 +72,10 @@ export const sections = [
   {
     id: 'photos', label: 'College photos', hint: 'Gallery and page photos',
     fields: [
-      list('photos', 'Gallery', [f('name', 'Photo', 'photo'), f('title', 'Title'), f('cat', 'Section (Campus, Girls, Boys…)')],
-        x => x.title || 'Photo', { name: '', title: '', cat: 'Campus' }, { bulk: url => ({ name: url, title: '', cat: 'Campus' }), thumb: 'name' }),
+      list('photos', 'Gallery (top one shows first)', [
+        f('title', 'Title (for example: Wonderla trip)'), f('cat', 'Section (Campus, Trips, Girls, Boys…)'), f('name', 'Cover photo', 'photo'),
+        f('more', 'More photos of the same event', 'photos', { help: 'Tapping the cover on the website opens all of these.' }),
+      ], x => [x.title || 'Photo', x.more?.length ? `${x.more.length + 1} photos` : ''].filter(Boolean).join(' · '), { name: '', title: '', cat: 'Campus', more: [] }, { bulk: url => ({ name: url, title: '', cat: 'Campus', more: [] }), thumb: 'name', newFirst: true }),
       f('homePhotos', 'Photos on Home page', 'photos'),
       f('aboutPhotos', 'Photos on About page', 'photos'),
       f('facultyPhotos', 'Photos on Faculty page', 'photos'),
@@ -86,6 +89,7 @@ export const sections = [
       videoGroup('tour', 'Campus tour'), videoGroup('principal', 'Principal’s message'), videoGroup('correspondent', 'Correspondent’s message'),
       videoGroup('classroom', 'Classroom video'), videoGroup('results', 'Results video'),
       reelList('reels', 'Reels'), reelList('studentReviews', 'Student reviews'), reelList('parentReviews', 'Parent reviews'),
+      list('videoSections', 'Your own video sections', [f('title', 'Section name'), reelList('reels', 'Videos in this section')], x => x.title || 'New section', { title: '', reels: [] }),
     ],
   },
   {
@@ -128,7 +132,7 @@ export const sections = [
     id: 'pages', label: 'Page headings', hint: 'Every other title and sentence',
     fields: [
       head('text.home.spaces', 'Home: girls & boys'), head('text.home.courses', 'Home: courses'), head('text.home.about', 'Home: about'),
-      head('text.home.why', 'Home: why us'), head('text.home.faculty', 'Home: faculty', false), head('text.home.photos', 'Home: photos', false),
+      head('text.home.why', 'Home: why us'), head('text.home.faculty', 'Home: management & faculty', false), head('text.home.photos', 'Home: photos', false),
       head('text.home.videos', 'Home: videos'),
       group('Admissions banner', [f('text.banner.title', 'Heading'), f('text.banner.text', 'Sentence', 'area')]),
       hero('text.about.hero', 'Top of About page'), head('text.about.who', 'About: who we are'), f('text.about.whoMore', 'About: second paragraph', 'area'),

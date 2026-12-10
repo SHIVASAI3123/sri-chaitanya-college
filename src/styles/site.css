@@ -164,16 +164,6 @@
 .st-toppers .face i svg{color:var(--navy)}
 
 /* ---------- Why cards on dark ---------- */
-.lp .lp-dark .lp-why-card{position:relative;overflow:hidden;background:#fff;border:0;border-top:5px solid var(--red);box-shadow:0 24px 44px -28px rgba(0,0,0,.7);transition:transform .25s}
-.lp .lp-dark .lp-why-card:hover{transform:translateY(-6px)}
-.lp .lp-dark .lp-why-card:nth-child(1){border-top-color:var(--red)}
-.lp .lp-dark .lp-why>div:nth-child(even) .lp-why-card{border-top-color:#f5b942}
-.lp .lp-dark .lp-why-card h3{color:var(--navy)}
-.lp .lp-dark .lp-why-card p{color:#55607c}
-.lp .lp-dark .lp-why-card>span{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(140deg,#12358f,#0a1a4d);color:#ffd77a}
-.lp .lp-dark .lp-why-feature .lp-why-card{background:linear-gradient(145deg,rgba(215,25,32,.94),rgba(10,26,77,.94)),url('/images/college/class-teaching-sm.webp') center/cover;border-top-color:#f5b942}
-.lp .lp-dark .lp-why-feature .lp-why-card h3,.lp .lp-dark .lp-why-feature .lp-why-card p{color:#fff}
-.lp .lp-dark .lp-why-feature .lp-why-card>span{background:#fff;color:var(--red)}
 
 /* ---------- Hero slideshow / video ---------- */
 .st-slides{position:absolute;inset:0}
@@ -284,11 +274,6 @@
   .lp .st-leaders h3{font-size:16px}
   .lp .st-leaders span{font-size:10.5px}
   .lp .st-leaders p{font-size:12.5px;line-height:1.5}
-  .lp .lp-why{grid-template-columns:1fr 1fr;gap:10px}
-  .lp .lp-why-feature{grid-column:1/-1}
-  .lp .lp-why>div:not(.lp-why-feature) .lp-why-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:14px}
-  .lp .lp-why>div:not(.lp-why-feature) .lp-why-card h3{font-size:14.5px;grid-column:auto}
-  .lp .lp-why>div:not(.lp-why-feature) .lp-why-card p{font-size:12.5px;grid-column:auto}
 }
 @media(min-width:640px){
   .st-reels{grid-template-columns:repeat(4,1fr);gap:14px}
@@ -324,11 +309,8 @@
   .lp .st-spaces a{margin-top:auto;padding-top:10px;font-size:13px}
 
   /* last "why" card fills its row */
-  .lp .lp-why>div:last-child{grid-column:1/-1}
 }
 @media(min-width:960px){
-  .lp .lp-why{grid-template-columns:repeat(3,1fr)}
-  .lp .lp-why-feature{grid-column:auto;grid-row:auto}
 }
 
 /* ---------- Footer spacing and wide leader cards ---------- */

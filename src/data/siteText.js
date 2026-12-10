@@ -18,7 +18,7 @@ export const text = {
     courses: head('Our courses', 'Four groups. Clear goals.', 'Open a group to see its subjects, full chapter list and career paths.'),
     about: head('About the college', 'A focused, disciplined place to study.', 'Recognised by the Government of Telangana, our college in Chinnathota Wada, Korutla offers intermediate education with competitive exam coaching, personal guidance and separate classrooms for girls and boys.'),
     why: head('Why parents choose us', 'Everything a student needs, in one place.'),
-    faculty: head('Our faculty', 'The people who guide your child.'),
+    faculty: head('Our management', 'The people who lead our college.'),
     photos: head('Campus in photos', 'See the college.'),
     videos: head('Videos', 'Watch our college.', 'Our classrooms, reels, and what students and parents say.'),
   },
@@ -36,7 +36,7 @@ export const text = {
   courses: { hero: hero('class-boys-2', 'Courses', 'Choose your group', 'MPC, BiPC, CEC and MEC with competitive exam coaching.') },
   faculty: {
     hero: hero('class-teaching', 'Faculty', 'The people who teach and guide', 'Leadership and subject teachers for every group.'),
-    leaders: head('Leadership', 'Correspondent and Principal.'),
+    leaders: head('Our management', 'Correspondent and Principal.'),
     all: head('All faculty', 'Teachers for every group.', 'Tap a group to see its teachers.'),
     inClass: head('In class', 'Teaching at work.'),
   },

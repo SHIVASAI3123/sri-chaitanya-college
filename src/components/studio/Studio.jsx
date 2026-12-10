@@ -31,7 +31,7 @@ function Pick({ label, accept, multiple, onFiles, icon: Icon = Upload }) {
 
 function Photo({ value, onChange, tools, keepPng }) {
   const [choosing, setChoosing] = useState(false)
-  const library = [...new Set([...defaults.photos.map(p => p.name), ...tools.data.photos.map(p => p.name), ...tools.data.leaders.map(l => l.photo)])].filter(Boolean)
+  const library = [...new Set([...defaults.photos.map(p => p.name), ...tools.data.photos.flatMap(p => [p.name, ...(p.more || [])]), ...tools.data.leaders.map(l => l.photo)])].filter(Boolean)
   return <div className="sd-photo">
     {value ? <img src={img(value, true)} alt="" /> : <span className="sd-empty">No photo</span>}
     <div>
@@ -76,15 +76,16 @@ function Video({ value, onChange, tools, field }) {
   </div>
 }
 
-function Field({ field, data, onChange, tools }) {
+function Field({ field, data, onEdit, tools }) {
   if (field.type === 'group') return <details className="sd-group">
     <summary>{field.label}<ChevronDown size={18} /></summary>
-    <div>{field.fields.map(x => <Field key={x.key} field={x} data={data} onChange={onChange} tools={tools} />)}</div>
+    <div>{field.fields.map(x => <Field key={x.key} field={x} data={data} onEdit={onEdit} tools={tools} />)}</div>
   </details>
 
   const value = get(data, field.key) ?? (['lines', 'photos', 'groups', 'list'].includes(field.type) ? [] : '')
-  const set = v => onChange(field.key, v)
-  if (field.type === 'list') return <List field={field} items={value} onChange={set} tools={tools} />
+  const set = v => onEdit(field.key, () => v)
+  // A list may sit inside another list, so changes are passed up one level at a time.
+  if (field.type === 'list') return <List field={field} items={value} edit={updater => onEdit(field.key, old => updater(old || []))} tools={tools} />
 
   const wrap = (control, Tag = 'div') => <Tag className="sd-field"><b>{field.label}</b>{control}{field.help && <small>{field.help}</small>}</Tag>
   if (field.type === 'photo') return wrap(<Photo value={value} onChange={set} tools={tools} keepPng={field.keepPng} />)
@@ -100,8 +101,10 @@ function Field({ field, data, onChange, tools }) {
   return wrap(<input type={field.input || 'text'} value={value} onChange={e => set(e.target.value)} />, 'label')
 }
 
-function List({ field, items, onChange, tools }) {
+function List({ field, items, edit, tools }) {
   const [open, setOpen] = useState(-1)
+  const onChange = next => edit(() => next)
+  const add = (list, item) => (field.newFirst ? [item, ...list] : [...list, item])
   const move = (i, by) => {
     const next = [...items];
     [next[i], next[i + by]] = [next[i + by], next[i]]
@@ -115,7 +118,7 @@ function List({ field, items, onChange, tools }) {
         <span>{field.title(item) || 'Empty'}</span><ChevronDown size={18} />
       </button>
       {open === i && <div className="sd-item">
-        {field.item.map(x => <Field key={x.key} field={x} data={item} tools={tools} onChange={(key, v) => tools.edit(field.key, list => list.map((it, j) => (j === i ? { ...it, [key]: v } : it)))} />)}
+        {field.item.map(x => <Field key={x.key} field={x} data={item} tools={tools} onEdit={(key, updater) => edit(list => list.map((it, j) => (j === i ? { ...it, [key]: updater(it[key]) } : it)))} />)}
         <div className="sd-tools">
           <button type="button" className="sd-btn light" disabled={!i} onClick={() => move(i, -1)}><ArrowUp size={16} /> Up</button>
           <button type="button" className="sd-btn light" disabled={i === items.length - 1} onClick={() => move(i, 1)}><ArrowDown size={16} /> Down</button>
@@ -124,11 +127,11 @@ function List({ field, items, onChange, tools }) {
       </div>}
     </article>)}
     <div className="sd-tools">
-      <button type="button" className="sd-btn" onClick={() => { onChange([...items, structuredClone(field.blank)]); setOpen(items.length) }}><Plus size={18} /> Add new</button>
+      <button type="button" className="sd-btn" onClick={() => { onChange(add(items, structuredClone(field.blank))); setOpen(field.newFirst ? 0 : items.length) }}><Plus size={18} /> Add new</button>
       {field.bulk && <Pick label="Add many photos" icon={Images} accept="image/*" multiple onFiles={files => tools.run('Uploading photos…', async progress => {
         for (const [i, file] of files.entries()) {
           const url = await uploadPhoto(file)
-          tools.edit(field.key, list => [...list, field.bulk(url)])
+          edit(list => add(list, field.bulk(url)))
           progress(Math.round(((i + 1) / files.length) * 100))
         }
       })} />}
@@ -232,13 +235,12 @@ export default function Studio() {
   if (state === 'login') return <div className="sd"><Login onDone={() => { setNote(''); if (draft) setState('ready'); else open() }} /></div>
   if (state === 'offline') return <div className="sd"><div className="sd-login"><h1>Dashboard not available</h1><p>{note}</p><button className="sd-btn" onClick={() => { setState('checking'); open() }}>Try again</button></div></div>
 
-  const change = (path, value) => setDraft(d => put(d, path, value))
   const tools = {
     data: draft,
     run,
     fail: failed,
-    edit: (path, updater) => setDraft(d => put(d, path, updater(get(d, path)))),
   }
+  const edit = (path, updater) => setDraft(d => put(d, path, updater(get(d, path))))
   const save = () => run('Saving…', async () => {
     const content = clean(draft)
     const result = await post('content', { baseVersion: version, content }, 'PUT')
@@ -261,7 +263,7 @@ export default function Studio() {
     </header>
 
     <main>
-      {section && section.fields.map((x, i) => <Field key={`${section.id}-${x.key || i}`} field={x} data={draft} onChange={change} tools={tools} />)}
+      {section && section.fields.map((x, i) => <Field key={`${section.id}-${x.key || i}`} field={x} data={draft} onEdit={edit} tools={tools} />)}
       {filesOpen && <Files saved={saved} draft={draft} tools={tools} />}
       {!section && !filesOpen && <>
         <div className="sd-menu">{sections.map(s => <button type="button" key={s.id} onClick={() => go(s.id)}><span><b>{s.label}</b><small>{s.hint}</small></span><ChevronRight size={18} /></button>)}

@@ -24,7 +24,7 @@ function subjectList() {
 export const defaults = {
   logo: '/images/logo.webp',
   admissionYear: '2027–28',
-  contact: { phoneDisplay: contact.phoneDisplay, whatsapp: contact.whatsapp, address: contact.address, hours: contact.hours, mapUrl: contact.mapUrl },
+  contact: { phoneDisplay: contact.phoneDisplay, whatsapp: contact.whatsapp, enquiry: '', address: contact.address, hours: contact.hours, mapUrl: contact.mapUrl },
   social: { instagram: socialLinks.college.instagram, facebook: '', youtube: '' },
   developer: {
     ...developerContact,
@@ -41,6 +41,7 @@ export const defaults = {
   reels,
   studentReviews,
   parentReviews,
+  videoSections: [],
   facts,
   spaces,
   reasons,
@@ -75,7 +76,7 @@ function merge(base, saved) {
 function finish(data) {
   const digits = data.contact.phoneDisplay.replace(/[^\d+]/g, '')
   const phoneLink = digits.length === 10 ? `+91${digits}` : digits
-  return { ...data, contact: { ...data.contact, phoneLink, whatsapp: data.contact.whatsapp.replace(/\D/g, '') } }
+  return { ...data, contact: { ...data.contact, phoneLink, whatsapp: data.contact.whatsapp.replace(/\D/g, ''), enquiry: data.contact.enquiry.replace(/\D/g, '') } }
 }
 
 export const withDefaults = saved => merge(defaults, saved)

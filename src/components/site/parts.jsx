@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowRight, BookOpen, ChevronLeft, ChevronRight, ClipboardPen, Clock3, House, Images, MapPin, Menu, MessageCircle, Phone, Play, ShieldCheck, X } from 'lucide-react'
+import { ArrowRight, BookOpen, ChevronLeft, ChevronRight, ClipboardPen, Clock3, House, Images, MapPin, Menu, MessageCircle, Phone, Play, ShieldCheck, X, Clapperboard, Globe, Megaphone, Palette, PenTool, Sparkles, TrendingUp } from 'lucide-react'
 import { useOverlay } from './navigation'
 import BrandLogo from './BrandLogo'
 import { img, nav } from '../../data/siteData'
 import { site, t } from '../../data/live'
 
-export const waLink = text => `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(text)}`
+export const waLink = (text, number = site.contact.whatsapp) => `https://wa.me/${number}?text=${encodeURIComponent(text)}`
 export const hello = 'Hello, I would like to know about admissions at Sri Chaitanya Junior College, Korutla.'
 
 export function Reveal({ children, delay = 0, className = '' }) {
@@ -74,6 +75,10 @@ const Gmail = () => <BrandLogo kind="gmail" />
 const Facebook = () => <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.8l.5-3.3h-3.3V8.600c0-.9.4-1.8 1.9-1.8h1.5V4c-.3 0-1.3-.2-2.400-.2-2.500 0-4.100 1.500-4.100 4.200v2.700H7.600V14h2.800v8z" /></svg>
 const Youtube = () => <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 8.200a3 3 0 0 0-2.1-2.1C18 5.600 12 5.600 12 5.600s-6 0-7.900.5A3 3 0 0 0 2 8.200 31 31 0 0 0 1.600 12 31 31 0 0 0 2 15.800a3 3 0 0 0 2.100 2.100c1.900.5 7.900.5 7.900.5s6 0 7.900-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.3-3.800zM10 15.200V8.800l5.500 3.2z" /></svg>
 
+const skillIcon = skill => [
+  [/web/i, Globe], [/social/i, Megaphone], [/digital|seo/i, TrendingUp], [/content/i, PenTool], [/video|reel|photo/i, Clapperboard], [/brand|design|promo/i, Palette],
+].find(([word]) => word.test(skill))?.[1] || Sparkles
+
 function DeveloperCard() {
   const { instagram, whatsapp, facebook, email, name, initials, roles, bio, skills, show } = site.developer
   const links = [
@@ -83,15 +88,18 @@ function DeveloperCard() {
     ['Email', email && `mailto:${email}`, Gmail],
   ].filter(([, url]) => url)
   if (show === 'no') return null
-  return <aside className="st-dev" aria-label="Website developer">
-    <p className="st-dev-head">Website Designed &amp; Developed By</p>
+  return <aside className="st-devx" aria-label="Website developer">
     <article>
+      <p className="tag"><Sparkles size={13} /> Website designed &amp; developed by</p>
       <header>
-        <span className="mark" aria-hidden="true">{initials}</span>
-        <span><h3>{name}</h3><em>{roles}</em></span>
+        <span className="mark" aria-hidden="true"><b>{initials}</b></span>
+        <div><h3>{name}</h3><em>{roles}</em></div>
       </header>
-      <p>{bio}</p>
-      <ul>{skills.map(s => <li key={s}>{s}</li>)}</ul>
+      <p className="bio">{bio}</p>
+      <ul>{skills.map((s, i) => {
+        const Icon = skillIcon(s)
+        return <li key={s} className={`k${i % 6}`}><i><Icon size={16} /></i><span>{s}</span></li>
+      })}</ul>
       {links.length > 0 && <nav aria-label="Contact the developer">{links.map(([name, url, Icon]) => <a key={name} href={url} target={url.startsWith('mailto:') ? undefined : '_blank'} rel="noreferrer"><Icon />{name}</a>)}</nav>}
     </article>
   </aside>
@@ -212,54 +220,76 @@ function Reel({ reel }) {
   </figure>
 }
 
-export function Reels({ set = 'reels' }) {
-  return <div className="st-reels">{({ reels: site.reels, students: site.studentReviews, parents: site.parentReviews })[set].map((r, i) => <Reel key={i} reel={r} />)}</div>
+export function Reels({ set = 'reels', items }) {
+  const list = items || ({ reels: site.reels, students: site.studentReviews, parents: site.parentReviews })[set]
+  return <div className="st-reels">{list.map((r, i) => <Reel key={i} reel={r} />)}</div>
 }
 
 export function VideoTabs() {
-  const [set, setSet] = useState('reels')
+  const tabs = [
+    ['Reels', site.reels], ['Students say', site.studentReviews], ['Parents say', site.parentReviews],
+    ...site.videoSections.map(x => [x.title || 'More videos', x.reels || []]),
+  ].filter(([, list]) => list.length)
+  const [at, setAt] = useState(0)
   return <>
     <div className="st-vtabs" role="group" aria-label="Choose videos">
-      {[['reels', 'Reels'], ['students', 'Students say'], ['parents', 'Parents say']].map(([id, label]) => <button key={id} className={set === id ? 'on' : ''} aria-pressed={set === id} onClick={() => setSet(id)}>{label}</button>)}
+      {tabs.map(([label], i) => <button key={i} className={at === i ? 'on' : ''} aria-pressed={at === i} onClick={() => setAt(i)}>{label}</button>)}
     </div>
-    <Reels key={set} set={set} />
+    {tabs[at] && <Reels key={at} items={tabs[at][1]} />}
     <a className="st-more" href={site.social.instagram} target="_blank" rel="noreferrer">Follow us on Instagram <ArrowRight size={16} /></a>
   </>
 }
 
+// A tile with more than one photo opens its album first; every photo can then be seen large.
 export function PhotoGrid({ items }) {
   const viewer = useOverlay('photo')
-  const count = items.length
-  const at = viewer.state && items[viewer.state.at] ? viewer.state.at : null
+  const photosOf = p => [p.name, ...(p.more || [])].filter(Boolean)
+  const album = viewer.state && items[viewer.state.album] ? viewer.state.album : null
+  const set = album === null
+    ? items.map(p => ({ src: photosOf(p)[0], title: p.title }))
+    : photosOf(items[album]).map(src => ({ src, title: items[album].title }))
+  const count = set.length
+  const at = viewer.state && set[viewer.state.at] ? viewer.state.at : null
   const touch = useRef(0)
-  const show = i => viewer.update({ at: (i + count) % count })
+  const where = album === null ? {} : { album }
+  const show = i => viewer.update({ ...where, at: (i + count) % count })
   const swipe = e => {
     const dx = e.changedTouches[0].clientX - touch.current
     if (Math.abs(dx) > 50) show(at + (dx < 0 ? 1 : -1))
   }
   useEffect(() => {
-    if (at === null) return undefined
+    if (at === null && album === null) return undefined
     const keys = e => {
       if (e.key === 'Escape') viewer.close()
-      if (e.key === 'ArrowRight') show(at + 1)
-      if (e.key === 'ArrowLeft') show(at - 1)
+      if (at !== null && e.key === 'ArrowRight') show(at + 1)
+      if (at !== null && e.key === 'ArrowLeft') show(at - 1)
     }
     document.body.style.overflow = 'hidden'
     addEventListener('keydown', keys)
     return () => { removeEventListener('keydown', keys); document.body.style.overflow = '' }
   })
+  // On top of everything, even when the grid sits inside an animated box.
+  const over = node => createPortal(<div className="lp st-over">{node}</div>, document.body)
   return <>
-    <div className="st-grid">{items.map((p, i) => <button key={p.name} onClick={() => viewer.open({ at: i })}>
-      <img src={img(p.name, true)} alt={p.title} loading="lazy" decoding="async" /><span>{p.title}</span>
-    </button>)}</div>
-    {at !== null && <div className="st-lightbox" role="dialog" aria-modal="true" aria-label={items[at].title}
+    <div className="st-grid">{items.map((p, i) => {
+      const n = photosOf(p).length
+      return <button key={i} onClick={() => viewer.open(n > 1 ? { album: i } : { at: i })} aria-label={n > 1 ? `${p.title || 'Album'}, ${n} photos` : undefined}>
+        <img src={img(photosOf(p)[0], true)} alt={p.title} loading="lazy" decoding="async" /><span>{p.title}</span>
+        {n > 1 && <em className="st-count"><Images size={13} /> {n}</em>}
+      </button>
+    })}</div>
+    {album !== null && at === null && over(<div className="st-album" role="dialog" aria-modal="true" aria-label={items[album].title}>
+      <header><button onClick={viewer.close} aria-label="Back" autoFocus><ChevronLeft /></button><div><h2>{items[album].title || 'Photos'}</h2><p>{count} photos</p></div></header>
+      <div>{set.map((p, i) => <button key={i} onClick={() => viewer.open({ album, at: i })} aria-label={`Photo ${i + 1}`}><img src={img(p.src, true)} alt="" loading="lazy" decoding="async" /></button>)}</div>
+    </div>)}
+    {at !== null && over(<div className="st-lightbox" role="dialog" aria-modal="true" aria-label={set[at].title}
       onTouchStart={e => { touch.current = e.touches[0].clientX }} onTouchEnd={swipe}>
       <button className="close" onClick={viewer.close} aria-label="Close" autoFocus><X /></button>
-      <button className="prev" onClick={() => show(at - 1)} aria-label="Previous photo"><ChevronLeft /></button>
-      <img src={img(items[at].name)} alt={items[at].title} />
-      <button className="next" onClick={() => show(at + 1)} aria-label="Next photo"><ChevronRight /></button>
-      <p>{items[at].title} · {at + 1}/{count}</p>
-    </div>}
+      {count > 1 && <button className="prev" onClick={() => show(at - 1)} aria-label="Previous photo"><ChevronLeft /></button>}
+      <img src={img(set[at].src)} alt={set[at].title} />
+      {count > 1 && <button className="next" onClick={() => show(at + 1)} aria-label="Next photo"><ChevronRight /></button>}
+      <p>{set[at].title} · {at + 1}/{count}</p>
+    </div>)}
   </>
 }
 
@@ -307,7 +337,8 @@ export function AdmissionForm({ initialProgram = '' }) {
       `Group: ${program}`,
       form.message && `Message: ${form.message.trim()}`,
     ].filter(Boolean).join('\n')
-    const link = waLink(lines)
+    // Admission enquiries can go to a different WhatsApp number, set in /studio.
+    const link = waLink(lines, site.contact.enquiry || site.contact.whatsapp)
     setSent(link)
     window.open(link, '_blank', 'noopener')
   }

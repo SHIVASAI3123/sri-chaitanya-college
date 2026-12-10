@@ -101,12 +101,6 @@
 .lp-program a{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-weight:700;font-size:14.5px;color:var(--c,#12358f)}
 
 /* Why */
-.lp-why{display:grid;gap:14px}
-.lp-why-card{background:#fff;border-radius:var(--r);padding:22px;border:1px solid var(--line);height:100%;transition:transform .25s,box-shadow .25s}
-.lp-why-card:hover{transform:translateY(-3px);box-shadow:0 20px 40px -22px rgba(10,26,77,.3)}
-.lp-why-card span{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#eef2ff,#e0e8ff);color:var(--navy2)}
-.lp-why-card h3{font-size:17px;margin:14px 0 6px;color:var(--navy)}
-.lp-why-card p{color:var(--muted);font-size:14.5px;line-height:1.6}
 
 /* Campus */
 .lp-campus{display:grid;gap:14px}
@@ -210,7 +204,6 @@
 @media(min-width:640px){
   .lp-login span{display:inline}
   .lp-programs,.lp-results,.lp-leaders{grid-template-columns:repeat(2,1fr)}
-  .lp-why{grid-template-columns:repeat(2,1fr)}
   .lp-steps{grid-template-columns:repeat(2,1fr)}
   .lp-campus{grid-template-columns:1fr 1fr}
   .lp-gallery figure{flex-basis:42%}
@@ -228,7 +221,6 @@
   .lp-stats-grid>div:last-child{border-right:0!important}
   .lp-section{padding:100px 0}
   .lp-programs{grid-template-columns:repeat(4,1fr)}
-  .lp-why{grid-template-columns:repeat(3,1fr)}
   .lp-steps{grid-template-columns:repeat(4,1fr)}
   .lp-results{grid-template-columns:repeat(3,1fr)}
   .lp-leaders{max-width:760px}
@@ -275,16 +267,6 @@
 .lp-program{background:linear-gradient(180deg,#fff,#f8faff);padding:22px}
 
 /* Why cards: coloured icons, feature card */
-.lp-why{gap:12px}
-.lp-why-card{position:relative;display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:start;padding:18px;border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:0 14px 34px -24px rgba(10,26,77,.4)}
-.lp-why-card span{grid-row:1/3;width:52px;height:52px;border-radius:16px;color:#fff;box-shadow:0 12px 22px -10px var(--ic)}
-.lp-why-card.c0{--ic:#12358f}.lp-why-card.c1{--ic:#0f9d6b}.lp-why-card.c2{--ic:#d71920}.lp-why-card.c3{--ic:#c2339c}.lp-why-card.c4{--ic:#e0a11b}.lp-why-card.c5{--ic:#0a8fb4}
-.lp-why-card span{background:linear-gradient(135deg,var(--ic),color-mix(in srgb,var(--ic) 65%,#fff))}
-.lp-why-card h3{margin:2px 0 4px;font-size:17px}
-.lp-why-card p{font-size:14px}
-.lp-why-card.c0{background:linear-gradient(140deg,#0a1a4d,#1a47b8);color:#fff;border:0;padding:22px;box-shadow:0 26px 50px -24px rgba(18,53,143,.8)}
-.lp-why-card.c0 h3{color:#fff;font:600 24px 'Fraunces',serif}.lp-why-card.c0 p{color:rgba(255,255,255,.82);font-size:15px}
-.lp-why-card.c0 span{width:60px;height:60px;background:linear-gradient(135deg,#ffd77a,#f5a623);color:#0a1a4d}
 .lp-tag{position:absolute;top:14px;right:14px;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 10px;color:#ffe6a8}
 
 /* Campus inside box */
@@ -306,7 +288,6 @@
 
 @media(min-width:640px){
   .lp-faculty{grid-template-columns:repeat(3,1fr)}
-  .lp-why-feature{grid-column:1/-1}
   .lp-box{padding:32px}
 }
 @media(min-width:960px){
@@ -320,14 +301,11 @@
   .lp-section{padding:64px 0}
   .lp-stats + .lp-section{padding-top:64px}
   .lp-box{padding:44px}
-  .lp-why{grid-template-columns:repeat(3,1fr)}
-  .lp-why-feature{grid-column:span 3}
   .lp-faculty{grid-template-columns:repeat(4,1fr)}
   .lp-box .lp-gallery{margin-inline:0;padding-inline:0}
 }
 .lp-tag{position:static;grid-column:1/-1;justify-self:start;margin-bottom:12px}
 .lp-tag{position:absolute;top:14px;right:14px;grid-column:auto;margin:0}
-.lp-why-card.c0{padding-top:48px}
 
 
 /* quick-enquiry link under program cards */
