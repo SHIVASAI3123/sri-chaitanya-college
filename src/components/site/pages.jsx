@@ -88,11 +88,11 @@ function HeroMedia() {
   </motion.div>
 }
 
-// The sideways (16:9) college video is always shown whole, never cropped.
+// The college video melts into the blue hero: from the bottom on phones, from the left on laptops.
 function HeroVideo() {
   const [muted, setMuted] = useState(true)
   return <div className="st-herovideo">
-    <video src={site.heroVideo} poster={img(site.heroPhotos[0])} autoPlay muted={muted} loop playsInline preload="auto" aria-label="College video" />
+    <div><video src={site.heroVideo} poster={img(site.heroPhotos[0])} autoPlay muted={muted} loop playsInline preload="auto" aria-label="College video" /></div>
     <button type="button" onClick={() => setMuted(!muted)} aria-label={muted ? 'Turn sound on' : 'Turn sound off'}>{muted ? <VolumeX size={18} /> : <Volume2 size={18} />}</button>
   </div>
 }
@@ -120,7 +120,7 @@ export function Home() {
   return <SiteLayout>
     <section className={`lp-hero ${site.heroVideo ? 'has-video' : ''}`}>
       <div className="lp-hero-bg" aria-hidden="true"><i /><i /><i /></div>
-      {!site.heroVideo && <HeroMedia />}
+      {site.heroVideo ? <HeroVideo /> : <HeroMedia />}
       <div className="lp-wrap lp-hero-grid">
         <div>
           <span className="lp-badge"><Sparkles size={14} /> {t(home.badge)}</span>
@@ -134,7 +134,7 @@ export function Home() {
           </div>
           <ul className="lp-trust">{home.ticks.map(x => <li key={x}><Check size={15} /> {x}</li>)}</ul>
         </div>
-        {site.heroVideo ? <HeroVideo /> : <div className="lp-hero-space" role="img" aria-label="Sri Chaitanya Junior College, Korutla" />}
+        <div className="lp-hero-space" role="img" aria-label="Sri Chaitanya Junior College, Korutla" />
       </div>
     </section>
     <section className="lp-stats" aria-label="College at a glance"><div className="lp-wrap lp-stats-grid">{site.facts.map((f, i) => <div key={i}><b>{f.value}</b><span>{f.label}</span><span className="st-short">{f.short}</span></div>)}</div></section>

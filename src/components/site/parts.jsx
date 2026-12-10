@@ -46,7 +46,8 @@ function Header() {
         {pathname !== '/' && <button className="st-back" onClick={back} aria-label="Go back"><ChevronLeft size={24} /></button>}
         <Link className="lp-brand" to="/" replace={open} aria-label="Sri Chaitanya Junior College Korutla">
           <img className="st-logo" src={site.logo || '/images/logo.webp'} alt="" width="256" height="256" />
-          <span><b>{site.text.brand.name}</b><small>{site.text.brand.line} <em>{site.text.brand.town}</em></small></span>
+          <span className="st-name"><b>{site.text.brand.name}</b><small>{site.text.brand.line}</small></span>
+          <em className="st-town">{site.text.brand.town}</em>
         </Link>
       </div>
       <nav className="st-nav" aria-label="Main">{nav.map(([l, h]) => <NavLink key={h} to={h} end={h === '/'}>{l}</NavLink>)}</nav>

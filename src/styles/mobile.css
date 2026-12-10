@@ -276,16 +276,20 @@
 /* stop phones from auto-darkening the public site */
 :root:not([data-theme=dark]){color-scheme:only light}
 
-/* ---------- Header colours: red name, blue "Junior College", white KORUTLA ---------- */
-.lp .lp-brand small em{font-style:normal}
-@media(min-width:960px){.lp .lp-brand small em:before{content:"\00b7  "}}
+/* ---------- Header: bold two-line name (same width), KORUTLA beside it ---------- */
+.lp .lp-brand .st-name{display:grid;min-width:max-content}
+.lp .lp-brand .st-name b,.lp .lp-brand .st-name small{display:block;margin:0;text-align:justify;text-align-last:justify;white-space:nowrap;font-weight:800;opacity:1}
+.lp .lp-brand .st-name b{font-size:18px;line-height:1.1}
+.lp .lp-brand .st-name small{margin-top:3px;font-size:12.4px;line-height:1.2;letter-spacing:.02em;text-transform:uppercase}
+.lp .lp-brand .st-town{align-self:center;padding:4px 8px;border-radius:7px;background:var(--red);color:#fff;font-style:normal;font-weight:800;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.lp .lp-brand .st-town:empty{display:none}
 @media(max-width:959px){
   .lp .lp-header,.lp .lp-header:not(.solid){background:#fff;box-shadow:0 1px 0 #e6eaf3}
   .lp .lp-header .lp-brand,.lp .lp-header .st-back,.lp .lp-header .st-burger{color:var(--navy)}
   .lp .lp-header .st-burger{border-color:#dfe4f0;background:#fff}
-  .lp .lp-header .lp-brand b{color:var(--red);font-size:17px;font-weight:800;line-height:1.1}
-  .lp .lp-header .lp-brand small{display:flex;align-items:center;gap:6px;margin-top:3px;opacity:1;color:var(--navy2);font-size:10px;font-weight:800;letter-spacing:.04em}
-  .lp .lp-header .lp-brand small em{padding:2px 7px;border-radius:6px;background:var(--red);color:#fff;font-weight:800;letter-spacing:.07em}
+  .lp .lp-header .lp-brand{gap:8px}
+  .lp .lp-header .lp-brand .st-name b{color:var(--red)}
+  .lp .lp-header .lp-brand .st-name small{color:var(--navy2)}
 
   /* ---------- Short menu: everything on one screen ---------- */
   .lp .st-drawer{height:calc(100dvh - 68px);padding:2px 18px calc(18px + env(safe-area-inset-bottom))}
@@ -293,12 +297,20 @@
   .lp .st-drawer-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
   .lp .st-drawer-actions .lp-btn{margin:0;min-height:44px;padding:0 8px;font-size:13.5px}
 }
+@media(max-width:399px){
+  .lp .lp-header .lp-brand{gap:6px}
+  .lp .lp-header .st-logo{width:38px;height:38px}
+  .lp .lp-header .lp-brand .st-name b{font-size:16px}
+  .lp .lp-header .lp-brand .st-name small{font-size:11px}
+  .lp .lp-header .lp-brand .st-town{padding:3px 5px;font-size:9px;letter-spacing:.04em}
+}
 @media(max-width:359px){
-  .lp .lp-header .st-back{width:30px}
-  .lp .lp-header .st-logo{width:36px;height:36px}
-  .lp .lp-header .lp-brand{gap:7px}
-  .lp .lp-header .lp-brand b{font-size:15px}
-  .lp .lp-header .lp-brand small{font-size:9px;gap:4px}
+  .lp .lp-header .st-back{width:28px}
+  .lp .lp-header .st-logo{width:32px;height:32px}
+  .lp .lp-header .lp-brand{gap:5px}
+  .lp .lp-header .lp-brand .st-name b{font-size:13.5px}
+  .lp .lp-header .lp-brand .st-name small{font-size:9.3px}
+  .lp .lp-header .lp-brand .st-town{padding:2px 4px;font-size:7.5px}
 }
 
 /* ---------- Folded extra questions ---------- */
@@ -437,13 +449,22 @@
   .lp .st-faculty dd{margin:0;font-size:11.5px;line-height:1.3}
 }
 
-/* Home page college video (16:9), chosen in /studio */
-.lp .st-herovideo{position:relative;align-self:center;width:100%;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#071340;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
-.lp .st-herovideo video{width:100%;height:100%;object-fit:contain;display:block}
-.lp .st-herovideo button{position:absolute;right:10px;bottom:10px;width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;cursor:pointer}
 .lp .st-faculty .st-role{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+
+/* ---------- Home college video, blended into the blue hero ---------- */
+.lp .st-herovideo>div{overflow:hidden}
+.lp .st-herovideo video{width:100%;height:100%;object-fit:cover;display:block}
+.lp .st-herovideo button{position:absolute;z-index:3;width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;cursor:pointer}
 @media(max-width:959px){
-  .lp .lp-hero.has-video .lp-hero-grid{margin-top:0;padding-top:12px;gap:14px}
-  .lp .lp-hero.has-video .st-herovideo{order:-1;border-radius:14px}
+  .lp .st-herovideo{position:relative}
+  .lp .st-herovideo>div{aspect-ratio:4/3;-webkit-mask-image:linear-gradient(to top,transparent 0%,rgba(0,0,0,.3) 16%,rgba(0,0,0,.75) 32%,#000 55%);mask-image:linear-gradient(to top,transparent 0%,rgba(0,0,0,.3) 16%,rgba(0,0,0,.75) 32%,#000 55%)}
+  .lp .st-herovideo button{top:10px;right:10px}
+  .lp .lp-hero.has-video .lp-hero-grid{z-index:1;margin-top:-62px}
 }
-@media(min-width:960px){.lp .lp-hero.has-video .lp-hero-grid{grid-template-columns:.9fr 1.1fr}}
+@media(min-width:640px) and (max-width:959px){.lp .st-herovideo>div{aspect-ratio:16/9}}
+@media(min-width:960px){
+  .lp .st-herovideo{position:absolute;top:0;right:0;bottom:0;width:66%}
+  .lp .st-herovideo>div{position:absolute;inset:0;z-index:-1;-webkit-mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.25) 14%,rgba(0,0,0,.7) 30%,#000 52%);mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.25) 14%,rgba(0,0,0,.7) 30%,#000 52%)}
+  .lp .st-herovideo>div:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,18,58,.8) 0,rgba(6,18,58,.35) 90px,transparent 160px)}
+  .lp .st-herovideo button{right:22px;bottom:86px}
+}
