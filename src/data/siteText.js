@@ -9,7 +9,7 @@ export const text = {
     titleStart: 'Your child’s',
     titleHighlight: 'bright future',
     titleEnd: 'starts right here.',
-    telugu: 'మీ పిల్లల భవిష్యత్తుకు మొదటి అడుగు — శ్రీ చైతన్య, కోరుట్ల',
+    telugu: 'మీ పిల్లల బంగారు భవిష్యత్తుకు మొదటి అడుగు — శ్రీ చైతన్య, కోరుట్ల',
     sub: 'Sri Chaitanya Junior College, Korutla. MPC · BiPC · CEC · MEC with IIT-JEE, EAPCET, NEET and CA Foundation coaching.',
     separate: 'Separate classrooms',
     ticks: ['Weekly tests', 'Parent updates'],

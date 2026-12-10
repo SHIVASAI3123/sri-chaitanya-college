@@ -1,6 +1,6 @@
-const CACHE = 'scjc-public-v4'
+const CACHE = 'scjc-public-v5'
 const PUBLIC_SHELL = ['/', '/offline.html', '/manifest.webmanifest', '/favicon.png']
-const NEVER_CACHE = [/^\/api\//, /^\/media\//, /^\/studio/, /^\/login/, /^\/student/, /^\/parent/, /^\/faculty\//, /^\/faculty-dashboard/, /^\/admin/, /^\/principal/, /^\/correspondent/]
+const NEVER_CACHE = [/^\/api\//, /^\/media\//, /^\/videos\//, /^\/studio/, /^\/login/, /^\/student/, /^\/parent/, /^\/faculty\//, /^\/faculty-dashboard/, /^\/admin/, /^\/principal/, /^\/correspondent/]
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(PUBLIC_SHELL)))

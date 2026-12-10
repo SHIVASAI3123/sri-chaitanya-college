@@ -32,13 +32,13 @@ export const videos = {
 
 // HOME PAGE BACKGROUND VIDEO: put a silent MP4 in public/videos/ and write '/videos/hero.mp4' here.
 // While it is empty, the home page slowly changes between the photos in `heroPhotos`.
-export const heroVideo = ''
+export const heroVideo = '/videos/hero.mp4'
 export const heroPhotos = ['building', 'class-girls-1', 'class-boys-2', 'entrance']
 
 // INSTAGRAM REELS (vertical videos): paste each reel link in `url`,
 // for example 'https://www.instagram.com/reel/XXXXXXXX/'
 export const reels = [
-  { title: 'Visit SCJC Korutla', poster: 'building', url: 'https://www.instagram.com/reel/DXgyKnAEnzG/' },
+  { title: 'Visit SCJC Korutla', poster: '/videos/promo.jpg', url: '/videos/promo.mp4' },
   { title: 'Girls’ classroom', poster: 'class-girls-3', url: '' },
   { title: 'Boys’ classroom', poster: 'class-boys-2', url: '' },
   { title: 'Principal’s message', poster: 'principal', url: '' },
@@ -47,10 +47,10 @@ export const reels = [
 // REVIEW VIDEOS from students and parents (take their permission first).
 // `url`: an Instagram reel link, or a file such as '/videos/student-1.mp4'
 export const studentReviews = [
-  { title: 'Student review 1', poster: 'class-girls-2', url: 'https://www.instagram.com/reel/DUdLovsiU5m/' },
-  { title: 'Student review 2 · Hindi', poster: 'class-boys-3', url: 'https://www.instagram.com/reel/DVRFGVuCWnU/' },
-  { title: 'Student review 3', poster: 'class-girls-4', url: 'https://www.instagram.com/reel/DU8HJbHiRIY/' },
-  { title: 'Student review 4', poster: 'class-boys-4', url: 'https://www.instagram.com/reel/DVdryFniRyA/' },
+  { title: 'Student review 1', poster: '/videos/review-1.jpg', url: '/videos/review-1.mp4' },
+  { title: 'Student review 2 · Hindi', poster: '/videos/review-2.jpg', url: '/videos/review-2.mp4' },
+  { title: 'Student review 3', poster: '/videos/review-3.jpg', url: '/videos/review-3.mp4' },
+  { title: 'Student review 4', poster: '/videos/review-4.jpg', url: '/videos/review-4.mp4' },
 ]
 export const parentReviews = [
   { title: 'Parent review 1', poster: 'reception', url: '' },

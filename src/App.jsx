@@ -103,6 +103,9 @@ function GalleryShowcase() {
   return <section className="section gallery-section" id="gallery"><div className="page-shell"><div className="gallery-heading"><SectionHead eyebrow="Campus in focus" title="A closer look at college life."/><div>{['All','Campus','Classrooms','Events','Activities'].map(x=><button onClick={()=>setCategory(x)} aria-pressed={category===x} className={category===x?'active':''} key={x}>{x}</button>)}</div></div><div className="masonry">{visible.map((g,i)=><button onClick={()=>setSelected(g)} key={g.src} className={`g${i}`}><img loading="lazy" src={g.src} alt={g.alt}/><span>{g.alt}<Image size={16}/></span></button>)}</div></div>{selected&&<div className="lightbox" role="dialog" aria-modal="true" aria-label={selected.alt} onClick={()=>setSelected(null)}><button aria-label="Close image"><X/></button><img src={selected.src} alt={selected.alt}/><span>{selected.alt}</span></div>}</section>
 }
 
+const SHOW_PORTALS = import.meta.env.DEV || import.meta.env.VITE_DEMO_MODE === 'true'
+const PORTAL_PATH = /^\/(login|signup|forgot-password|unauthorized|student|parent|admin|principal|correspondent|system-admin|faculty-dashboard|faculty\/)/
+
 export function Login({ role, onBack, onLogin }) {
   const p = portalTypes.find(x=>x.id===role)
   const accountDomain = import.meta.env.VITE_DEMO_MODE === 'true' ? 'scjc.demo' : 'scjc.local'
@@ -207,6 +210,8 @@ function NotFound() {
 }
 export default function App() {
   const location=useLocation()
+  // The portals are only a demonstration with a password shown on screen, so the live website keeps them closed.
+  if (!SHOW_PORTALS && PORTAL_PATH.test(location.pathname)) return <Navigate to="/" replace/>
   return <><RouteMetadata/><ScrollManager/><div key={location.pathname} className="route-fade">
     <Routes>
       <Route path="/" element={<Home/>}/>
