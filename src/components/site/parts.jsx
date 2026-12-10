@@ -72,6 +72,8 @@ function Header() {
 const Instagram = () => <BrandLogo kind="instagram" />
 const Whatsapp = () => <BrandLogo kind="whatsapp" />
 const Gmail = () => <BrandLogo kind="gmail" />
+const CallLogo = () => <BrandLogo kind="call" />
+const MapsLogo = () => <BrandLogo kind="maps" />
 const Facebook = () => <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.8l.5-3.3h-3.3V8.600c0-.9.4-1.8 1.9-1.8h1.5V4c-.3 0-1.3-.2-2.400-.2-2.500 0-4.100 1.500-4.100 4.200v2.700H7.600V14h2.800v8z" /></svg>
 const Youtube = () => <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 8.200a3 3 0 0 0-2.1-2.1C18 5.600 12 5.600 12 5.600s-6 0-7.900.5A3 3 0 0 0 2 8.200 31 31 0 0 0 1.600 12 31 31 0 0 0 2 15.800a3 3 0 0 0 2.100 2.100c1.900.5 7.900.5 7.900.5s6 0 7.900-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.3-3.800zM10 15.200V8.800l5.500 3.2z" /></svg>
 
@@ -110,6 +112,8 @@ function Footer() {
   const socials = [
     ['Instagram', site.social.instagram, Instagram],
     ['WhatsApp', waLink(hello), Whatsapp],
+    ['Call', `tel:${site.contact.phoneLink}`, CallLogo],
+    ['Maps', site.contact.mapUrl, MapsLogo],
     ['Facebook', site.social.facebook, Facebook],
     ['YouTube', site.social.youtube, Youtube],
   ].filter(([, url]) => url && url !== '#')
@@ -118,7 +122,7 @@ function Footer() {
       <div>
         <span className="lp-brand-f"><img className="st-logo" src={site.logo || '/images/logo.webp'} alt="" width="256" height="256" loading="lazy" /><b>Sri Chaitanya Junior College</b></span>
         <p>{t(site.text.footer.about)}</p>
-        <ul className="st-social">{socials.map(([name, url, Icon]) => <li key={name}><a className={name.toLowerCase()} href={url} target="_blank" rel="noreferrer" aria-label={name} title={name}><Icon /></a></li>)}</ul>
+        <ul className="st-social">{socials.map(([name, url, Icon]) => <li key={name}><a className={name.toLowerCase()} href={url} target={url.startsWith('tel:') ? undefined : '_blank'} rel="noreferrer" aria-label={name === 'Maps' ? 'Google Maps' : name} title={name === 'Maps' ? 'Google Maps' : name}><Icon /></a></li>)}</ul>
       </div>
       <div><h3>Quick links</h3>{nav.map(([l, h]) => <Link key={h} to={h}>{l}</Link>)}<Link to="/admissions">Admissions</Link></div>
       <div><h3>Courses</h3>{site.programs.map(p => <Link key={p.code} to={`/courses/${p.code.toLowerCase()}`}>{p.code} · {p.title}</Link>)}</div>

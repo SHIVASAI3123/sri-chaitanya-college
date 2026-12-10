@@ -1,13 +1,20 @@
 import { useId } from 'react'
 
-// Raised, glossy versions of the Instagram, WhatsApp and Gmail logos, drawn here (no image files).
+// Raised, glossy buttons for Instagram, WhatsApp, Gmail, calling and the map, drawn here (no image files).
 const faces = {
   instagram: { side: '#8a1670', stops: [['0', '#ffd776'], ['.28', '#f77737'], ['.55', '#e1306c'], ['.8', '#a832b4'], ['1', '#4f5bd5']], from: [0, 1], to: [1, 0] },
   whatsapp: { side: '#0b7a2c', stops: [['0', '#6bf58a'], ['1', '#11a83c']], from: [0, 0], to: [0, 1] },
   gmail: { side: '#b9c1d6', stops: [['0', '#ffffff'], ['1', '#e9edf6']], from: [0, 0], to: [0, 1] },
+  call: { side: '#0c2a73', stops: [['0', '#5b8cff'], ['1', '#1d48c9']], from: [0, 0], to: [0, 1] },
+  maps: { side: '#b9c1d6', stops: [['0', '#ffffff'], ['1', '#e9edf6']], from: [0, 0], to: [0, 1] },
 }
 
 const marks = {
+  call: <path transform="translate(10.5 9.5) scale(1.25)" fill="#fff" d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2c1.1.4 2.3.6 3.6.6a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.6 3.6a1 1 0 0 1-.3 1z" />,
+  maps: <>
+    <path d="M24 7.5c-7 0-12 5.2-12 11.800 0 8.700 12 19.200 12 19.200s12-10.5 12-19.2C36 12.700 31 7.500 24 7.500z" fill="#ea4335" />
+    <circle cx="24" cy="19" r="4.6" fill="#7a1b14" />
+  </>,
   instagram: <g fill="none" stroke="#fff" strokeWidth="3.2">
     <rect x="11" y="10" width="26" height="26" rx="8" />
     <circle cx="24" cy="23" r="6.4" />
